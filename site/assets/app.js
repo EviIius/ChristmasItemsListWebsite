@@ -29,7 +29,10 @@
   ];
   const TILE = { baby: 'frost', toys: 'cranberry', plush: 'plum', squishy: 'frost', building: 'gold', videogames: 'pine', consoles: 'pine',
     cards: 'gold', tech: 'pine', arts: 'cranberry', stem: 'frost', books: 'cocoa', games: 'cocoa', outdoor: 'pine', beauty: 'plum',
-    fashion: 'cocoa', room: 'plum', kitchen: 'cocoa', collectibles: 'gold', giftcards: 'cranberry' };
+    fashion: 'cocoa', room: 'plum', kitchen: 'cocoa', collectibles: 'gold', giftcards: 'cranberry', audio: 'plum', accessories: 'gold', tools: 'cocoa' };
+  // Interests in the order a grown-up is likeliest to want them; interests meant for children go last for teens and adults.
+  const GROWN_ORDER = ['tech', 'music', 'playstation', 'switch', 'xbox', 'pc', 'fashion', 'beauty', 'kitchen', 'fitness', 'outdoor', 'tools',
+    'room', 'travel', 'games', 'lego', 'books', 'collectibles', 'pokemon', 'kpop', 'characters', 'arts', 'stem', 'giftcards'];
   const MARKS = ['#c4122f', '#1d7a4c', '#2a65b3', '#8b3fa3', '#cf6a0a', '#0e8585', '#b2367c', '#5f6b16'];
   const BUDGET_ANY = 700;
   const DEFAULT_FIND = { who: '', age: 9, budget: 100, interests: [], hot: false, deals: false, live: false };
@@ -99,7 +102,7 @@
     lists: normalizeLists(store.get('lists', null)),
     listView: store.get('listView', null),
     browse: { q: '', interest: '', type: '', list: '', age: '', max: '', store: '', hot: false, sale: false, live: false, sort: 'match', dir: 1, shown: 60 }, typesOpen: true,
-    shown: 24, findQuick: '',
+    shown: 24, findQuick: '', findDept: '', deptAll: false,
     picks: { band: '', type: '', show: '', max: '', sort: 'rank', q: '', shown: 24 },
     storeQ: '',
     lastAdded: null,
@@ -176,15 +179,50 @@
       s += 18 + 8 * Math.min(n, 3);
     } else if (it.category === 'giftcards') s -= 8;
     if (it.tags.includes('hot')) s += 9;
-    if (it.pick) s -= 10; // store best sellers come after the hand-picked gifts that fit as well
+    // Popularity at the stores (reviews, stars, best-seller rank) moves a gift up or down; a hand-picked gift still wins a tie.
+    s += (popOf(it) - 58) / 2;
+    if (it.pick) s -= 4;
+    // Teens and grown-ups: children's toys (squishies, plush, baby toys) drop unless they picked those interests.
+    const cf = (CATS[it.category] || {}).for;
+    if (p.age >= 16 && cf === 'kids' && !p.interests.length) s -= 16;
+    else if (p.age >= 18 && cf === 'grown') s += 4;
+    // ...and for grown-ups, gifts made mainly for children (ages 6 and up) rank below ones made for teens and adults.
+    if (p.age >= 18 && it.ages[0] < 12) s -= (12 - it.ages[0]) * 1.3;
     if (it.tags.includes('new')) s += 4;
-    if (deal) s += 6 + Math.min(10, deal.pct * 40);
+    if (deal) s += 4 + Math.min(7, deal.pct * 25);
     if (Number.isFinite(budget)) s += 6 * Math.min(1, price / Math.max(budget, 1));
     return s;
   }
+  // 0-100: how popular a gift looks at the stores. Store best sellers carry their own score; hand-picked gifts use their
+  // linked store best sellers, then whether they're on this year's hot lists.
+  function popOf(it) {
+    if (it._pop != null) return it._pop;
+    let v = it.pop;
+    if (v == null) {
+      const xs = (PICKS_BY_GIFT[it.id] || []).map((x) => x.pop).filter((n) => n != null);
+      v = xs.length ? Math.max(...xs) : it.tags.includes('hot') ? 74 : 64;
+    }
+    it._pop = v;
+    return v;
+  }
+  const interestOrder = (age) => {
+    const keys = Object.keys(INT);
+    if (age < 16) return keys;
+    const rank = (k) => (INT[k].for === 'kids' ? 1000 : 0) + (GROWN_ORDER.includes(k) ? GROWN_ORDER.indexOf(k) : 500 + keys.indexOf(k));
+    return keys.slice().sort((a, b) => rank(a) - rank(b));
+  };
   function findResults(p = state.find) {
-    return ITEMS.map((it) => ({ it, s: scoreGift(it, p) })).filter((x) => x.s >= 0)
-      .sort((a, b) => b.s - a.s || priceOf(a.it) - priceOf(b.it)).map((x) => x.it);
+    const ranked = ITEMS.map((it) => ({ it, s: scoreGift(it, p) })).filter((x) => x.s >= 0)
+      .sort((a, b) => b.s - a.s || priceOf(a.it) - priceOf(b.it));
+    // Mix it up: each further gift of a type already shown ranks a little lower, so the first screen isn't five pairs of jeans.
+    const seen = {}; const out = [];
+    let pool = ranked;
+    while (pool.length && out.length < 240) {
+      let bi = 0; let bs = -Infinity;
+      for (let i = 0; i < Math.min(pool.length, 60); i++) { const v = pool[i].s - 7 * (seen[pool[i].it.type] || 0); if (v > bs) { bs = v; bi = i; } }
+      const [x] = pool.splice(bi, 1); out.push(x.it); seen[x.it.type] = (seen[x.it.type] || 0) + 1;
+    }
+    return out.concat(pool.map((x) => x.it));
   }
   const profileOf = (person) => Object.assign({}, DEFAULT_FIND, { who: person.id, age: person.age || DEFAULT_FIND.age,
     budget: person.budget || BUDGET_ANY, interests: person.interests.slice() });
@@ -423,9 +461,11 @@
     $('#age-bands').innerHTML = AGE_BANDS.map((b) => `<button type="button" class="band ${f.age >= b.lo && f.age <= b.hi ? 'is-on' : ''}" data-band="${b.id}">${b.label}</button>`).join('');
     $('#budget').value = Math.min(f.budget, BUDGET_ANY);
     $('#budget-out').textContent = f.budget >= BUDGET_ANY ? 'Any amount' : money(f.budget);
-    $('#interests').innerHTML = Object.entries(INT).map(([k, v], i) =>
-      `<button type="button" class="ichip ${i >= 8 && !f.interests.includes(k) ? 'extra' : ''}" data-interest="${esc(k)}" aria-pressed="${f.interests.includes(k)}"><span class="e" aria-hidden="true">${esc(v.emoji)}</span>${esc(v.label)}</button>`).join('')
-      + `<button type="button" class="btn btn-sm more-interests" data-more-interests>${$('.prefs').classList.contains('show-all') ? 'Fewer interests' : `More interests (${Object.keys(INT).length - 8 - f.interests.filter((k) => Object.keys(INT).indexOf(k) >= 8).length})`}</button>`;
+    const order = interestOrder(f.age);
+    const shownFirst = f.age >= 16 ? 12 : 8;
+    $('#interests').innerHTML = order.map((k, i) => { const v = INT[k];
+      return `<button type="button" class="ichip ${i >= shownFirst && !f.interests.includes(k) ? 'extra' : ''}" data-interest="${esc(k)}" aria-pressed="${f.interests.includes(k)}"><span class="e" aria-hidden="true">${esc(v.emoji)}</span>${esc(v.label)}</button>`; }).join('')
+      + `<button type="button" class="btn btn-sm more-interests" data-more-interests>${$('.prefs').classList.contains('show-all') ? 'Fewer interests' : `More interests (${order.length - shownFirst - f.interests.filter((k) => order.indexOf(k) >= shownFirst).length})`}</button>`;
     const bits = [`Age ${f.age}`, f.budget >= BUDGET_ANY ? 'any budget' : `up to ${money(f.budget)}`];
     if (f.interests.length) bits.push(`into ${interestNames(f.interests, 3)}`);
     $('#prefs-summary').textContent = bits.join(', ');
@@ -440,11 +480,25 @@
     const bits = [`age ${f.age}`];
     if (f.budget < BUDGET_ANY) bits.push(`up to ${money(f.budget)}`);
     if (f.interests.length) bits.push(`into ${interestNames(f.interests, 3)}`);
-    $('#find-sub').textContent = `${num(res.length)} of ${num(ITEMS.length)} ideas fit ${bits.join(', ')}. Gifts that are hot this year or on sale rank higher.`;
+    $('#find-sub').textContent = `${num(res.length)} of ${num(ITEMS.length)} ideas fit ${bits.join(', ')}. Popular gifts (lots of good reviews, store best sellers), this year's hot gifts and deals rank higher.`;
     const quick = FIND_QUICK.find((q) => q[0] === state.findQuick) ? state.findQuick : '';
     $('#find-quick').innerHTML = FIND_QUICK.map(([k, label]) => { const n = k ? res.filter(QUICK_TEST[k]).length : res.length;
       return `<button type="button" class="chip-btn${k === quick ? ' is-on' : ''}" data-find-quick="${k}" aria-pressed="${k === quick}"${n || !k ? '' : ' disabled'}>${esc(label)} <span class="n">${num(n)}</span></button>`; }).join('');
-    const view = quick ? res.filter(QUICK_TEST[quick]) : res;
+    const quickView = quick ? res.filter(QUICK_TEST[quick]) : res;
+    // Departments: the ideas that fit, grouped the way a list for someone gets put together (tech, clothes, kitchen...).
+    const deptCount = {}; quickView.forEach((it) => { deptCount[it.category] = (deptCount[it.category] || 0) + 1; });
+    const dept = deptCount[state.findDept] ? state.findDept : '';
+    // Biggest departments first; the small ones wait behind "More" so the row stays short.
+    const all = Object.keys(CATS).filter((k) => deptCount[k]).sort((a, b) => deptCount[b] - deptCount[a]);
+    const DEPT_SHOWN = 8;
+    const depts = state.deptAll || all.length <= DEPT_SHOWN + 1 ? all : all.slice(0, DEPT_SHOWN).concat(dept && all.indexOf(dept) >= DEPT_SHOWN ? [dept] : []);
+    const chip = (k, label, n) => `<button type="button" class="chip-btn chip-dept${k === dept ? ' is-on' : ''}" data-find-dept="${esc(k)}" aria-pressed="${k === dept}">${esc(label)} <span class="n">${num(n)}</span></button>`;
+    $('#find-dept').hidden = all.length < 2;
+    $('#find-dept').innerHTML = all.length < 2 ? '' : `<span class="dept-label">Department</span>` + chip('', 'All', quickView.length)
+      + depts.map((k) => chip(k, CATS[k].label, deptCount[k])).join('')
+      + (all.length > depts.length ? `<button type="button" class="linkish dept-more" data-dept-more>${plural(all.length - depts.length, 'more department')}</button>`
+        : state.deptAll && all.length > DEPT_SHOWN + 1 ? `<button type="button" class="linkish dept-more" data-dept-more>Fewer</button>` : '');
+    const view = dept ? quickView.filter((it) => it.category === dept) : quickView;
     FIND_RES = view;
     const top = view.slice(0, state.shown);
     $('#top-picks').innerHTML = top.length ? top.map((it) => giftCard(it)).join('')
@@ -591,7 +645,7 @@
   function renderFilters() {
     const b = state.browse;
     const opts = (pairs, cur) => pairs.map(([v, l]) => `<option value="${esc(v)}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('');
-    const sortVal = b.sort === 'price' ? (b.dir > 0 ? 'price-asc' : 'price-desc') : ['age', 'name'].includes(b.sort) ? b.sort : 'match';
+    const sortVal = b.sort === 'price' ? (b.dir > 0 ? 'price-asc' : 'price-desc') : ['age', 'name', 'pop'].includes(b.sort) ? b.sort : 'match';
     $('#filters').classList.toggle('open', !!state.filtersOpen);
     $('#filters').innerHTML = `
       <button class="btn btn-sm filters-toggle" type="button" data-toggle-filters aria-expanded="${!!state.filtersOpen}"></button>
@@ -601,7 +655,7 @@
       <div class="f"><label for="f-age">Age</label><input type="number" id="f-age" min="1" max="30" placeholder="Any" value="${esc(b.age)}"></div>
       <div class="f"><label for="f-max">Price</label><select id="f-max"><option value="">Any price</option>${opts([[10, 'Up to $10'], [25, 'Up to $25'], [50, 'Up to $50'], [100, 'Up to $100'], [250, 'Up to $250'], [500, 'Up to $500']], b.max)}</select></div>
       <div class="f"><label for="f-store">Store</label><select id="f-store"><option value="">Any store</option>${opts(Object.entries(RET).map(([k, v]) => [k, v.name]), b.store)}</select></div>
-      <div class="f"><label for="f-sort">Sort</label><select id="f-sort">${opts([['match', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['age', 'Age: youngest first'], ['name', 'Name: A to Z']], sortVal)}</select></div>
+      <div class="f"><label for="f-sort">Sort</label><select id="f-sort">${opts([['match', 'Best match'], ['pop', 'Most popular'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['age', 'Age: youngest first'], ['name', 'Name: A to Z']], sortVal)}</select></div>
       <label class="check"><input type="checkbox" id="f-sale" ${b.sale ? 'checked' : ''}> On sale</label>
       <label class="check"><input type="checkbox" id="f-hot" ${b.hot ? 'checked' : ''}> Hot this year</label>
       <button class="linkish clear-filters" type="button" data-clear-filters hidden>Clear filters</button>`;
@@ -638,6 +692,7 @@
       rows.sort((x, y) => sc.get(y) - sc.get(x) || x.name.localeCompare(y.name));
       return rows;
     }
+    if (b.sort === 'pop') return rows.sort((x, y) => popOf(y) - popOf(x) || x.name.localeCompare(y.name));
     const col = BROWSE_COLS.find((c) => c.key === b.sort && c.sort) || BROWSE_COLS[0];
     rows.sort((x, y) => { const a = col.sort(x); const c = col.sort(y); return (a > c ? 1 : a < c ? -1 : 0) * b.dir; });
     return rows;
@@ -814,8 +869,9 @@
   // Without IntersectionObserver (old browsers, the tests) the row keeps a button that does the same.
   const FIND_STEP = 24; const PICK_STEP = 24; const BROWSE_STEP = 60;
   let FIND_RES = []; let PICK_RES = []; let BROWSE_RES = []; let LAST_Q = null;
-  const FIND_QUICK = [['', 'Everything'], ['u25', 'Under $25'], ['sale', 'On sale'], ['hot', 'Hot this year'], ['store', 'Store best sellers']];
-  const QUICK_TEST = { u25: (it) => priceOf(it) != null && priceOf(it) <= 25, sale: (it) => onSale(it), hot: (it) => it.tags.includes('hot'), store: (it) => isPick(it) };
+  const FIND_QUICK = [['', 'Everything'], ['popular', 'Most popular'], ['practical', 'Practical & useful'], ['u25', 'Under $25'], ['sale', 'On sale'], ['hot', 'Hot this year'], ['store', 'Store best sellers']];
+  const QUICK_TEST = { u25: (it) => priceOf(it) != null && priceOf(it) <= 25, sale: (it) => onSale(it), hot: (it) => it.tags.includes('hot'), store: (it) => isPick(it),
+    popular: (it) => popOf(it) >= 70, practical: (it) => !!(TYPES[it.type] || {}).practical };
   const MORE = { find: ['#more-ideas', 'data-more', 'ideas'], picks: ['#picks-more', 'data-picks-more', 'gifts'], browse: ['#browse-more', 'data-browse-more', 'ideas'] };
   function setMoreRow(kind, total, shown) {
     const [sel, attr, what] = MORE[kind]; const el = $(sel); if (!el) return;
@@ -912,7 +968,7 @@
   const PICK_FLAGS = { 'best-seller': ['Best seller', 'gold'], deal: ['Holiday deal', 'red'], rollback: ['Rollback', 'red'],
     reduced: ['Reduced price', 'red'], clearance: ['Clearance', 'red'], 'low-stock': ['Low stock', 'warn'] };
   const ESRB_TEXT = { E: 'rated E for Everyone', E10: 'rated E10+', T: 'rated T for Teen', M: 'rated M (Mature 17+)', 'RP-M': 'rating pending, likely M (17+)', RP: 'ESRB rating pending', AO: 'rated AO (18+)' };
-  const PICK_SORTS = [['rank', "Store's ranking"], ['pct', 'Biggest discount'], ['low', 'Lowest price'], ['reviews', 'Most reviews']];
+  const PICK_SORTS = [['rank', "Store's ranking"], ['pop', 'Most popular'], ['pct', 'Biggest discount'], ['low', 'Lowest price'], ['reviews', 'Most reviews']];
   const PICK_MAX = [['', 'Any price'], ['10', '$10 and under'], ['25', '$25 and under'], ['50', '$50 and under'], ['100', '$100 and under'], ['200', '$200 and under']];
   const optionList = (pairs, cur) => pairs.map(([v, l]) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('');
   function prepPicks(data) {
@@ -970,8 +1026,9 @@
     const out = NAME_INTERESTS.filter(([i, rx]) => INT[i] && rx.test(x.name)).map(([i]) => i);
     if (x.type === 'switch-games' && !out.includes('switch')) out.unshift('switch');
     if (!GAMING_TYPES.has(x.type)) {
-      const top = Object.entries(typeInt[x.type] || {}).sort((a, b) => b[1] - a[1]).map(([i]) => i).find((i) => !PLATFORMS.has(i));
-      if (top && !out.includes(top)) out.push(top);
+      const top = Object.entries(typeInt[x.type] || {}).sort((a, b) => b[1] - a[1]).map(([i]) => i).find((i) => !PLATFORMS.has(i))
+        || (TYPES[x.type] || {}).interest; // newer types (TVs, tools, golf) have no hand-picked gifts to learn from yet
+      if (top && INT[top] && !out.includes(top)) out.push(top);
     }
     return out.slice(0, 3);
   }
@@ -996,7 +1053,7 @@
       return {
         id, pick: x.id, name: x.name, emoji: t.emoji || '🎁', category: x.category, type: x.type,
         interests: pickInterests(x, typeInt),
-        ages: x.ages.slice(), typical: x.was || x.price || 0, tags: ['store'], blurb: `${where}.${stars}`, search: x.name,
+        ages: x.ages.slice(), typical: x.was || x.price || 0, tags: ['store'], pop: Math.max(...xs.map((q) => q.pop || 0)) || undefined, blurb: `${where}.${stars}`, search: x.name,
         stores: [...new Set(xs.map((q) => q.store))],
         offers: xs.map((q) => ({ retailer: q.store, retailer_name: pickStore(q), url: q.url, sku: q.sku, price: q.price, checked_at: q.checked_at, label: 'Store best seller' })),
         price: x.price, price_retailer: x.store, price_url: x.url, price_status: x.price ? 'live' : 'typical', price_checked_at: x.checked_at,
@@ -1027,7 +1084,8 @@
       return true;
     });
     const by = { rank: (a, b) => a.score - b.score, pct: (a, b) => (b.pct || 0) - (a.pct || 0) || a.score - b.score,
-      low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), reviews: (a, b) => (b.reviews || 0) - (a.reviews || 0) };
+      low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), reviews: (a, b) => (b.reviews || 0) - (a.reviews || 0),
+      pop: (a, b) => (b.pop || 0) - (a.pop || 0) || a.score - b.score };
     return rows.sort(by[f.sort] || by.rank);
   }
   function pickCard(x) {
@@ -1648,7 +1706,7 @@
     document.addEventListener('click', (e) => {
       const m = $('#menu');
       if (!m.hidden && !e.target.closest('#menu') && !e.target.closest('[data-add]')) closeMenu(false);
-      const t = e.target.closest('[data-clear-filter],[data-clear-filters],[data-toggle-filters],[data-find-quick],[data-more-all],[data-browse-more],[data-to-top],[data-q-drop],[data-store-search],[data-open],[data-add],[data-star],[data-toggle-gift],[data-new-person],[data-new-person-for],[data-example],[data-view-list],[data-edit-person],[data-delete-person],[data-share],[data-print],[data-find-for],[data-custom],[data-status],[data-remove],[data-band],[data-interest],[data-pick-interest],[data-swatch],[data-more],[data-more-interests],[data-reset-find],[data-sort],[data-quick],[data-type],[data-types-toggle],[data-show-list],[data-add-pick],[data-pick-to],[data-new-person-pick],[data-pick-band],[data-picks-more],[data-picks-reset],[data-picks-goto],[data-picks-type],[data-close-drawer],[data-close-modal],[data-copy],[data-copy-text],[data-save-share],[data-got],[data-native-share],[data-copy-shared],[data-note],[data-backup],[data-restore],[data-download-backup],[data-undo],[data-rescrape],#rescrape-btn,#freshness,#theme-btn,#snow-btn,#reset-find,#prefs-toggle,#go-scrape,#save-go,#forget-token,#reload-data');
+      const t = e.target.closest('[data-clear-filter],[data-clear-filters],[data-toggle-filters],[data-find-quick],[data-find-dept],[data-dept-more],[data-more-all],[data-browse-more],[data-to-top],[data-q-drop],[data-store-search],[data-open],[data-add],[data-star],[data-toggle-gift],[data-new-person],[data-new-person-for],[data-example],[data-view-list],[data-edit-person],[data-delete-person],[data-share],[data-print],[data-find-for],[data-custom],[data-status],[data-remove],[data-band],[data-interest],[data-pick-interest],[data-swatch],[data-more],[data-more-interests],[data-reset-find],[data-sort],[data-quick],[data-type],[data-types-toggle],[data-show-list],[data-add-pick],[data-pick-to],[data-new-person-pick],[data-pick-band],[data-picks-more],[data-picks-reset],[data-picks-goto],[data-picks-type],[data-close-drawer],[data-close-modal],[data-copy],[data-copy-text],[data-save-share],[data-got],[data-native-share],[data-copy-shared],[data-note],[data-backup],[data-restore],[data-download-backup],[data-undo],[data-rescrape],#rescrape-btn,#freshness,#theme-btn,#snow-btn,#reset-find,#prefs-toggle,#go-scrape,#save-go,#forget-token,#reload-data');
       if (!t) return;
       const d = t.dataset;
       if (d.add !== undefined) { e.preventDefault(); e.stopPropagation(); const m2 = $('#menu'); if (!m2.hidden && menuTrigger === t) closeMenu(); else openAddMenu(d.add, t); return; }
@@ -1663,6 +1721,8 @@
       if (d.clearFilters !== undefined) { Object.assign(state.browse, { type: '', list: '', interest: '', age: '', max: '', store: '', hot: false, sale: false, live: false, shown: BROWSE_STEP }); renderFilters(); renderBrowse(); return; }
       if (d.toggleFilters !== undefined) { state.filtersOpen = !state.filtersOpen; renderFilters(); return; }
       if (d.findQuick !== undefined) { state.findQuick = d.findQuick; state.shown = FIND_STEP; renderFind(); return; }
+      if (d.findDept !== undefined) { state.findDept = d.findDept; state.shown = FIND_STEP; renderFind(); return; }
+      if (d.deptMore !== undefined) { state.deptAll = !state.deptAll; renderFind(); return; }
       if (d.toTop !== undefined) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       if (d.qDrop !== undefined) { const q = state.browse.q.split(d.qDrop).join(' ').replace(/\s+/g, ' ').trim(); runSearch(q); return; }
       if (d.storeSearch !== undefined) { state.storeQ = d.storeSearch; location.hash = '#stores'; return; }
@@ -1829,6 +1889,7 @@
   }
   // Gifts on a store's or expert's 2026 list get the "Hot this year" seal; gift-guide picks are cited but not sealed.
   function prepItem(it) {
+    it._pop = null;
     it._n = ' ' + fold(it.name) + ' ';
     it._s = ' ' + fold([it.name, it.brand, typeLabel(it), (CATS[it.category] || {}).label].join(' ')) + ' ';
     it._x = ' ' + fold([it.blurb, (it.interests || []).map((i) => (INT[i] || {}).label).join(' ')].join(' ')) + ' ';

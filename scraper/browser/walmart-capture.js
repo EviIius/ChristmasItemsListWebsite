@@ -38,8 +38,10 @@ function walmartCapture(L) {
     (b.groups || []).forEach((g) => (g.members || []).forEach((m) => { if (C[m.key]) f += C[m.key]; }));
     if (i.annualEventV2) f += 'E';
     const p = i.priceInfo || {};
+    // Since late November 2026 Walmart's department pages put prices in priceDetails.priceLines (PRICE, WAS_PRICE).
+    const lines = {}; ((p.priceDetails || {}).priceLines || []).forEach((l) => (l.values || []).forEach((v) => { lines[v.key] = v.value; }));
     const cat = ((i.category || {}).categoryPathId || '').split(':').slice(1, 3).join(':');
-    return [i.usItemId, num(p.linePrice || p.itemPrice || p.priceRangeString), num(p.wasPrice), i.sellerName === 'Walmart.com' ? 'W' : 'M', cat,
+    return [i.usItemId, num(lines.PRICE || p.linePrice || p.itemPrice || p.priceRangeString || i.price), num(lines.WAS_PRICE || p.wasPrice), i.sellerName === 'Walmart.com' ? 'W' : 'M', cat,
       [...new Set(f)].join(''), i.averageRating ? (+i.averageRating).toFixed(1) : '', i.numberOfReviews || '',
       walmartPhoto((i.imageInfo || {}).thumbnailUrl || i.image),
       i.name.replace(/[|\n\t]/g, ' ').replace(/"/g, '″').replace(/\s+/g, ' ').trim().slice(0, 80)].join('|');

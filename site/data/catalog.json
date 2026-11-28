@@ -323,12 +323,14 @@
   "squishies": {
    "label": "Squishies & fidgets",
    "emoji": "🫧",
-   "short": "squishies"
+   "short": "squishies",
+   "for": "kids"
   },
   "plush": {
    "label": "Stuffed animals & plush",
    "emoji": "🧸",
-   "short": "plush"
+   "short": "plush",
+   "for": "kids"
   },
   "lego": {
    "label": "LEGO & building",
@@ -373,17 +375,20 @@
   "dolls": {
    "label": "Dolls & pretend play",
    "emoji": "🏡",
-   "short": "dolls and pretend play"
+   "short": "dolls and pretend play",
+   "for": "kids"
   },
   "pets": {
    "label": "Interactive pets & creatures",
    "emoji": "🐣",
-   "short": "interactive pets"
+   "short": "interactive pets",
+   "for": "kids"
   },
   "vehicles": {
    "label": "Cars, trucks & RC",
    "emoji": "🚗",
-   "short": "cars and trucks"
+   "short": "cars and trucks",
+   "for": "kids"
   },
   "arts": {
    "label": "Arts & crafts",
@@ -406,7 +411,7 @@
    "short": "board games"
   },
   "outdoor": {
-   "label": "Outdoor & sports",
+   "label": "Outdoors & sports",
    "emoji": "⚽",
    "short": "sports and outdoors"
   },
@@ -421,22 +426,22 @@
    "short": "tech"
   },
   "beauty": {
-   "label": "Beauty & self-care",
+   "label": "Beauty, grooming & self-care",
    "emoji": "💄",
    "short": "beauty"
   },
   "fashion": {
-   "label": "Clothes & accessories",
+   "label": "Clothes, shoes & style",
    "emoji": "👟",
    "short": "clothes"
   },
   "room": {
-   "label": "Room decor & cozy",
+   "label": "Home & cozy",
    "emoji": "🛋️",
-   "short": "room decor"
+   "short": "home and cozy things"
   },
   "kitchen": {
-   "label": "Cooking & kitchen",
+   "label": "Cooking, coffee & kitchen",
    "emoji": "🍳",
    "short": "cooking"
   },
@@ -448,7 +453,8 @@
   "baby": {
    "label": "Baby & toddler",
    "emoji": "🍼",
-   "short": "baby toys"
+   "short": "baby toys",
+   "for": "kids"
   },
   "giftcards": {
    "label": "Gift cards",
@@ -458,7 +464,8 @@
   "pretend": {
    "label": "Pretend play",
    "emoji": "🛒",
-   "short": "pretend play"
+   "short": "pretend play",
+   "for": "kids"
   },
   "fitness": {
    "label": "Fitness & wellness",
@@ -469,68 +476,105 @@
    "label": "Travel",
    "emoji": "🧳",
    "short": "travel"
+  },
+  "tools": {
+   "label": "Tools, cars & DIY",
+   "emoji": "🛠️",
+   "short": "tools and cars"
   }
  },
  "categories": {
-  "baby": {
-   "label": "Baby & toddler"
+  "tech": {
+   "label": "Tech & gadgets",
+   "for": "grown"
   },
-  "toys": {
-   "label": "Toys"
-  },
-  "plush": {
-   "label": "Plush"
-  },
-  "squishy": {
-   "label": "Squishies"
-  },
-  "building": {
-   "label": "Building sets"
-  },
-  "videogames": {
-   "label": "Video games"
+  "audio": {
+   "label": "Headphones, speakers & music",
+   "for": "all"
   },
   "consoles": {
-   "label": "Consoles & accessories"
+   "label": "Consoles, controllers & PC",
+   "for": "all"
   },
-  "cards": {
-   "label": "Trading cards"
-  },
-  "tech": {
-   "label": "Tech"
-  },
-  "arts": {
-   "label": "Arts & crafts"
-  },
-  "stem": {
-   "label": "Science & STEM"
-  },
-  "books": {
-   "label": "Books & music"
-  },
-  "games": {
-   "label": "Board & card games"
-  },
-  "outdoor": {
-   "label": "Outdoor & sports"
-  },
-  "beauty": {
-   "label": "Beauty"
+  "videogames": {
+   "label": "Video games",
+   "for": "all"
   },
   "fashion": {
-   "label": "Clothes & accessories"
+   "label": "Clothes & shoes",
+   "for": "grown"
   },
-  "room": {
-   "label": "Room & cozy"
+  "accessories": {
+   "label": "Bags, jewelry & watches",
+   "for": "grown"
+  },
+  "beauty": {
+   "label": "Beauty & grooming",
+   "for": "grown"
   },
   "kitchen": {
-   "label": "Kitchen & drinkware"
+   "label": "Kitchen & coffee",
+   "for": "grown"
+  },
+  "room": {
+   "label": "Home & cozy",
+   "for": "all"
+  },
+  "outdoor": {
+   "label": "Sports, fitness & outdoors",
+   "for": "all"
+  },
+  "tools": {
+   "label": "Tools, car & everyday carry",
+   "for": "grown"
   },
   "collectibles": {
-   "label": "Collectibles"
+   "label": "Collectibles",
+   "for": "all"
+  },
+  "cards": {
+   "label": "Trading cards",
+   "for": "all"
+  },
+  "games": {
+   "label": "Board games & puzzles",
+   "for": "all"
+  },
+  "books": {
+   "label": "Books & journals",
+   "for": "all"
+  },
+  "building": {
+   "label": "Building sets",
+   "for": "all"
+  },
+  "arts": {
+   "label": "Arts & crafts",
+   "for": "kids"
+  },
+  "stem": {
+   "label": "Science & STEM",
+   "for": "kids"
+  },
+  "toys": {
+   "label": "Toys",
+   "for": "kids"
+  },
+  "plush": {
+   "label": "Plush",
+   "for": "kids"
+  },
+  "squishy": {
+   "label": "Squishies & slime",
+   "for": "kids"
+  },
+  "baby": {
+   "label": "Baby & toddler",
+   "for": "kids"
   },
   "giftcards": {
-   "label": "Gift cards"
+   "label": "Gift cards",
+   "for": "all"
   }
  },
  "items": [
@@ -1808,7 +1852,7 @@
    ],
    "ages": [
     8,
-    30
+    17
    ],
    "typical": 79.99,
    "tags": [
@@ -2119,7 +2163,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 9.99,
    "range": [
@@ -2165,7 +2209,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 7.99,
    "range": [
@@ -2199,7 +2243,7 @@
    ],
    "ages": [
     5,
-    30
+    17
    ],
    "typical": 5.0,
    "range": [
@@ -2236,7 +2280,7 @@
    ],
    "ages": [
     5,
-    30
+    17
    ],
    "typical": 9.99,
    "range": [
@@ -2269,7 +2313,7 @@
    ],
    "ages": [
     5,
-    30
+    17
    ],
    "typical": 7.99,
    "tags": [
@@ -2354,7 +2398,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 16.99,
    "range": [
@@ -2400,7 +2444,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 44.99,
    "range": [
@@ -2432,7 +2476,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 14.99,
    "range": [
@@ -2481,7 +2525,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 14.99,
    "range": [
@@ -5120,7 +5164,7 @@
    "name": "Apple AirPods 4",
    "brand": "Apple",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "interests": [
     "tech",
     "music"
@@ -5152,7 +5196,7 @@
    "name": "Apple AirPods Pro 3",
    "brand": "Apple",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "interests": [
     "tech",
     "music"
@@ -5262,7 +5306,7 @@
    "name": "JBL Clip 5 Bluetooth speaker",
    "brand": "JBL",
    "emoji": "🔊",
-   "category": "tech",
+   "category": "audio",
    "interests": [
     "music",
     "tech",
@@ -5297,7 +5341,7 @@
    "name": "JBL Flip 7 Bluetooth speaker",
    "brand": "JBL",
    "emoji": "🔊",
-   "category": "tech",
+   "category": "audio",
    "interests": [
     "music",
     "tech"
@@ -5331,7 +5375,7 @@
    "name": "Volume-limited kids' headphones",
    "brand": "JLab and others",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "interests": [
     "music",
     "tech"
@@ -5610,7 +5654,7 @@
    "name": "Fuzzy socks",
    "brand": "Various",
    "emoji": "🧦",
-   "category": "fashion",
+   "category": "accessories",
    "interests": [
     "fashion",
     "room"
@@ -5681,7 +5725,7 @@
    "name": "Crocs Jibbitz charm packs",
    "brand": "Crocs",
    "emoji": "✨",
-   "category": "fashion",
+   "category": "accessories",
    "interests": [
     "fashion"
    ],
@@ -5741,7 +5785,7 @@
    "name": "lululemon Everywhere Belt Bag",
    "brand": "lululemon",
    "emoji": "👜",
-   "category": "fashion",
+   "category": "accessories",
    "interests": [
     "fashion"
    ],
@@ -5771,7 +5815,7 @@
    "name": "Carhartt knit cuffed beanie",
    "brand": "Carhartt",
    "emoji": "🧢",
-   "category": "fashion",
+   "category": "accessories",
    "interests": [
     "fashion",
     "outdoor"
@@ -6002,7 +6046,7 @@
    "name": "Claw clips, scrunchies and hair accessories",
    "brand": "Various",
    "emoji": "🎀",
-   "category": "fashion",
+   "category": "accessories",
    "interests": [
     "fashion",
     "beauty"
@@ -7396,7 +7440,7 @@
    ],
    "ages": [
     8,
-    30
+    17
    ],
    "typical": 57.99,
    "tags": [],
@@ -7533,7 +7577,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 23.94,
    "tags": [],
@@ -7686,7 +7730,7 @@
    ],
    "ages": [
     6,
-    30
+    17
    ],
    "typical": 13.49,
    "range": [
@@ -7763,7 +7807,7 @@
    ],
    "ages": [
     6,
-    30
+    17
    ],
    "typical": 9.99,
    "range": [
@@ -7803,7 +7847,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 15.99,
    "tags": [],
@@ -7838,7 +7882,7 @@
    ],
    "ages": [
     3,
-    30
+    17
    ],
    "typical": 5.99,
    "range": [
@@ -8386,7 +8430,7 @@
    ],
    "ages": [
     6,
-    30
+    17
    ],
    "typical": 7.99,
    "tags": [],
@@ -8421,7 +8465,7 @@
    ],
    "ages": [
     1,
-    30
+    17
    ],
    "typical": 15.0,
    "tags": [],
@@ -8919,7 +8963,7 @@
    ],
    "ages": [
     8,
-    30
+    17
    ],
    "typical": 58.0,
    "tags": [],
@@ -9564,7 +9608,7 @@
    ],
    "ages": [
     6,
-    30
+    17
    ],
    "typical": 14.99,
    "tags": [],
@@ -10174,7 +10218,7 @@
    "name": "Apple AirPods 5",
    "brand": "Apple",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "type": "earbuds",
    "interests": [
     "tech",
@@ -10219,7 +10263,7 @@
    "name": "Samsung Galaxy Buds 4 Pro",
    "brand": "Samsung",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "type": "earbuds",
    "interests": [
     "tech",
@@ -10258,7 +10302,7 @@
    "name": "Bose Noise Cancelling Wired Earbuds (USB-C)",
    "brand": "Bose",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "type": "earbuds",
    "interests": [
     "tech",
@@ -10288,7 +10332,7 @@
    "name": "Shokz OpenRun",
    "brand": "Shokz",
    "emoji": "🏃",
-   "category": "tech",
+   "category": "audio",
    "type": "headphones",
    "interests": [
     "fitness",
@@ -10334,7 +10378,7 @@
    "name": "Beats Studio Pro",
    "brand": "Beats",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "type": "headphones",
    "interests": [
     "tech",
@@ -10374,7 +10418,7 @@
    "name": "Beats Solo 4",
    "brand": "Beats",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "type": "headphones",
    "interests": [
     "tech",
@@ -10408,7 +10452,7 @@
    "name": "Sony WH-1000XM6",
    "brand": "Sony",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "type": "headphones",
    "interests": [
     "tech",
@@ -10443,7 +10487,7 @@
    "name": "Bose QuietComfort Headphones",
    "brand": "Bose",
    "emoji": "🎧",
-   "category": "tech",
+   "category": "audio",
    "type": "headphones",
    "interests": [
     "tech",
@@ -10479,7 +10523,7 @@
    "name": "Bose SoundLink Flex (2nd Gen)",
    "brand": "Bose",
    "emoji": "🔊",
-   "category": "tech",
+   "category": "audio",
    "type": "speakers",
    "interests": [
     "music",
@@ -10529,7 +10573,7 @@
    "name": "JBL Go 4",
    "brand": "JBL",
    "emoji": "🔊",
-   "category": "tech",
+   "category": "audio",
    "type": "speakers",
    "interests": [
     "music"
@@ -10562,7 +10606,7 @@
    "name": "Soundcore Select 4 Go",
    "brand": "Soundcore",
    "emoji": "🔊",
-   "category": "tech",
+   "category": "audio",
    "type": "speakers",
    "interests": [
     "music"
@@ -10602,7 +10646,7 @@
    "name": "Audio-Technica AT-LP60X Turntable",
    "brand": "Audio-Technica",
    "emoji": "💿",
-   "category": "tech",
+   "category": "audio",
    "type": "speakers",
    "interests": [
     "music",
@@ -10637,7 +10681,7 @@
    "name": "Crosley C6 Record Player",
    "brand": "Crosley",
    "emoji": "💿",
-   "category": "tech",
+   "category": "audio",
    "type": "speakers",
    "interests": [
     "music",
@@ -10672,7 +10716,7 @@
    "name": "Tiny Vinyl Record Player",
    "brand": "Tiny Vinyl",
    "emoji": "💿",
-   "category": "tech",
+   "category": "audio",
    "type": "speakers",
    "interests": [
     "music",
@@ -10706,7 +10750,7 @@
    "name": "KPop Demon Hunters Soundtrack on Vinyl",
    "brand": "Netflix Music",
    "emoji": "💿",
-   "category": "books",
+   "category": "audio",
    "type": "vinyl",
    "interests": [
     "kpop",
@@ -12855,7 +12899,7 @@
    "name": "Bombas Gripper House Socks",
    "brand": "Bombas",
    "emoji": "🧦",
-   "category": "fashion",
+   "category": "accessories",
    "type": "accessories",
    "interests": [
     "fashion",
@@ -12883,7 +12927,7 @@
    "name": "Claw Clip Set",
    "brand": "Jenny Lemons",
    "emoji": "💇",
-   "category": "fashion",
+   "category": "accessories",
    "type": "accessories",
    "interests": [
     "fashion",
@@ -12916,7 +12960,7 @@
    "name": "Custom Phone Case (CASETiFY, BaubleBar)",
    "brand": "CASETiFY",
    "emoji": "📱",
-   "category": "fashion",
+   "category": "accessories",
    "type": "accessories",
    "interests": [
     "fashion",
@@ -12949,7 +12993,7 @@
    "name": "Birthstone Stacking Ring",
    "brand": "Made by Mary",
    "emoji": "💍",
-   "category": "fashion",
+   "category": "accessories",
    "type": "jewelry",
    "interests": [
     "fashion"
@@ -12980,7 +13024,7 @@
    "name": "Carhartt Leather Trifold Wallet",
    "brand": "Carhartt",
    "emoji": "👛",
-   "category": "fashion",
+   "category": "accessories",
    "type": "accessories",
    "interests": [
     "fashion"
@@ -13008,7 +13052,7 @@
    "name": "Coach Shoulder Bag (Plaza or Utility Tote)",
    "brand": "Coach",
    "emoji": "👜",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "fashion"
@@ -13053,7 +13097,7 @@
    "name": "Longchamp Le Pliage Tote",
    "brand": "Longchamp",
    "emoji": "👜",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "fashion",
@@ -13086,7 +13130,7 @@
    "name": "Nike Elite Backpack",
    "brand": "Nike",
    "emoji": "🎒",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "fashion",
@@ -13118,7 +13162,7 @@
    "name": "The North Face Borealis Backpack",
    "brand": "The North Face",
    "emoji": "🎒",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "outdoor",
@@ -13153,7 +13197,7 @@
    "name": "Carhartt Classic Laptop Backpack",
    "brand": "Carhartt",
    "emoji": "🎒",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "fashion"
@@ -13180,7 +13224,7 @@
    "name": "Baggu Puffy Laptop Sleeve",
    "brand": "Baggu",
    "emoji": "💻",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "fashion",
@@ -13213,7 +13257,7 @@
    "name": "Away The Carry-On",
    "brand": "Away",
    "emoji": "🧳",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "travel"
@@ -13244,7 +13288,7 @@
    "name": "Patagonia Black Hole Duffel",
    "brand": "Patagonia",
    "emoji": "👝",
-   "category": "fashion",
+   "category": "accessories",
    "type": "bags",
    "interests": [
     "travel",
@@ -13551,17 +13595,19 @@
   "earbuds": {
    "label": "Earbuds",
    "emoji": "🎧",
-   "category": "tech"
+   "category": "audio",
+   "practical": true
   },
   "headphones": {
    "label": "Headphones",
    "emoji": "🎧",
-   "category": "tech"
+   "category": "audio",
+   "practical": true
   },
   "speakers": {
    "label": "Speakers & record players",
    "emoji": "🔊",
-   "category": "tech"
+   "category": "audio"
   },
   "cameras": {
    "label": "Cameras & photo printers",
@@ -13571,27 +13617,32 @@
   "tablets": {
    "label": "Tablets & e-readers",
    "emoji": "📱",
-   "category": "tech"
+   "category": "tech",
+   "practical": true
   },
   "computers": {
    "label": "Laptops",
    "emoji": "💻",
-   "category": "tech"
+   "category": "tech",
+   "practical": true
   },
   "wearables": {
-   "label": "Watches, rings & trackers",
+   "label": "Smartwatches & smart glasses",
    "emoji": "⌚",
-   "category": "tech"
+   "category": "tech",
+   "practical": true
   },
   "smart-home": {
    "label": "Smart home & gadgets",
    "emoji": "🏠",
-   "category": "tech"
+   "category": "tech",
+   "practical": true
   },
   "chargers": {
-   "label": "Chargers, trackers & travel tech",
+   "label": "Chargers, trackers & phone gear",
    "emoji": "🔋",
-   "category": "tech"
+   "category": "tech",
+   "practical": true
   },
   "kids-tech": {
    "label": "Kids' audio players & tech",
@@ -13659,9 +13710,9 @@
    "category": "books"
   },
   "vinyl": {
-   "label": "Vinyl records",
+   "label": "Records & vinyl",
    "emoji": "💿",
-   "category": "books"
+   "category": "audio"
   },
   "board-games": {
    "label": "Board games",
@@ -13701,7 +13752,8 @@
   "fitness": {
    "label": "Fitness & recovery",
    "emoji": "🏋️",
-   "category": "outdoor"
+   "category": "outdoor",
+   "practical": true
   },
   "lip": {
    "label": "Lip care",
@@ -13731,7 +13783,8 @@
   "hair-tools": {
    "label": "Hair tools",
    "emoji": "💇",
-   "category": "beauty"
+   "category": "beauty",
+   "practical": true
   },
   "kids-makeup": {
    "label": "Kids' makeup & vanities",
@@ -13741,12 +13794,14 @@
   "shoes": {
    "label": "Shoes & slippers",
    "emoji": "👟",
-   "category": "fashion"
+   "category": "fashion",
+   "practical": true
   },
   "outerwear": {
    "label": "Jackets & fleece",
    "emoji": "🧥",
-   "category": "fashion"
+   "category": "fashion",
+   "practical": true
   },
   "clothing": {
    "label": "Hoodies, sweats & pajamas",
@@ -13756,27 +13811,30 @@
   "bags": {
    "label": "Bags, backpacks & luggage",
    "emoji": "🎒",
-   "category": "fashion"
+   "category": "accessories",
+   "practical": true
   },
   "jewelry": {
    "label": "Jewelry",
    "emoji": "💍",
-   "category": "fashion"
+   "category": "accessories"
   },
   "accessories": {
-   "label": "Socks, hats & accessories",
+   "label": "Hats, gloves & sunglasses",
    "emoji": "🧦",
-   "category": "fashion"
+   "category": "accessories"
   },
   "lighting": {
    "label": "Lights & lamps",
    "emoji": "💡",
-   "category": "room"
+   "category": "room",
+   "practical": true
   },
   "cozy": {
    "label": "Blankets & cozy",
    "emoji": "🛋️",
-   "category": "room"
+   "category": "room",
+   "practical": true
   },
   "decor": {
    "label": "Room decor & fun",
@@ -13786,12 +13844,14 @@
   "appliances": {
    "label": "Kitchen appliances",
    "emoji": "🍦",
-   "category": "kitchen"
+   "category": "kitchen",
+   "practical": true
   },
   "drinkware": {
    "label": "Water bottles & mugs",
    "emoji": "🥤",
-   "category": "kitchen"
+   "category": "kitchen",
+   "practical": true
   },
   "blind-boxes": {
    "label": "Blind boxes & surprises",
@@ -13812,6 +13872,115 @@
    "label": "Gift cards",
    "emoji": "💳",
    "category": "giftcards"
+  },
+  "tvs": {
+   "label": "TVs & streaming",
+   "emoji": "📺",
+   "category": "tech",
+   "practical": true,
+   "interest": "tech"
+  },
+  "drones": {
+   "label": "Drones",
+   "emoji": "🛸",
+   "category": "tech",
+   "interest": "tech"
+  },
+  "computer-gear": {
+   "label": "Keyboards, mice & desk gear",
+   "emoji": "⌨️",
+   "category": "tech",
+   "practical": true,
+   "interest": "tech"
+  },
+  "instruments": {
+   "label": "Instruments & DJ gear",
+   "emoji": "🎸",
+   "category": "audio",
+   "interest": "music"
+  },
+  "watches": {
+   "label": "Watches",
+   "emoji": "⌚",
+   "category": "accessories",
+   "practical": true,
+   "interest": "fashion"
+  },
+  "luggage": {
+   "label": "Luggage & travel gear",
+   "emoji": "🧳",
+   "category": "accessories",
+   "practical": true,
+   "interest": "travel"
+  },
+  "grooming": {
+   "label": "Shavers & grooming",
+   "emoji": "🪒",
+   "category": "beauty",
+   "practical": true,
+   "interest": "beauty"
+  },
+  "cookware": {
+   "label": "Cookware & knives",
+   "emoji": "🍳",
+   "category": "kitchen",
+   "practical": true,
+   "interest": "kitchen"
+  },
+  "coffee": {
+   "label": "Coffee & espresso",
+   "emoji": "☕",
+   "category": "kitchen",
+   "practical": true,
+   "interest": "kitchen"
+  },
+  "cleaning": {
+   "label": "Vacuums & cleaning",
+   "emoji": "🧹",
+   "category": "room",
+   "practical": true,
+   "interest": "room"
+  },
+  "camping": {
+   "label": "Camping, coolers & lights",
+   "emoji": "🏕️",
+   "category": "outdoor",
+   "practical": true,
+   "interest": "outdoor"
+  },
+  "grills": {
+   "label": "Grills & backyard",
+   "emoji": "🔥",
+   "category": "outdoor",
+   "interest": "outdoor"
+  },
+  "golf": {
+   "label": "Golf",
+   "emoji": "⛳",
+   "category": "outdoor",
+   "practical": true,
+   "interest": "outdoor"
+  },
+  "tools": {
+   "label": "Tools & workshop",
+   "emoji": "🛠️",
+   "category": "tools",
+   "practical": true,
+   "interest": "tools"
+  },
+  "car-gear": {
+   "label": "Car gear",
+   "emoji": "🚗",
+   "category": "tools",
+   "practical": true,
+   "interest": "tools"
+  },
+  "edc": {
+   "label": "Flashlights & everyday carry",
+   "emoji": "🔦",
+   "category": "tools",
+   "practical": true,
+   "interest": "tools"
   }
  },
  "hot_lists": {

@@ -193,6 +193,9 @@ T = catalog.get("types", {})
 check(T and all(i.get("type") in T and T[i["type"]]["category"] == i["category"] for i in items), f"catalog: every gift has a product type in its category ({len(T)} types)")
 check(all(t["category"] in catalog["categories"] and t["label"] and t["emoji"] for t in T.values()), "catalog: product types are labeled and grouped")
 used = {i["type"] for i in items}
+# Newer grown-up types (TVs, tools, golf...) may be filled by store best sellers alone.
+_picks = CATALOG.parent / "store-picks.json"
+used |= {x["type"] for x in json.loads(_picks.read_text())["items"]} if _picks.exists() else set()
 check(not (set(T) - used), "catalog: every product type has at least one gift" + (f" (empty: {sorted(set(T) - used)})" if set(T) - used else ""))
 H = catalog.get("hot_lists", {})
 check(H and all(set(i.get("lists", [])) <= set(H) for i in items), f"catalog: every hot list a gift cites is defined ({len(H)} lists)")
@@ -299,14 +302,22 @@ TYPE_CASES = {
     "Apple AirPods Max Over-Ear Headphones with USB-C, Blue": "headphones",
     "Apple AirPods Pro 3": "earbuds",
     "Carhartt Adult Acrylic Watch Hat (Carhartt Brown)": "accessories",
+    "Ray-Ban Meta Wayfarer (Gen 3) AI Glasses, Matte Black": "wearables",
+    "Samsung 55 Class U8000H Series Crystal UHD 4K UHD Smart TV": "tvs",
+    "Keurig K-Express Essentials Black Single-Serve K-Cup Pod Coffee Maker": "coffee",
+    "Greenworks Pro PowerAll 24V Drill, Driver Bundle": "tools",
+    "Barbie Dream Camper Playset with Roof Tent, BBQ Grill with Color-Change Feature": "playsets",
+    "PowerA Play & Charge Kit for Xbox Series X S": "chargers",
+    "Fujifilm Instax Mini 12 Instant Camera with Case": "cameras",
+    "Versace Eros Eau de Toilette Spray, Cologne for Men, 1.7 Oz": "fragrance",
 }
 wrong = {n: (sp.classify(n), t) for n, t in TYPE_CASES.items() if sp.classify(n) != t}
 check(not wrong, "store picks: product names land in the right product type" + (f" {wrong}" if wrong else ""))
 DROPS = ["Best Choice Products 6ft Pre-Lit Flocked Artificial Aspen Noble Fir Christmas Tr", "(Open Box) Apple AirPods Max Over-Ear Headphones",
-         "Samsung 55 Class U8000H Series Crystal UHD 4K UHD Smart TV", "Frigidaire 5.0 Cu. ft. Garage Ready Chest Freezer",
-         "Verizon iPhone 18 Pro 256GB Burgundy", "Greenworks Pro PowerAll 24V Drill, Driver Bundle", "Restored Premium Dyson Supersonic Hair Dryer",
+         "Set of 4 Accelera X-Grip 205/60R16 96H XL Winter Tires", "Frigidaire 5.0 Cu. ft. Garage Ready Chest Freezer",
+         "Verizon iPhone 18 Pro 256GB Burgundy", "Charmin Ultra Soft Toilet Paper, 18 Mega Rolls", "Restored Premium Dyson Supersonic Hair Dryer",
          "Hickory Farms $9.97 Meat & Cheese Gift Box Gourmet Charcuterie Set", "Haribo Holiday Filled Tube Goldbears 2.53oz Gummy Candy"]
-check(all(sp.classify(n) == "drop" for n in DROPS), "store picks: groceries, TVs, appliances, tools, phones and open-box items are left out")
+check(all(sp.classify(n) == "drop" for n in DROPS), "store picks: groceries, household supplies, car parts, big appliances, phones and open-box items are left out")
 check(sp.classify("Bluey: Little Library 4-Book Box Set (Hardcover)", "3920:582053", [1, 3]) == "picture-books"
       and sp.classify("Some Novel Title (Hardcover)", "3920:1233541", [13, 17]) == "ya-books", "store picks: books are sorted by the ages they're for")
 check(sp.ages_from_name("LeapFrog LeapMove, Ages 4-7 Years Old") == (4, 7) and sp.ages_from_name("LEGO set, Ages 9+") == (9, None)
@@ -327,7 +338,7 @@ CAP = """#run walmart 2026-11-22T19:20:23Z
 111|19.97|29.99|W|4171:4186|BH|4.7|150|LEGO Botanicals Cozy Plants - Building Toy, Ages 9+
 222|89.99||M|4171:4187|B|4.7|717|KPop Demon Hunters Mira Singing Doll
 333|4.97||M|4171:4187||4.0|3|Mystery Doll From A Marketplace Shop
-444|149.00||W|3944:1060825|B|4.4|7617|VIZIO 55 Class Mini LED 4K QLED Smart TV
+444|149.00||W|4044:90548|B|4.4|7617|Frigidaire 3.1 Cu Ft Mini Fridge with Freezer
 #list wm-deals-toys page=1 count=2 maxPage=1
 =111
 555|5.00||M|4171:4187|R|4.0|3|Tiny Doll Sold By A Marketplace Shop
@@ -357,7 +368,7 @@ with tempfile.TemporaryDirectory() as td:
                        "offers": [{"retailer": "walmart", "url": "https://www.walmart.com/ip/777", "sku": "777"}]}]}
     out, obs, st = sp.build(mini, [cap], now)
     by = {x["sku"]: x for x in out["items"]}
-    check(set(by) == {"111", "222", "333"}, "store picks: TVs and few-review marketplace listings on deal pages are left out; the store's own top lists keep theirs")
+    check(set(by) == {"111", "222", "333"}, "store picks: appliances like mini fridges and few-review marketplace listings on deal pages are left out; the store's own top lists keep theirs")
     lego = by["111"]
     check(lego["gift"] == "lego-cozy" and lego["type"] == "lego" and lego["was"] == 29.99 and lego["pct"] == 33
           and lego["flags"] == ["best-seller", "deal"] and lego["lists"] == ["wm-top-toys", "wm-deals-toys"]

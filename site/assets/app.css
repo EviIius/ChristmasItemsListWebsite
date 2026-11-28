@@ -543,6 +543,11 @@ details.store-links .rows { margin-top: 6px; }
 .chip-btn.is-on { background: var(--pine); color: #fff; border-color: var(--pine); }
 .chip-btn.is-on .n { color: rgba(255, 255, 255, 0.8); }
 .chip-btn:disabled { opacity: 0.45; cursor: default; }
+.dept-row { margin-top: -6px; align-items: center; }
+.dept-row[hidden] { display: none; }
+.dept-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-right: 2px; }
+.chip-dept { padding: 5px 11px; font-size: 0.84rem; }
+.dept-more { font-size: 0.86rem; font-weight: 600; padding: 4px 6px; }
 .more-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; padding: 18px 0 8px; text-align: center; grid-column: 1 / -1; }
 .more-row .more-btn { justify-self: auto; }
 .understood { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: -4px 0 14px; }

@@ -293,6 +293,27 @@ const asTypical = (id) => {
     assert.equal((element('#top-picks').innerHTML.match(/class="gift"/g) || []).length, before + 24);
     app.state.findQuick = ''; app.state.shown = 24; app.renderFind();
   });
+  await check('Find for a 25-year-old: grown-up ideas first, departments, practical gifts and a popularity sort', () => {
+    app.state.find = Object.assign({}, app.state.find, { who: '', age: 25, budget: 700, interests: [], hot: false, deals: false, live: false });
+    app.state.findQuick = ''; app.state.findDept = ''; app.state.shown = 48; app.renderFind();
+    const kids = new Set(Object.entries(data.categories).filter(([, c]) => c.for === 'kids').map(([k]) => k));
+    const top = app.findView.slice(0, 48);
+    assert(top.length === 48 && !top.some((it) => kids.has(it.category)), top.filter((it) => kids.has(it.category)).map((it) => it.name).slice(0, 3).join(' | '));
+    assert(!top.some((it) => /\b(?:kids?|toddler|picture book)\b/i.test(it.name)), top.filter((it) => /\bkids?\b/i.test(it.name)).map((it) => it.name).join(' | '));
+    assert(new Set(top.map((it) => it.category)).size >= 5, 'a mix of departments');
+    assert(element('#find-dept').innerHTML.includes('data-find-dept="tech"') && element('#find-dept').innerHTML.includes('data-find-dept="fashion"'));
+    app.state.findDept = 'kitchen'; app.renderFind();
+    assert(app.findView.length && app.findView.every((it) => it.category === 'kitchen'));
+    app.state.findDept = ''; app.state.findQuick = 'practical'; app.renderFind();
+    assert(app.findView.length > 20 && app.findView.every((it) => data.types[it.type].practical));
+    app.state.findQuick = ''; app.renderFindPrefs(); app.renderFind();
+    assert(element('#interests').innerHTML.indexOf('data-interest="tech"') < element('#interests').innerHTML.indexOf('data-interest="squishies"'), 'grown-up interests come first');
+    app.state.browse = Object.assign(app.state.browse, { q: '', type: 'cat:tech', interest: '', age: '', max: '', store: '', hot: false, sale: false, live: false, list: '', sort: 'pop', shown: 60 }); app.renderBrowse();
+    const pops = app.browseView.map((it) => it._pop);
+    assert(pops.length > 10 && pops.every((v, i) => !i || pops[i - 1] >= v), 'Most popular sorts by popularity');
+    app.state.browse = Object.assign(app.state.browse, { type: '', sort: 'match' });
+    app.state.find = Object.assign({}, app.state.find, { age: 9, budget: 100 }); app.state.shown = 24; app.renderFind();
+  });
   await check("store picks: every pick is typed, aged and links to the store's product page", () => {
     const P = app.picks;
     assert(P.items.length >= 300, `${P.items.length} picks`);
@@ -303,7 +324,7 @@ const asTypical = (id) => {
       assert(x.price == null || x.price > 0, x.id);
       if (x.was) assert(x.was > x.price && x.pct === Math.round((x.was - x.price) / x.was * 100), x.id);
       assert(x.lists.length && x.lists.every((l) => P.lists[l]) && Object.keys(x.rank).sort().join() === x.lists.slice().sort().join(), x.id);
-      assert(!/open box|christmas tree|freezer|refrigerator|smart tv/i.test(x.name), x.name);
+      assert(!/open box|christmas tree|freezer|refrigerator|toilet paper|winter tires/i.test(x.name), x.name);
       if (x.gift) assert(app.byId[x.gift], x.gift);
     }
   });

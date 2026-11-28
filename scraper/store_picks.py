@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import re
 import subprocess
 import sys
@@ -198,6 +199,51 @@ LISTS = {
     "bn-teen-books": ("Barnes & Noble teen & YA books", "B&N teen books", "https://www.barnesandnoble.com/collections/books/teens-ya", "age", (13, 17)),
     "bn-manga": ("Barnes & Noble manga & graphic novels", None, "https://www.barnesandnoble.com/collections/books/graphic-novels-comics-manga", "hot", (13, 30)),
     "bn-boxed-sets": ("Barnes & Noble kids' boxed sets", None, "https://www.barnesandnoble.com/collections/books/kids-boxed-sets", "hot", (5, 12)),
+    # Walmart's best sellers by department, read for grown-up gifts (Nov 28). Only products with real review counts are copied.
+    "wm-headphones": ("Walmart best-selling headphones", "Headphones", "https://www.walmart.com/browse/3944_133251_1095191?sort=best_seller", "hot", None),
+    "wm-speakers": ("Walmart best-selling Bluetooth speakers", "Bluetooth speakers", "https://www.walmart.com/browse/3944_133251_96469_615879?sort=best_seller", "hot", None),
+    "wm-soundbars": ("Walmart best-selling soundbars", "Soundbars", "https://www.walmart.com/browse/3944_133251_8375901_1230415_1107398?sort=best_seller", "hot", (18, 30)),
+    "wm-wearables": ("Walmart best-selling smartwatches & wearables", "Smartwatches", "https://www.walmart.com/browse/3944_1229723?sort=best_seller", "hot", None),
+    "wm-premium-tech": ("Walmart premium tech", "Premium tech", "https://www.walmart.com/browse/3944_8641540?sort=best_seller", "hot", None),
+    "wm-tablets": ("Walmart best-selling iPads & tablets", "Tablets", "https://www.walmart.com/browse/3944_1078524?sort=best_seller", "hot", None),
+    "wm-laptops": ("Walmart best-selling laptops", "Laptops", "https://www.walmart.com/browse/3944_1089430_3951_132960?sort=best_seller", "hot", (18, 30)),
+    "wm-tvs": ("Walmart best-selling smart TVs", "Smart TVs", "https://www.walmart.com/browse/3944_1060825_1236349_1229817?sort=best_seller", "hot", (18, 30)),
+    "wm-streaming": ("Walmart best-selling streaming devices", "Streaming devices", "https://www.walmart.com/browse/3944_77622_7549938_1229631_1085065?sort=best_seller", "hot", (18, 30)),
+    "wm-projectors": ("Walmart best-selling projectors", "Projectors", "https://www.walmart.com/browse/3944_77622_7549938_1230491?sort=best_seller", "hot", (18, 30)),
+    "wm-instant-cameras": ("Walmart best-selling instant cameras", "Instant cameras", "https://www.walmart.com/browse/3944_133277_1070984?sort=best_seller", "hot", None),
+    "wm-action-cameras": ("Walmart best-selling action cameras", "Action cameras", "https://www.walmart.com/browse/3944_133277_1100765?sort=best_seller", "hot", None),
+    "wm-drones": ("Walmart best-selling drones", "Drones", "https://www.walmart.com/browse/3944_5525941_8120586?sort=best_seller", "hot", None),
+    "wm-smart-home": ("Walmart best-selling smart home", "Smart home", "https://www.walmart.com/browse/3944_1229875_9098006?sort=best_seller", "hot", (18, 30)),
+    "wm-computer-acc": ("Walmart best-selling computer accessories", "Keyboards, mice & more", "https://www.walmart.com/browse/3944_1089430_132959?sort=best_seller", "hot", None),
+    "wm-pc-gaming": ("Walmart best-selling PC gaming", "PC gaming", "https://www.walmart.com/browse/3944_1089430_7052607?sort=best_seller", "hot", None),
+    "wm-gaming-acc": ("Walmart best-selling video game accessories", "Gaming accessories", "https://www.walmart.com/browse/2636_1229019?sort=best_seller", "hot", None),
+    "wm-vr": ("Walmart best-selling VR", "VR", "https://www.walmart.com/browse/2636_5454301?sort=best_seller", "hot", None),
+    "wm-phone-acc": ("Walmart best-selling phone accessories", "Phone accessories", "https://www.walmart.com/browse/1105910_133161?sort=best_seller", "hot", None),
+    "wm-instruments": ("Walmart best-selling musical instruments", "Instruments", "https://www.walmart.com/browse/7796869_1858837?sort=best_seller", "hot", None),
+    "wm-mens-hoodies": ("Walmart best-selling men's hoodies & sweatshirts", "Men's hoodies", "https://www.walmart.com/browse/5438_133197_4546464_5375608?sort=best_seller", "hot", (18, 30)),
+    "wm-mens-jackets": ("Walmart best-selling men's coats & jackets", "Men's jackets", "https://www.walmart.com/browse/5438_133197_5585888_9469516?sort=best_seller", "hot", (18, 30)),
+    "wm-mens-loungewear": ("Walmart best-selling men's pajamas & robes", "Men's loungewear", "https://www.walmart.com/browse/5438_133197_3346427_489816?sort=best_seller", "hot", (18, 30)),
+    "wm-womens-hoodies": ("Walmart best-selling women's hoodies & sweatshirts", "Women's hoodies", "https://www.walmart.com/browse/5438_133162_8956587_6248847?sort=best_seller", "hot", (18, 30)),
+    "wm-young-adult": ("Walmart young adult clothing", "Young adult clothing", "https://www.walmart.com/browse/5438_9055522?sort=best_seller", "hot", (16, 30)),
+    "wm-shoes": ("Walmart best-selling shoes", "Shoes", "https://www.walmart.com/browse/5438_1045804_3183050?sort=best_seller", "hot", None),
+    "wm-bags": ("Walmart best-selling bags & accessories", "Bags & accessories", "https://www.walmart.com/browse/5438_1045799_6841567?sort=best_seller", "hot", None),
+    "wm-winter-acc": ("Walmart best-selling winter hats, gloves & scarves", "Winter accessories", "https://www.walmart.com/browse/5438_1045799_426265_4801639_6335038?sort=best_seller", "hot", None),
+    "wm-jewelry-watches": ("Walmart best-selling jewelry & watches", "Jewelry & watches", "https://www.walmart.com/browse/3891_3661913?sort=best_seller", "hot", None),
+    "wm-cologne": ("Walmart best-selling cologne", "Cologne", "https://www.walmart.com/browse/1085666_133225_6873232?sort=best_seller", "hot", (18, 30)),
+    "wm-perfume": ("Walmart best-selling perfume", "Perfume", "https://www.walmart.com/browse/1085666_133225_4659649?sort=best_seller", "hot", (18, 30)),
+    "wm-mens-grooming": ("Walmart premium men's grooming", "Men's grooming", "https://www.walmart.com/browse/7924299_6351529?sort=best_seller", "hot", (18, 30)),
+    "wm-hair-tools": ("Walmart best-selling hair tools", "Hair tools", "https://www.walmart.com/browse/1085666_3147628_3847754?sort=best_seller", "hot", None),
+    "wm-beauty-tech": ("Walmart best-selling beauty tools & tech", "Beauty tech", "https://www.walmart.com/browse/1085666_2446618?sort=best_seller", "hot", None),
+    "wm-kitchen": ("Walmart best-selling kitchen & dining", "Kitchen", "https://www.walmart.com/browse/4044_623679?sort=best_seller", "hot", (18, 30)),
+    "wm-robot-vacuums": ("Walmart best-selling robot vacuums", "Robot vacuums", "https://www.walmart.com/browse/4044_90548_4047_1225052?sort=best_seller", "hot", (18, 30)),
+    "wm-blankets": ("Walmart best-selling blankets", "Blankets", "https://www.walmart.com/browse/4044_539103_4756?sort=best_seller", "hot", None),
+    "wm-fitness": ("Walmart best-selling fitness accessories", "Fitness gear", "https://www.walmart.com/browse/4125_4134_1078104?sort=best_seller", "hot", None),
+    "wm-recovery": ("Walmart best-selling recovery & massage", "Recovery & massage", "https://www.walmart.com/browse/4125_4134_3523130?sort=best_seller", "hot", (18, 30)),
+    "wm-strength": ("Walmart best-selling strength training", "Strength training", "https://www.walmart.com/browse/4125_4134_1026285?sort=best_seller", "hot", None),
+    "wm-camping-lights": ("Walmart best-selling flashlights & lanterns", "Flashlights & lanterns", "https://www.walmart.com/browse/4125_546956_4128_645883?sort=best_seller", "hot", None),
+    "wm-coolers": ("Walmart best-selling coolers", "Coolers", "https://www.walmart.com/browse/4125_546956_4128_4547850?sort=best_seller", "hot", (18, 30)),
+    "wm-golf": ("Walmart best-selling golf equipment", "Golf", "https://www.walmart.com/browse/4125_4161_4152?sort=best_seller", "hot", None),
+    "wm-car-winter": ("Walmart winter car prep", "Car gear", "https://www.walmart.com/browse/91083_1749920?sort=best_seller", "hot", (18, 30)),
     "wm-tracked": ("Gifts this site tracks at Walmart", None, None, "tracked", None),
     "gs-tracked": ("Gifts this site tracks at GameStop", None, None, "tracked", None),
     "lego-tracked": ("Gifts this site tracks at LEGO.com", None, None, "tracked", None),
@@ -214,42 +260,43 @@ NAME_FIXES = {"Pokmon": "Pokémon", "Pok?mon": "Pokémon", "J?ADORE": "J'ADORE",
 # Not gifts this site covers: groceries, big appliances, TVs, phones on carrier plans, tools, holiday decorations,
 # bedding, furniture and baby gear. Checked before the product-type rules.
 DROP_TERMS = [
+    # Not gifts: groceries, household supplies, phone plans, big appliances, used or open-box goods, seasonal decor.
     r"christmas tree", r"xmas tree", r"artificial .*tree", r"freezer", r"refrigerator", r"mini fridge", r"range oven",
-    r"wall oven", r"gas range", r"vacuum cleaner", r"upright vacuum", r"deep cleaner", r"cake mix", r"biscuit mix",
+    r"wall oven", r"gas range", r"upright vacuum", r"deep cleaner", r"cake mix", r"biscuit mix",
     r"olive oil", r"cooking oil", r"waffles", r"gummy(?!.*(?:squish|slime|toy))", r"ring pop", r"lollipop", r"candy filled", r"chocolate kisses",
     r"energy drink", r"red bull", r"meat & cheese", r"charcuterie", r"gourmet", r"holiday treats", r"spices",
-    r"iphone \d+", r"iphone duo", r"prepaid smartphone", r"straight talk", r"verizon", r"t-mobile",
-    r"smart tv", r"\d+[″\"]? class", r"\d+ class", r"qled", r"crystal uhd", r"mini led", r"soundbar",
-    r"drill", r"circular saw", r"recip saw", r"rotary tool", r"tool storage", r"screwdriver", r"dewalt", r"greenworks",
-    r"griddle", r"electric grill", r"gas grill", r"fire ?pit", r"chest cooler", r"ice chest", r"hard cooler", r"dome tent",
-    r"camping tent", r"hand sanitizer", r"meat thermometer", r"bar cart", r"vanity table", r"comforter", r"bed set",
+    r"prepaid smartphone", r"prepaid phone", r"straight talk", r"verizon", r"t-mobile", r"tracfone", r"total wireless",
+    r"rotary tool", r"hex key", r"tool pad", r"shop-vac", r"wet/dry vac", r"folding table", r"seatpost",
+    r"hand sanitizer", r"meat thermometer", r"bar cart", r"vanity table", r"comforter", r"bed set",
     r"twin bed", r"toddler bed", r"pillowcase", r"throw pillow", r"upholstered", r"washcloths?", r"towel",
-    r"e-?bike", r"electric bike", r"electric tricycle", r"electric dirt bike", r"echomap", r"transducer",
-    r"cookware set", r"fry pan", r"dutch oven", r"pots (?:&|and) pans", r"kitchen tool set", r"ornament",
-    r"stocking with", r"phone case", r"wired earbuds", r"over ear headphones with microphone", r"baby monitor",
-    r"video monitor", r"essential oil", r"dj controller", r"acoustic electric guitar", r"acoustic guitar",
-    r"electric guitar", r"pre-?lit", r"\(open box\)", r"open box", r"restored", r"refurbished", r"renewed",
+    r"electric tricycle", r"echomap", r"transducer", r"ornament",
+    r"stocking with", r"wired earbuds", r"baby monitor", r"video monitor", r"essential oil",
+    r"pre-?lit", r"\(open box\)", r"open box", r"restored", r"refurbished", r"renewed", r"pre-?owned",
     r"chocolate candy", r"baby food", r"electrolyte", r"flavor cartridge", r"whitestrips", r"baking kit", r"soda crafter",
-    r"syrups?\b", r"hex key", r"tool pad", r"shop-vac", r"wet/dry vac", r"folding table", r"power station", r"seatpost",
-    r"garden statue", r"slumberpod", r"sleep tent",
-    r"halloween", r"\bcostume\b(?! accessory)", r"terrifier", r"bloody", r"ghost ?face", r"reading sunglasses", r"deodorant", r"antiperspirant",
-    r"period underwear", r"diaper", r"stroller", r"\bjuice\b", r"cookies", r"crackers", r"spices", r"^(?!.*gift set).*\b(?:body wash|shampoo)\b",
-    r"washcloths?", r"humidifier", r"hdmi cable", r"\btights\b", r"pajama shorts", r"area rug", r"christmas tree", r"wreath",
-    r"tool set", r"toolbox", r"tool cabinet", r"spotlight", r"flashlight", r"storage (?:organizer|cabinet)", r"air purifier",
-    r"robot vacuum", r"tea kettle", r"corkscrew", r"milk frother", r"treadmill", r"sauna", r"playpen", r"play yard", r"swaddle",
+    r"syrups?\b", r"power station", r"garden statue", r"slumberpod", r"sleep tent",
+    r"halloween", r"\bcostume\b(?! accessory)", r"terrifier", r"bloody", r"ghost ?face", r"reading (?:sun)?glasses", r"deodorant", r"antiperspirant",
+    r"period underwear", r"diaper", r"stroller", r"\bjuice\b", r"cookies", r"crackers", r"^(?!.*gift set).*\b(?:body wash|shampoo|conditioner)\b",
+    r"humidifier", r"hdmi cable", r"\btights\b", r"pajama shorts", r"area rug", r"wreath",
+    r"storage (?:organizer|cabinet)", r"air purifier", r"tea kettle", r"corkscrew", r"sauna", r"playpen", r"play yard", r"swaddle",
     r"wash cloths", r"gummies", r"mini jars", r"popcorn", r"hershey", r"cocoa set", r"bottles of", r"fish ?finder|humminbird",
-    r"luggage|carry on|checked\)", r"gps\b",
-    r"hot cocoa (?:bomb|mix)", r"cocoa bomb", r"mini drinks", r"alani nu", r"candy slime", r"gumm(?:y|i) candy", r"handheld vacuum",
-    r"storage chair", r"desktop fan", r"heated car cushion", r"cable end protectors", r"exfoliating gloves", r"cocoa butter formula",
+    r"gps\b", r"hot cocoa (?:bomb|mix)", r"cocoa bomb", r"mini drinks", r"alani nu", r"candy slime", r"gumm(?:y|i) candy",
+    r"storage chair", r"desktop fan", r"cable end protectors", r"exfoliating gloves", r"cocoa butter formula",
     r"puzzle glue", r"\d+ ?pc pdq", r"count display$",
-    # Black Friday pages mix in household and car gear
-    r"jump starter", r"jump box", r"tire inflator", r"air compressor", r"leaf (?:dust )?(?:air )?(?:blaster|blower)", r"snow (?:blower|thrower)",
-    r"ice maker", r"dresser\b", r"space heater", r"security camera", r"surveillance", r"doorbell", r"dash ?cam", r"bulb cam",
-    r"surge protector", r"outlet extender", r"driveway alarm", r"solar (?:outdoor |flood |motion )?lights?", r"flood light",
-    r"(?:permanent|outdoor) christmas lights", r"\btv antenna\b", r"(?:smart|outdoor|portable) (?:outdoor |portable )?tv\b",
-    r"knife set", r"kitchen tool", r"steam mop", r"rice (?:and grain )?cooker", r"slow cooker", r"pressure cooker", r"cat food",
-    r"wagon cart", r"collapsible (?:folding )?wagon", r"hot tub", r"hot tent", r"bike cases?", r"\bjeans\b", r"sleep mask",
-    r"dog food", r"wet cat", r"drip coffee maker",
+    r"ice maker", r"dresser\b", r"space heater", r"surge protector", r"outlet extender", r"driveway alarm",
+    r"solar (?:outdoor |flood |motion )?lights?", r"flood light", r"(?:permanent|outdoor) christmas lights", r"\btv antenna\b",
+    r"cat food", r"wagon cart", r"collapsible (?:folding )?wagon", r"hot tub", r"hot tent", r"bike cases?", r"dog food", r"wet cat",
+    r"water (?:bottles?,? )?\d+ ?(?:pack|ct|count)", r"\bdrink mix\b", r"protein (?:powder|bar|shake)", r"creatine", r"pre-?workout",
+    r"vitamins?\b", r"supplement", r"toilet paper", r"paper (?:plates|towels)", r"deer corn", r"propane", r"motor oil", r"antifreeze",
+    r"wiper blades?", r"air filter", r"oil filter", r"replacement (?:filter|brush|heads?|pads?|parts?|band|strap|cushions?)", r"refills?\b",
+    r"cartridges?\b", r"\bink\b", r"toner", r"batteries,? \d+", r"\d+ ?(?:pack|count|ct) batteries", r"screen protector", r"phone case",
+    r"case for (?:iphone|samsung|galaxy)", r"charging cable,? \d", r"underwear", r"undershirt", r"\bbriefs?\b", r"boxer", r"\bbras?\b",
+    r"socks,? \d+ pairs?", r"\d+ pairs?\b.*socks", r"scrubs\b", r"shapewear", r"maternity", r"tire\b(?!d)", r"\bdecal\b", r"fishing line",
+    r"ammo|ammunition", r"\bfirearm|rifle\b|shotgun|holster", r"(?:men'?s|women'?s) (?:big & tall )?(?:boxer|brief)",
+    # grown-up departments (Nov 28): everyday supplies and car parts on the best-seller pages
+    r"tires\b", r"\d{3}/\d{2}r\d{2}", r"automotive battery", r"floor mats", r"cotton (?:swabs|rounds|balls)", r"q-tips",
+    r"eyelash (?:separator|curler)", r"tweezers", r"(?:powder|triangle) puffs", r"water enhancer", r"protein (?:pastry|snack)",
+    r"water gallon", r"\d gal water bottle", r"ice (?:freeze )?block", r"food storage containers", r"cookie container", r"foam cooler",
+    r"heatless (?:hair )?curl", r"hair rollers", r"\bmicrowave", r"liquid water", r"\bcami\b", r"waist (?:trainer|trimmer)", r"sweat belt",
 ]
 DROP = re.compile(r"\b(?:" + "|".join(DROP_TERMS) + r")", re.I)
 # Gifts a drop term would catch: craft kits that make ornaments or wreaths, puzzles of cookies, Funko figures.
@@ -345,15 +392,21 @@ RULES = [
 RULES = [(t, re.compile(p, re.I)) for t, p in RULES]
 
 # Ages written in product names: "Ages 4-7", "Ages 9+", "for Kids 5 and up", "Ages 8 Years and Up", "Ages 6".
-AGE_RANGE = re.compile(r"\bages?\s*(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\b", re.I)
+AGE_RANGE = re.compile(r"\bages?\s*(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\b(?!\s*(?:months?|mos?)\b)", re.I)
 AGE_MIN = re.compile(r"\b(?:ages?|kids|children|child)\s*(\d{1,2})\s*(?:\+|and up|years and up|years old and up|& up|years\+?)", re.I)
-AGE_BARE = re.compile(r"\bages?\s*(\d{1,2})\b", re.I)
+AGE_BARE = re.compile(r"\bages?\s*(\d{1,2})\b(?!\s*(?:-|–|to)?\s*\d*\s*(?:months?|mos?|m)\b)", re.I)
 # Words that hint at an age group. Weaker than the store's own age-group lists ("Women's" sizes fit teens too).
 ADULT = re.compile(r"\b(adults?|women'?s|men'?s|womens|for women|for men)\b", re.I)
 TEEN = re.compile(r"\bteens?\b", re.I)
 TODDLER = re.compile(r"\btoddlers?\b|\bpreschool", re.I)
 BABY = re.compile(r"\bnewborns?\b|\binfants?\b|\b\d{1,2}\s*months?\b|\bbaby (?:boy|girl|toy|gift)s?\b|for babies", re.I)
 KID = re.compile(r"\b(kids?|kids'|boys'?|girls'?|youth|children|child)\b", re.I)
+# Words that on their own mean a product is for a child ("Kids Acoustic Guitar", "Kid-Safe Headphones"), unlike band and
+# show names ("Beastie Boys", "Gilmore Girls", "Kid Cudi").
+KID_ONLY = re.compile(r"^(?!.*\b(?:kid (?:cudi|rock|laroi)|karate kid|kid icarus|kids see ghosts)\b).*(?:\bkids?'?(?=\W|$)|\bkid-safe\b|"
+                      r"\bchildren'?s?\b|\bchild\b|\byouth\b|\bfor (?:boys|girls)\b|\b(?:boys|girls)'|\bboys (?:and|&) girls\b|"
+                      r"\bgirls (?:and|&) boys\b|\b(?:little|big)\W+(?:\w+\W+)?(?:girls|boys)\b|\b(?:girl|boy)'s\b|"
+                      r"\b(?:girls|boys)\b(?=.*\bsizes?\b)|wonder nation)", re.I)
 
 
 def fix_name(name: str) -> str:
@@ -393,7 +446,14 @@ def classify(name: str, path: str = "", ages: list | None = None) -> str | None:
     return None
 
 
+# Picture books Barnes & Noble lists with no age group (its 50%-off list mixes them in with novels).
+PICTURE_BOOKS = re.compile(r"fluffalo|gruffalo|the pigeon|pete the cat|hungry caterpillar|llama llama|dragons love tacos|"
+                           r"elephant (?:&|and) piggie|grumpy monkey|the crayons|little blue truck|goodnight moon", re.I)
+
+
 def book_type(name: str, ages: list | None) -> str:
+    if PICTURE_BOOKS.search(name):
+        return "picture-books"
     if re.search(r"\bmanga\b|graphic novel|, vol\. \d", name, re.I):
         return "manga" if not ages or ages[0] >= 13 else "kids-books"
     lo = (ages or [18])[0]
@@ -426,6 +486,8 @@ def ages_from_words(name: str) -> tuple[int, int] | None:
         return 1, 4
     if BABY.search(name):
         return 1, 2
+    if kid and KID_ONLY.search(name):
+        return 3, 12
     return None
 
 
@@ -509,6 +571,64 @@ RULES += [(t, re.compile(rx, re.I)) for t, rx in [
 # Checked before every other rule: names the general rules sort wrongly (sports-card boxes aren't sports gear, a Funko
 # "POP Television" figure isn't a coat, a Ghibli plush beanbag isn't furniture).
 RULES[:0] = [(t, re.compile(rx, re.I)) for t, rx in [
+    # grown-up gifts (Nov 28): these come before the toy rules ("guitar", "drone", "keurig", "mouse"), except for
+    # toys and games whose names give them away (LEGO sets, Barbie, scooters, ride-ons, trading cards, consoles)
+    ("lego", r"\blego\b(?! ?(?:compatible|style|duplo))"), ("tcg", r"panini|topps|bowman|mega box|blaster box"),
+    ("consoles", r"gaming console"), ("vr", r"meta quest|vr headset"), ("ride-ons", r"ride[- ]on|golf cart"),
+    ("bikes-scooters", r"\brazor\b[^|]*(?:scooter|kart|rocket|quad|mod|bike)|electric scooter|go-?kart"),
+    ("dolls", r"^(?!.*plush)(?=.*\bbarbie\b).*\bdoll\b(?!house)"), ("vehicles", r"remote control (?:car|truck)|\brc (?:car|truck|stunt)|slambulance"),
+    ("active-games", r"ball pit|play tent"), ("pc-gaming", r"gaming chair"), ("lip", r"\blip (?:care|balm|gloss|oil|mask)"),
+    ("bath-body", r"old spice|gift pack for men"),
+    ("chargers", r"play (?:&|and) charge|charge kit|charging (?:kit|dock)\b"), ("playsets", r"barbie[^|]*(?:camper|dreamhouse|playset)|playset"),
+    ("wearables", r"smart glasses|ai glasses|ray-?ban meta|oakley meta|meta glasses|galaxy watch|smart ring|fitness tracker"),
+    ("speakers", r"sound ?bar|home theater (?:soundbar|system)|surround sound"),
+    ("tvs", r"blu-?ray|\bdvd player|smart television|\boled\b[^|]*\btv\b|\buhd\b[^|]*\btv\b"),
+    ("tools", r"tool storage"),
+    ("pc-gaming", r"graphics card|geforce rtx|\brtx \d{4}\b|radeon rx|gaming (?:laptop|pc\b)"),
+    ("computers", r"\blaptop\b(?! (?:stand|bag|backpack|sleeve|case|desk|screen))|chromebook|macbook"),
+    ("controllers", r"(?:gaming|racing) wheel|steering wheel for|elite series"),
+    ("computer-gear", r"hard drive|portable ssd|\bnvme\b|\bssd\b|wi-?fi system|mesh (?:wi-?fi|router)|\brouter\b|starlink|\bmonitor\b(?!.*baby)|apple pencil|\bstylus\b|stream deck"),
+    ("smart-home", r"smart plug|thermostat|nest (?:hub|mini|cam|audio)|google home|security cam|video doorbell|doorbell cam|wyze|eufy|ring (?:doorbell|cam)|digital calendar"),
+    ("earbuds", r"earphones|earpods"),
+    ("chargers", r"wall charg|power bank|portable charger|airtag|item tracker"),
+    ("bags", r"crossbody|camera bag|tote bag|handbag|shoulder bag|belt bag|\bsatchel\b"),
+    ("cameras", r"gopro|osmo pocket|gimbal|action camera|instax|instant (?:print )?camera|polaroid|body camera"),
+    ("instruments", r"trumpet|saxophone|clarinet|\bflute\b|music stand"),
+    ("skincare", r"facial (?:system|device|wand|massager)|skincare wand|wrinkle|led (?:face|mask)|face massager"),
+    ("fitness", r"massag|foam roller|dumbbells?|kettlebell|weight (?:plate|bench|vest)|bumper plates?|power rack|squat rack|smith machine|home gym|chest press|treadmill|walking pad|exercise bike|rowing machine|body (?:weight )?scale|blenderbottle|shaker bottle|compression boots|foot spa"),
+    ("hair-tools", r"curling (?:iron|wand|brush)|hair (?:curler|dryer|straightener|waver)|flat iron|dryer brush|airflow styler|hot (?:air )?brush|thermal brush|blow dryer|\bdryer,|straightener brush"),
+    ("makeup", r"makeup brush|brush (?:set|kit)\b.*makeup|makeup bag|brow wand"),
+    ("grooming", r"manicure set"),
+    ("appliances", r"food (?:chopper|processor)|rice (?:and grain )?cooker|multi-?cooker|slow cooker|air fryer|stand mixer|blender\b"),
+    ("car-gear", r"roadside (?:assistance|emergency)|emergency (?:roadside )?kit|car cover|windshield (?:cover|snow)|ice scraper"),
+    ("watches", r"\b(?:20|50)m wr\b|\d+ ?yr battery|g-?shock|\bgd-?100|a700w|w2\d\dh|digital (?:resin|stainless|gold) watch|vintage digital|wristwatch"),
+    ("accessories", r"ear warmers|hyperwarm hood|\bbeanie\b(?! ?(?:boo|bab|bell))|scarf|^(?!.*(?:baseball|batting|boxing|goalie|garden|work gloves)).*\bgloves\b|mittens"),
+    ("cozy", r"blanket(?! sleeper)|\bthrows?\b(?! (?:pillow|game))"), ("outerwear", r"^(?!.*(?:charm|key ?chain|\bpop\b|pajama)).*(?:\bjackets?\b|\bcoats?\b|parka|puffer|windbreaker)"),
+    ("shoes", r"\bslippers?\b"),
+    ("clothing", r"surplice top|notch collar|cardigan|sweater|wide leg pants|two piece outfit|lounge set|golf (?:pants|shorts)|\bshorts\b|polo shirt"),
+    ("shoes", r"\bmules\b|\bclogs?\b|slippers|chelsea boot|sneakers?"),
+    ("luggage", r"american tourister|samsonite|\d-piece (?:luggage|set \(carry)"),
+    ("fragrance", r"^(?!.*keychain).*(?:spicebomb|eau de (?:toilette|parfum)|cologne|parfum spray|edt spray|edp spray|perfume|fragrance mist)"),
+    ("card-games", r"tarot|playing cards?\b"),
+    ("decor", r"by running press|talking button|wacky waving|magic crystal ball"),
+    ("tvs", r"\bsmart tv\b|\b\d{2,3}(?:[″\"]| inch)? class\b|\bqled\b|\boled tv\b|\b4k (?:uhd )?(?:smart )?(?:led )?tv\b|\broku (?:tv|streaming|ultra|express)|fire tv stick|chromecast|google tv streamer|\bapple tv\b|streaming (?:stick|device|player|media)|^(?!.*(?:night light|galaxy|star|sketch|astronaut|aurora)).*projector"),
+    ("drones", r"\bdrones?\b|dji (?:mini|neo|avata|flip)"),
+    ("computer-gear", r"wireless mouse|computer mouse|ergonomic mouse|optical mouse|mouse (?:and|&) keyboard|keyboard (?:and|&) mouse|mechanical keyboard|wireless keyboard|bluetooth keyboard|webcam|monitor (?:arm|stand|light)|laptop stand|usb-?c hub|docking station|\bring light|mouse pad"),
+    ("instruments", r"(?:acoustic|electric|bass|classical|beginner) guitar|ukulele|digital piano|piano keyboard|\b(?:61|88)[- ]key|dj controller|midi (?:keyboard|controller)|drum (?:set|kit|pad)|\bviolin\b|guitar (?:pedal|amp)"),
+    ("grooming", r"shaver|beard|trimmer|hair clippers?|\bclippers?\b|(?:safety|straight|men'?s|electric) razor|razor (?:blades|handle|kit)|groom(?:ing)? (?:kit|set)|nose hair|norelco|braun series|manscaped|oneblade|cologne gift|men'?s gift set"),
+    ("coffee", r"coffee (?:maker|machine|grinder|brewer)|espresso|nespresso|keurig|k-?cup (?:coffee )?(?:brewer|maker)|milk frother|pour.over|french press|cold brew maker|latte|cappuccino"),
+    ("cookware", r"cookware|fry ?pan|skillet|dutch oven|pots (?:&|and) pans|knife (?:set|block)|chef'?s? knife|cast iron|sheet pan|wok\b"),
+    ("cleaning", r"robot(?:ic)? vacuum|robovac|roomba|stick vacuum|cordless (?:stick )?vacuum|handheld vacuum|car vacuum|steam mop|carpet cleaner|wet dry vacuum|dyson v\d|shark (?:ai|matrix|navigator|stratos|cordless)"),
+    ("grills", r"\bgrills?\b|griddle|blackstone|fire ?pit|smoker|pellet grill|solo stove|pizza oven"),
+    ("golf", r"\bgolf\b|putter|rangefinder"),
+    ("car-gear", r"dash ?cam|jump (?:starter|box)|tire inflator|air compressor|car (?:phone )?mount|car (?:seat )?(?:cushion|organizer)|heated (?:car )?seat cushion|carplay|android auto|obd-?2|backup camera|tire pressure"),
+    ("tools", r"\bdrill\b|impact (?:driver|wrench)|circular saw|reciprocating saw|tool (?:set|kit|box|chest|bag|bundle)|toolbox|socket set|wrench set|screwdriver set|dewalt|milwaukee|ryobi|craftsman|kobalt|hyper tough|multimeter|stud finder|laser level|workbench"),
+    ("edc", r"flashlight|headlamp|multi-?tool|pocket knife|leatherman|swiss army|spotlight"),
+    ("camping", r"\bcoolers?\b|\byeti\b|ice chest|\btent\b|sleeping bag|camp(?:ing)? (?:chair|stove|lantern)|lantern|hammock|backpacking|hydro ?flask"),
+    ("luggage", r"^(?!.*(?:makeup|beautiful)).*(?:luggage|carry[- ]?on|suitcase|duffel|weekender|travel (?:bag|pillow|organizer|backpack)|packing cubes)"),
+    ("watches", r"^(?!.*(?:smart|apple watch|galaxy watch|fitbit|garmin|kids|toddler)).*(?:\bwatch(?:es)?\b(?! hat| cap)|chronograph|timex|\bcasio\b|\bfossil\b|\bcitizen\b|\bseiko\b|g-shock)"),
+    ("accessories", r"\bwallets?\b|card holder|money clip|belt\b|sunglasses|ski mask|balaclava|earmuffs|touchscreen gloves"),
+    ("clothing", r"sweatshirt|fleece|pullover|flannel|quarter[- ]zip|thermal|henley|\bpolo\b|crewneck|joggers|cargo pants|lounge (?:set|pants)|\bpajamas?\b|\brobes?\b|jersey(?! knit)|leggings|\bvest\b|\bjeans\b"),
     ("tcg", r"panini|topps|bowman|mega box|blaster box"), ("active-games", r"desktop arcade|tabletop arcade"),
     ("kids-tech", r"portable video gaming console|minimobile"),
     ("board-games", r"rock 'em sock 'em|santa cookie elf candy snowman|karaoke chaos"),
@@ -588,8 +708,30 @@ def open_ended(lo: int, type_hi: int) -> int:
     return 30 if lo >= 13 else max(lo, min(type_hi, lo + 12))
 
 
+# Usual ages for product types no hand-picked gift has yet.
+NEW_TYPE_AGES = {"tvs": (16, 30), "drones": (12, 30), "computer-gear": (12, 30), "instruments": (10, 30), "watches": (14, 30),
+                 "luggage": (14, 30), "grooming": (16, 30), "cookware": (18, 30), "coffee": (18, 30), "cleaning": (18, 30),
+                 "camping": (12, 30), "grills": (18, 30), "golf": (12, 30), "tools": (16, 30),
+                 "car-gear": (16, 30), "edc": (16, 30)}
+# Toys and books made for children: the oldest age they're shown for, unless the name says they're for older buyers.
+KID_CAP = {"squishies": 17, "slime": 14, "plush": 17, "interactive-plush": 12, "dolls": 14, "playsets": 10, "pretend-play": 10,
+           "vehicles": 14, "interactive": 14, "blasters": 16, "craft-kits": 16, "dough": 10, "magnetic-tiles": 10, "blocks": 8,
+           "marble-runs": 12, "ride-ons": 6, "toddler-playsets": 5, "baby-activity": 3, "musical-toys": 10, "science-kits": 14,
+           "engineering": 16, "picture-books": 7, "kids-books": 13, "kids-makeup": 12, "kids-tech": 12, "outdoor-play": 14,
+           "active-games": 17, "action-figures": 16, "art-supplies": 16}
+GROWN_CUE = re.compile(r"jellycat|collector|legends|figuarts|hot toys|mafex|statue|\b1:6\b|premium|for adults|adults?\b|18\+|14\+|16\+|replica|desk toy|office", re.I)
+
+
+def kid_cap(t: str, lo_hi: list, raw: str, ages_from: str) -> list:
+    """Children's toys and books stop at their usual oldest age, so they don't fill a grown-up's ideas."""
+    cap = KID_CAP.get(t)
+    if cap is None or lo_hi[1] <= cap or GROWN_CUE.search(raw) or (ages_from == "name" and lo_hi[0] >= 13):
+        return lo_hi
+    return [min(lo_hi[0], cap), cap]
+
+
 def type_ages(catalog: dict) -> dict:
-    spans: dict = {}
+    spans: dict = {k: list(v) for k, v in NEW_TYPE_AGES.items()}
     for it in catalog["items"]:
         lo, hi = it["ages"]
         s = spans.setdefault(it["type"], [lo, hi])
@@ -793,6 +935,7 @@ def build(catalog: dict, captures: list[dict], now: dt.datetime | None = None,
             stats["dropped"] += 1
             continue
         lo_hi, ages_from = age_range(raw, in_lists, t, spans)
+        lo_hi = kid_cap(t, lo_hi, raw, ages_from)
         if gift_items:  # a gift the catalog already describes: use its curated ages
             lo_hi, ages_from = list(gift_items[0]["ages"]), "catalog"
         rating = None
@@ -806,7 +949,8 @@ def build(catalog: dict, captures: list[dict], now: dt.datetime | None = None,
         flags = [FLAGS[c] for c in p["flags"] if c in FLAGS]
         if was and not set(flags) & {"deal", "rollback", "reduced", "clearance"}:
             flags.append("reduced")
-        pick = {"id": f"{store}-{pid}", "store": store, "sku": pid, "name": name, "url": STORES[store]["url"](pid),
+        pop = popularity(p, in_lists, flags)
+        pick = {"id": f"{store}-{pid}", "store": store, "pop": pop, "sku": pid, "name": name, "url": STORES[store]["url"](pid),
                 "img": photo_id(store, pid, p.get("img")),
                 "price": p["price"], "was": was, "pct": int((was - p["price"]) / was * 100 + 0.5) if was else None,  # half up, like the site
                 "seller": "store" if p["seller"] == "W" else "marketplace", "rating": p["rating"], "reviews": p["reviews"],
@@ -884,6 +1028,25 @@ def age_range(name: str, in_lists: dict, t: str, spans: dict) -> tuple[list, str
         lo2, hi2 = max(lo, tlo), min(hi, thi)
         return ([lo2, hi2] if lo2 <= hi2 else [lo, hi]), "list"
     return [tlo, thi], "type"
+
+
+KIND_WEIGHT = {"hot": 1.0, "age": 0.9, "deals": 0.75, "new": 0.6}
+
+
+def popularity(p: dict, in_lists: dict, flags: list) -> int:
+    """0-100: how popular a product looks at its store. Reviews and stars count most where the store shows them
+    (Walmart, GameStop); otherwise its place on the store's best-seller lists and how many lists it's on."""
+    ranked = [KIND_WEIGHT.get(LISTS[k][3], 0.6) / (1 + (r - 1) / 6) for k, r in in_lists.items()]
+    rank = max(ranked, default=0.3)
+    breadth = min(1.0, (len(in_lists) - 1) / 3) + (0.25 if "best-seller" in flags else 0)
+    reviews = p.get("reviews") or 0
+    if reviews:
+        stars = p.get("rating") or 4.2
+        rev = min(1.0, math.log10(reviews + 1) / 4.3) * (0.6 + 0.4 * min(1.0, max(0.0, (stars - 3) / 2)))
+        score = 0.5 * rev + 0.38 * rank + 0.12 * min(1.0, breadth)
+    else:
+        score = 0.85 * (0.8 * rank + 0.2 * min(1.0, breadth))
+    return int(round(100 * score))
 
 
 def observation(it: dict, off: dict, p: dict, checked_at: str, store: dict) -> dict:
