@@ -1,5 +1,5 @@
 #run walmart 2026-11-28T21:40:00Z
-#note Grown-up departments (tech, audio, TVs, PC gaming, clothes, shoes, bags, fragrance, grooming, kitchen, fitness, outdoors, golf, car) read best-seller-first in the Claude app's browser on Jake's Mac, Nov 28, for gift ideas for adults. Only well-reviewed products were kept (top 18 per department).
+#note Grown-up departments (tech, audio, TVs, PC gaming, clothes, shoes, bags, fragrance, grooming, kitchen, fitness, outdoors, golf, car) read best-seller-first in a browser on Jake's Mac, Nov 28, for gift ideas for adults. Only well-reviewed products were kept (top 18 per department).
 #list wm-headphones page=1 count=91865 maxPage=1
 11381374703|89.00|129.99|W|3944:133251|R|4.3|96431|43ffea38e2334fee8a6f7ff92ad713ae|Apple AirPods 4
 8440716368|124.95|179.95|M|3944:133251|HE|4.4|655|3fa6edd469904818989855f017ac5ca2|Shokz OpenRun Pro 2 - Open-Ear, Bone Conduction Sport Headphones - Sweat Resista

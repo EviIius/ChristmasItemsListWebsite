@@ -1,5 +1,5 @@
 #run lego 2026-11-23T07:26:51Z
-#note LEGO.com's Best Sellers, read in the Claude app's browser on Jake's Mac. Names are "LEGO <theme> <set name> (Ages N+)" as LEGO.com lists them.
+#note LEGO.com's Best Sellers, read in a browser on Jake's Mac. Names are "LEGO <theme> <set name> (Ages N+)" as LEGO.com lists them.
 #list lego-bestsellers page=1 count=2925
 76476|449.99||W|||3.6||LEGO Harry Potter The Ministry of Magic – Collectors' Edition (Ages 18+)
 31212|199.99||W|||4.9||LEGO Art The Milky Way Galaxy (Ages 18+)

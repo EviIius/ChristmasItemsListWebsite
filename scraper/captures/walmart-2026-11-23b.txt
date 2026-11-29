@@ -1,5 +1,5 @@
 #run walmart 2026-11-23T12:35:15Z
-#note Deeper pages read in the Claude app's browser on Jake's Mac, Nov 23 morning. "~N" stands for N products an earlier Walmart file already has (they keep their places on the list).
+#note Deeper pages read in a browser on Jake's Mac, Nov 23 morning. "~N" stands for N products an earlier Walmart file already has (they keep their places on the list).
 #list wm-gifts-baby page=3 count=1170 maxPage=25
 378143|4.87||W|3920:582053|B|4.7|664|Dr. Seuss's ABC: . (Board Book)
 19637266708|39.97||W|1072864:133032|B|4.6|321|Vicks Baby 0.6 gal Cool Mist Humidifier, Color Changing Night Light & 1 

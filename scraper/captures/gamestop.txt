@@ -1,5 +1,5 @@
 #run gamestop 2026-11-23T07:29:38Z
-#note GameStop's Best Sellers and Black Friday deals, read in the Claude app's browser on Jake's Mac (GameStop draws its product grid in the browser, so GitHub's checker can't read these lists). New items only; ESRB ratings come from each game's product page.
+#note GameStop's Best Sellers and Black Friday deals, read in a browser on Jake's Mac (GameStop draws its product grid in the browser, so GitHub's checker can't read these lists). New items only; ESRB ratings come from each game's product page.
 #list gs-best-sellers page=1
 438438|589.99||W|consoles-hardware:playstation-5||4.6|45|Sony PlayStation 5 Slim Console Digital Edition 825GB SSD
 402677|639.99||W|consoles-hardware:playstation-5||4.5|5793|Sony PlayStation 5 Slim Console 1TB Disc Edition

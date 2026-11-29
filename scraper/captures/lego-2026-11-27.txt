@@ -1,5 +1,5 @@
 #run lego 2026-11-27T20:13:08Z
-#note Black Friday: LEGO.com's Black Friday and Cyber Monday deals and its Sales & deals, plus Best Sellers and new sets read again for current prices and product photos, in the Claude app's browser on Jake's Mac. "^" lines update a set an earlier LEGO file has.
+#note Black Friday: LEGO.com's Black Friday and Cyber Monday deals and its Sales & deals, plus Best Sellers and new sets read again for current prices and product photos, in a browser on Jake's Mac. "^" lines update a set an earlier LEGO file has.
 #list lego-black-friday page=1
 ^40865|31.99|39.99|P|bltfba21087bfe92f42/blt2b3eb4df7154d352-40865_Prod_en-gb.png
 ^75639|111.99|139.99|P|blt25bc5b8dc7d77c0b/75639_Prod_en-gb.png

@@ -1,5 +1,5 @@
 #run barnesnoble 2026-11-27T20:13:48Z
-#note Black Friday: Barnes & Noble's 50% off books collection (the only deal list it keeps outside its search pages, which robots.txt asks bots to skip), read in the Claude app's browser on Jake's Mac.
+#note Black Friday: Barnes & Noble's 50% off books collection (the only deal list it keeps outside its search pages, which robots.txt asks bots to skip), read in a browser on Jake's Mac.
 #list bn-50off page=1 count=13
 1149258686-9781250374073|16|32|W|bnbook:hardcover|P|||Confronting America: What Has to Change by Bill O'Reilly
 1149937967-9781668229897|15|30|W|bnbook:hardcover|P|||Rapid and Fatal: A Scarpetta Novel by Patricia Cornwell

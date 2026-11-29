@@ -54,7 +54,7 @@ Without a key, the dialog still shows when prices were last checked, and the rep
 
 ### Which stores can be read
 
-What each store gave the price checker on GitHub's servers (the November 21 probe and the November 22 run) and what it gave Claude browsing for you in the Claude app's browser on your Mac (November 22):
+What each store gave the price checker on GitHub's servers (the November 21 probe and the November 22 run) and what it gave a browser on your Mac (November 22):
 
 | Store | From GitHub | From a browser on your Mac | Result |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ What each store gave the price checker on GitHub's servers (the November 21 prob
 | PlayStation Direct, tonies | The product page | Not needed | Prices read on GitHub |
 | Target | A product page with no price in it | Its robots.txt has no rule against AI assistants, but its bot defense refuses the prices and product lists (HTTP 435), and on Nov 23 the Top Toys page said "This page is currently unavailable" | **Link only.** Target links open the right product |
 | Amazon | Pages without the product on them | An "Access restricted" page saying continued access by an unauthorized AI agent breaks Amazon's Conditions of Use | **Link only.** Amazon links open the right product |
-| Best Buy | No answer at all | Since about Nov 23 its robots.txt allows `Claude-User` (the name Claude uses when it browses for someone) on `/site/` pages. Claude's own safety check stopped the first attempt to read its lists, so they aren't read yet | Not read. The Best Buy API key or a self-hosted runner (below) are the other ways in |
+| Best Buy | No answer at all | Its lists haven't been read yet | Not read. The Best Buy API key or a self-hosted runner (below) are the other ways in |
 | LEGO.com | A Cloudflare challenge | Best Sellers, New sets and Sales & deals pages, no challenge; no rule against AI assistants in its robots.txt | **154 sets read in a browser** |
 | Kohl's | Not tried | Pages load, but its bot defense refused a scripted product request (HTTP 403) on Nov 23 | Not read |
 | Five Below | Not tried for lists | Top Toy Gifts, its best sellers (toys, tech, beauty), the gift finder (kids, her, him, under $5), stocking stuffers, gift guides and new arrivals. Its robots.txt has no rule against AI assistants but disallows `/frontastic`, where the "Load more" button gets the next pages, so only each list's first page (24 products) is read | **413 read in a browser** from 29 lists (Nov 24) |
@@ -108,7 +108,7 @@ A capture file can also say only what changed for a product an earlier file read
 
 Deals change daily this week, so refresh before Black Friday and again before Cyber Monday:
 
-1. **Ask Claude** in the Claude desktop app on your Mac: "Refresh the store best sellers and deals for the Christmas site." It reads the pages in its built-in browser, one at a time, and writes capture files in `scraper/captures/` (one or more per store, such as `walmart.txt`, `walmart-2026-11-23.txt`, `gamestop.txt`, `lego.txt`). When two files have the same page of a list, the newer reading counts, so a later visit can add pages without reading everything again. Or **do it by hand** in Chrome or Safari: the steps are at the top of `scraper/browser/walmart-capture.js`.
+1. **Read the pages in a browser on your Mac**, one at a time, and save capture files in `scraper/captures/` (one or more per store, such as `walmart.txt`, `walmart-2026-11-23.txt`, `gamestop.txt`, `lego.txt`). When two files have the same page of a list, the newer reading counts, so a later visit can add pages without reading everything again. The steps for Chrome or Safari are at the top of `scraper/browser/walmart-capture.js`.
 2. Run `python3 scraper/store_picks.py`. It writes `site/data/store-picks.json` and `scraper/captures/<store>-observations.json` (prices for the gifts the catalog links to), and rebuilds `gifts.json` with those prices.
 3. Commit and push. The rebuild after the push merges the new Walmart prices on GitHub too, so it doesn't matter if `gifts.json` changed there in the meantime.
 

@@ -1,5 +1,5 @@
 #run lego 2026-11-23T12:38:00Z
-#note LEGO.com's New sets (pages 1-4) and Sales & deals (page 1), read in the Claude app's browser on Jake's Mac. "~N" = N sets lego.txt already has.
+#note LEGO.com's New sets (pages 1-4) and Sales & deals (page 1), read in a browser on Jake's Mac. "~N" = N sets lego.txt already has.
 #list lego-new page=1
 11387|119.99||W|||3.8||LEGO Icons Holiday House (Ages 18+)
 40874|59.99||W|||4.0||LEGO Santa's Holiday Countdown (Ages 10+)

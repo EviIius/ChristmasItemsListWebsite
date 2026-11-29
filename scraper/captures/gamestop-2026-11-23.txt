@@ -1,5 +1,5 @@
 #run gamestop 2026-11-23T12:40:00Z
-#note More GameStop pages (Best Sellers 2-4, top-selling toys & games, collectibles), read in the Claude app's browser on Jake's Mac. "~N" = N products gamestop.txt already has.
+#note More GameStop pages (Best Sellers 2-4, top-selling toys & games, collectibles), read in a browser on Jake's Mac. "~N" = N products gamestop.txt already has.
 #list gs-best-sellers page=2
 424546|49.99|69.99|W|video-games:nintendo-switch-2|P|4.6|199|Donkey Kong Bananza - Nintendo Switch 2
 450740|49.99||W|toys-games:trading-cards||||Pokemon Trading Card Game: Delta Reign Booster Bundle

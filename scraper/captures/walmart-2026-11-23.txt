@@ -1,5 +1,5 @@
 #run walmart 2026-11-23T07:18:20Z
-#note More pages and lists read in the Claude app's browser on Jake's Mac, Nov 23. Pages already in walmart.txt aren't repeated; for a page in both files, the newer one counts.
+#note More pages and lists read in a browser on Jake's Mac, Nov 23. Pages already in walmart.txt aren't repeated; for a page in both files, the newer one counts.
 #list wm-trending-toys page=2 count=558 maxPage=14
 1207444189|89.00|109.00|W|6163033:2795380|B|3.9|2752|M8TRX Blue 12V Electric Scooter for Kids Ages 6-12, Powered E-Scooter with Speed
 18590357191|24.97||W|5427:491351|BL|4.5|234|Playskool Rockin Robot Toy with Sing-Along Microphone, Songs & Lights, Learning 

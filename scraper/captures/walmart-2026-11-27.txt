@@ -1,5 +1,5 @@
 #run walmart 2026-11-27T20:09:05Z
-#note Black Friday: Walmart deal pages (Black Friday and Cyber Monday, by department) and the gift lists read again for current prices and product photos, in the Claude app's browser on Jake's Mac. "^" lines update a product an earlier Walmart file has; "~N" = N products left out here (not gifts this site covers).
+#note Black Friday: Walmart deal pages (Black Friday and Cyber Monday, by department) and the gift lists read again for current prices and product photos, in a browser on Jake's Mac. "^" lines update a product an earlier Walmart file has; "~N" = N products left out here (not gifts this site covers).
 #list wm-deals-video-games page=1 count=75 maxPage=2
 18288610344|54.00|74.99|W|2636:5170403|HE|4.6|33151|2384fbb2237e4e1689bbf39d20777a0f|Sony PS5 DualSense Wireless Controller - Midnight Black
 15060559533|49.00|64.00|W|2636:1819308|HE|4.6|29195|fe68c0957c164838adaad4c5e34bb09b|XBOX Wireless Controller – Carbon Black – for XBOX Series X S, XBOX One, PCs, TV

@@ -1,5 +1,5 @@
 #run gamestop 2026-11-27T20:11:58Z
-#note Black Friday: GameStop's Black Friday page and its game deals ($19.99, $29.99 and $39.99 or less), plus Best Sellers, top toys and collectibles read again for current prices and product photos, in the Claude app's browser on Jake's Mac. "^" lines update a product an earlier GameStop file has. ESRB ratings come from each new game's product page.
+#note Black Friday: GameStop's Black Friday page and its game deals ($19.99, $29.99 and $39.99 or less), plus Best Sellers, top toys and collectibles read again for current prices and product photos, in a browser on Jake's Mac. "^" lines update a product an earlier GameStop file has. ESRB ratings come from each new game's product page.
 #list gs-deals page=1
 ^402677|679.99||O|20009351
 ^319309|19.99|29.99|P|11170499-11170552
