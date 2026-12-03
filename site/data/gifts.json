@@ -1,48 +1,24 @@
 {
- "generated_at": "2026-12-02T23:47:44Z",
- "prices_as_of": "2026-11-22T19:20:23Z",
- "live_prices": 32,
+ "generated_at": "2026-12-03T01:09:02Z",
+ "prices_as_of": "2026-12-02T23:10:39Z",
+ "live_prices": 30,
  "scrape": {
-  "started": "2026-12-02T23:47:07Z",
-  "finished": "2026-12-02T23:47:44Z",
-  "mode": "live",
+  "started": "2026-12-03T01:09:02Z",
+  "finished": "2026-12-03T01:09:02Z",
+  "mode": "manual",
   "runner": "github-actions",
-  "ok": 5,
-  "failed": 18,
+  "ok": 33,
+  "failed": 0,
   "tracked_links": 199,
   "by_retailer": {
-   "bestbuy": {
-    "ok": 0,
-    "failed": 17,
-    "blocked": 0
-   },
-   "lego": {
-    "ok": 0,
-    "failed": 1,
-    "blocked": 1
-   },
-   "gamestop": {
-    "ok": 2,
-    "failed": 0,
-    "blocked": 0
-   },
-   "tonies": {
-    "ok": 2,
-    "failed": 0,
-    "blocked": 0
-   },
-   "playstation": {
-    "ok": 1,
+   "walmart": {
+    "ok": 33,
     "failed": 0,
     "blocked": 0
    }
   },
   "notes": [
-   "Amazon links (101) open the product but aren't price-checked: Amazon doesn't allow automated price checks (its pages say automated and AI-agent access breaks its Conditions of Use), so Amazon links open the product but aren't price-checked.",
-   "Target links (41) open the product but aren't price-checked: Target's product pages no longer include prices (they load separately in the browser), so Target links open the product but aren't price-checked.",
-   "Walmart links (34) are priced from a browser on a home computer, not here: Walmart shows a bot check to GitHub's servers, so Walmart prices, best sellers and deals are read in a browser on a home computer and imported with scraper/store_picks.py.",
-   "Best Buy didn't give this machine any prices, most likely because it blocks automated traffic from cloud servers. Last known prices kept. Running the scraper on a home computer usually helps (see README).",
-   "LEGO.com didn't give this machine any prices, most likely because it blocks automated traffic from cloud servers. Last known prices kept. Running the scraper on a home computer usually helps (see README)."
+   "Merged 33 Walmart price(s) read in a browser on 2026-12-02 (scraper/captures/)."
   ],
   "api": false
  },
@@ -1313,7 +1289,7 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/17153956345",
      "sku": "17153956345",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Fisher-Price Little People My Mario Adventure Playset, Musical Toddler Toy…",
      "on_sale": true,
@@ -1334,7 +1310,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/17153956345",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 54.99,
    "history": [
     [
@@ -1343,6 +1319,10 @@
     ],
     [
      "2026-11-27",
+     44.97
+    ],
+    [
+     "2026-12-02",
      44.97
     ]
    ]
@@ -2063,13 +2043,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18879162573",
      "sku": "18879162573",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Melissa & Doug Cheery Lane Modular Dollhouse Play Set, Ages 2+",
      "price": 34.97,
      "rating": 4.9,
-     "reviews": 79,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 85,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -2083,10 +2063,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18879162573",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     34.97
+    ],
+    [
+     "2026-12-02",
      34.97
     ]
    ]
@@ -2185,7 +2169,7 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18657315988",
      "sku": "18657315988",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "PAW Patrol: The Dino Movie Megasaurus Dino Vehicle, Ages 3+",
      "on_sale": true,
@@ -2218,7 +2202,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18657315988",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 64.99,
    "history": [
     [
@@ -2231,6 +2215,10 @@
     ],
     [
      "2026-11-27",
+     49.97
+    ],
+    [
+     "2026-12-02",
      49.97
     ]
    ]
@@ -2327,13 +2315,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19011200957",
      "sku": "19011200957",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Nintendo Yum Yum Yoshi 9.5 inch Feature Action Figure",
      "price": 29.97,
-     "rating": 4.7,
-     "reviews": 156,
-     "source": "Walmart.com, read in a browser",
+     "rating": 4.6,
+     "reviews": 172,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -2346,10 +2334,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19011200957",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     29.97
+    ],
+    [
+     "2026-12-02",
      29.97
     ]
    ]
@@ -2402,15 +2394,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18973466089",
      "sku": "18973466089",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "furReal Gabby the Grow & Roar Tiger, Interactive Plush Tiger That Grows from…",
-     "on_sale": true,
      "price": 59.99,
      "rating": 4.6,
-     "regular": 79.0,
-     "reviews": 142,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 206,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -2424,11 +2414,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18973466089",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
-   "regular": 79.0,
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     59.99
+    ],
+    [
+     "2026-12-02",
      59.99
     ]
    ]
@@ -2737,7 +2730,7 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19170773004",
      "sku": "19170773004",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Primal Hatch Megalodon Hatching Egg Shark Toy for Kids 5 and up",
      "price": 49.97,
@@ -2758,7 +2751,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19170773004",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -2766,6 +2759,10 @@
     ],
     [
      "2026-11-27",
+     49.97
+    ],
+    [
+     "2026-12-02",
      49.97
     ]
    ]
@@ -2909,10 +2906,10 @@
      "url": "https://www.walmart.com/ip/19351951484",
      "sku": "19351951484",
      "label": "Zoey",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "KPop Demon Hunters HUNTR/X Zoey Golden Singing Doll in Removable Outfit & 5…",
-     "price": 31.98,
+     "price": 49.99,
      "rating": 4.7,
      "reviews": 692,
      "source": "walmart.com, read in a browser",
@@ -2934,11 +2931,11 @@
      "url": "https://www.walmart.com/ip/19392303648",
      "sku": "19392303648",
      "label": "Mira",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "marketplace_only": true,
      "name": "KPop Demon Hunters HUNTR/X Mira Golden Singing Doll in Removable Outfit",
-     "price": 31.98,
+     "price": 134.94,
      "rating": 4.7,
      "reviews": 717,
      "seller": "a marketplace seller",
@@ -2953,11 +2950,11 @@
     "walmart",
     "macys"
    ],
-   "price": 31.98,
+   "price": 49.99,
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19351951484",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -2970,6 +2967,10 @@
     [
      "2026-11-27",
      31.98
+    ],
+    [
+     "2026-12-02",
+     49.99
     ]
    ]
   },
@@ -3312,7 +3313,7 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18879462675",
      "sku": "18879462675",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "CrunchLabs by Mark Rober, Crunchinator, Crunch, Smoosh, Squeeze & Pop Objects…",
      "price": 34.97,
@@ -3333,7 +3334,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18879462675",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -3341,6 +3342,10 @@
     ],
     [
      "2026-11-27",
+     34.97
+    ],
+    [
+     "2026-12-02",
      34.97
     ]
    ]
@@ -3391,17 +3396,17 @@
      "url": "https://www.walmart.com/ip/Nee-Doh-Nice-Cube-Squish-Toy-Ages-3-Blue-1ct/1107995384",
      "sku": "1107995384",
      "label": "Blue",
-     "checked_at": "2026-11-22T19:20:23Z",
-     "in_stock": true,
+     "checked_at": "2026-12-02T23:10:39Z",
+     "in_stock": false,
      "marketplace_only": true,
      "name": "Nee Doh Nice Cube Squish Toy, Ages 3+ (Blue), 1ct",
      "on_sale": true,
-     "price": 24.74,
+     "price": 19.99,
      "rating": 4.3,
      "regular": 32.99,
-     "reviews": 2735,
+     "reviews": 2841,
      "seller": "a marketplace seller",
-     "source": "Walmart.com, read in a browser",
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -3603,13 +3608,11 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18852401509",
      "sku": "18852401509",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Gui Gui Mega Slime Haul, 50+ Pieces, 5 Scented Slimes Cloud, Clear, Butter…",
-     "on_sale": true,
-     "price": 20.99,
+     "price": 27.43,
      "rating": 4.6,
-     "regular": 29.99,
      "reviews": 453,
      "source": "walmart.com, read in a browser",
      "stale": false,
@@ -3623,12 +3626,11 @@
     "ti-hot20",
     "abc"
    ],
-   "price": 20.99,
+   "price": 27.43,
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18852401509",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
-   "regular": 29.99,
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -3637,6 +3639,10 @@
     [
      "2026-11-27",
      20.99
+    ],
+    [
+     "2026-12-02",
+     27.43
     ]
    ]
   },
@@ -4092,15 +4098,15 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/17118405541",
      "sku": "17118405541",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "LEGO Star Wars SMART Play: Throne Room Duel & A-Wing Interactive Building Toy",
      "on_sale": true,
      "price": 119.99,
      "rating": 4.4,
      "regular": 159.99,
-     "reviews": 86,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 87,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -4113,11 +4119,15 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/17118405541",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 159.99,
    "history": [
     [
      "2026-11-22",
+     119.99
+    ],
+    [
+     "2026-12-02",
      119.99
     ]
    ]
@@ -4405,15 +4415,15 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/20640569221",
      "sku": "20640569221",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "marketplace_only": true,
      "name": "Pokemon TCG: 30th Celebration Elite Trainer Box",
      "on_sale": true,
-     "price": 115.96,
+     "price": 115.95,
      "rating": 4.8,
      "regular": 237.98,
-     "reviews": 962,
+     "reviews": 24055,
      "seller": "a marketplace seller",
      "source": "walmart.com, read in a browser",
      "stale": false,
@@ -4562,7 +4572,7 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18859357645",
      "sku": "18859357645",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "MGA's Miniverse Real Music Record Player Mini Collectibles, Mini Playable…",
      "price": 21.88,
@@ -4581,7 +4591,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18859357645",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -4589,6 +4599,10 @@
     ],
     [
      "2026-11-27",
+     21.88
+    ],
+    [
+     "2026-12-02",
      21.88
     ]
    ]
@@ -5322,12 +5336,12 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/Nintendo-Switch-2-System/15949610846",
      "sku": "15949610846",
-     "checked_at": "2026-11-23T07:18:20Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Nintendo Switch 2 System",
      "price": 499.0,
      "rating": 4.6,
-     "reviews": 12988,
+     "reviews": 13320,
      "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
@@ -5351,7 +5365,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/Nintendo-Switch-2-System/15949610846",
    "price_status": "live",
-   "price_checked_at": "2026-11-23T07:18:20Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -5359,6 +5373,10 @@
     ],
     [
      "2026-11-23",
+     499.0
+    ],
+    [
+     "2026-12-02",
      499.0
     ]
    ]
@@ -6249,7 +6267,7 @@
      "url": "https://www.walmart.com/ip/Grand-Theft-Auto-VI-PlayStation-5-Game/20482917228",
      "sku": "20482917228",
      "label": "PS5",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Grand Theft Auto VI, PlayStation 5 Game, (Code in Box)",
      "price": 79.99,
@@ -6282,7 +6300,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/Grand-Theft-Auto-VI-PlayStation-5-Game/20482917228",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-21",
@@ -6298,6 +6316,10 @@
     ],
     [
      "2026-11-27",
+     79.99
+    ],
+    [
+     "2026-12-02",
      79.99
     ]
    ]
@@ -8326,15 +8348,15 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18838921302",
      "sku": "18838921302",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Ms. Rachel Official My First Learning Farm Playset with Songs, Phrases &…",
      "on_sale": true,
      "price": 26.49,
-     "rating": 4.7,
+     "rating": 4.6,
      "regular": 39.99,
-     "reviews": 49,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 69,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -8343,11 +8365,15 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18838921302",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 39.99,
    "history": [
     [
      "2026-11-22",
+     26.49
+    ],
+    [
+     "2026-12-02",
      26.49
     ]
    ]
@@ -8497,15 +8523,15 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/386514984",
      "sku": "386514984",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Melissa & Doug 17-Piece Wooden Take-Along Tabletop Railroad and Trains, for…",
      "on_sale": true,
      "price": 24.49,
      "rating": 4.6,
      "regular": 48.99,
-     "reviews": 254,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 258,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -8514,11 +8540,15 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/386514984",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 48.99,
    "history": [
     [
      "2026-11-22",
+     24.49
+    ],
+    [
+     "2026-12-02",
      24.49
     ]
    ]
@@ -8558,29 +8588,33 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/5176689693",
      "sku": "5176689693",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Fisher-Price Rockin’ Record Player Musical Toy with Turntable & 5 Records for…",
      "on_sale": true,
-     "price": 24.99,
+     "price": 20.3,
      "rating": 4.6,
      "regular": 44.99,
-     "reviews": 1439,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 1450,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
    ],
-   "price": 24.99,
+   "price": 20.3,
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/5176689693",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 44.99,
    "history": [
     [
      "2026-11-22",
      24.99
+    ],
+    [
+     "2026-12-02",
+     20.3
     ]
    ]
   },
@@ -8650,14 +8684,14 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19265274356",
      "sku": "19265274356",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Disney 6V Minnie Roadster Ride-On by Dynacraft Perfect for Ages 3 and up…",
      "on_sale": true,
      "price": 98.0,
      "rating": 4.6,
      "regular": 148.0,
-     "reviews": 97,
+     "reviews": 122,
      "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
@@ -8667,7 +8701,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19265274356",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 148.0,
    "history": [
     [
@@ -8676,6 +8710,10 @@
     ],
     [
      "2026-11-27",
+     98.0
+    ],
+    [
+     "2026-12-02",
      98.0
     ]
    ]
@@ -8755,13 +8793,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19632110531",
      "sku": "19632110531",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Magical Birthday Surprises Winnie the Pooh Doll",
      "price": 49.97,
      "rating": 4.6,
-     "reviews": 58,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 76,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -8770,10 +8808,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19632110531",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     49.97
+    ],
+    [
+     "2026-12-02",
      49.97
     ]
    ]
@@ -9654,7 +9696,7 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/4029710",
      "sku": "4029710",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Hot Wheels Set of 20 Toy Sports & Race Cars in 1:64 Scale, Collectible…",
      "price": 23.98,
@@ -9669,7 +9711,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/4029710",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -9681,6 +9723,10 @@
     ],
     [
      "2026-11-27",
+     23.98
+    ],
+    [
+     "2026-12-02",
      23.98
     ]
    ]
@@ -9897,12 +9943,12 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19434906588",
      "sku": "19434906588",
-     "checked_at": "2026-11-27T20:09:05Z",
-     "in_stock": true,
-     "name": "Nerf Rumi's Four Tiger Sword KPop Demon Hunters Foam Blade 24 inches, Ho",
+     "checked_at": "2026-12-02T23:10:39Z",
+     "in_stock": false,
+     "name": "Nerf Rumi's Four Tiger Sword KPop Demon Hunters Foam Blade 24 inches, Holiday…",
      "price": 14.97,
      "rating": 4.4,
-     "reviews": 239,
+     "reviews": 285,
      "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
@@ -9911,8 +9957,8 @@
    "price": 14.97,
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19434906588",
-   "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_status": "unavailable",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -9966,17 +10012,17 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/13961112851",
      "sku": "13961112851",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "marketplace_only": true,
      "name": "Schylling NeeDoh Nice Ice Baby - Sensory Squeeze Toy - Single Mini Nice Cube…",
      "on_sale": true,
-     "price": 17.99,
+     "price": 16.53,
      "rating": 3.7,
      "regular": 19.99,
-     "reviews": 1136,
+     "reviews": 1221,
      "seller": "a marketplace seller",
-     "source": "Walmart.com, read in a browser",
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -10335,13 +10381,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/17389619240",
      "sku": "17389619240",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Magic Jellykins Surprise 3″ Mystery Plush Water-Activated Blind Box Toy…",
      "price": 9.99,
      "rating": 4.3,
-     "reviews": 29,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 35,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -10350,10 +10396,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/17389619240",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     9.99
+    ],
+    [
+     "2026-12-02",
      9.99
     ]
    ]
@@ -10407,7 +10457,7 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19210859223",
      "sku": "19210859223",
-     "checked_at": "2026-11-27T20:09:05Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Nook Nooks Series 1 Blind Box Figurines by STARBOX - Surprise Mini Colle",
      "on_sale": true,
@@ -10424,7 +10474,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19210859223",
    "price_status": "live",
-   "price_checked_at": "2026-11-27T20:09:05Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "regular": 12.97,
    "history": [
     [
@@ -10437,6 +10487,10 @@
     ],
     [
      "2026-11-27",
+     9.09
+    ],
+    [
+     "2026-12-02",
      9.09
     ]
    ]
@@ -10600,13 +10654,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19398513029",
      "sku": "19398513029",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Happy Haul Disney Into the Woods Vinyl Plush Clip-on Surprise Toy, Drop 2…",
      "price": 9.97,
      "rating": 4.7,
-     "reviews": 238,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 275,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -10615,10 +10669,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19398513029",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     9.97
+    ],
+    [
+     "2026-12-02",
      9.97
     ]
    ]
@@ -10698,13 +10756,13 @@
      "url": "https://www.walmart.com/ip/18061268358",
      "sku": "18061268358",
      "label": "Brown capybara",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Buttercups Monkey Plush Toy 4.5 inch – Small Stuffed Animal for Kids, Soft…",
      "price": 4.97,
-     "rating": 4.8,
-     "reviews": 776,
-     "source": "Walmart.com, read in a browser",
+     "rating": 4.7,
+     "reviews": 894,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -10713,10 +10771,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18061268358",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     4.97
+    ],
+    [
+     "2026-12-02",
      4.97
     ]
    ]
@@ -10755,13 +10817,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19179908330",
      "sku": "19179908330",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Fuggler Gold Edition 4.5 in Figures Blind Box 1 pack",
      "price": 7.97,
-     "rating": 4.8,
-     "reviews": 60,
-     "source": "Walmart.com, read in a browser",
+     "rating": 4.7,
+     "reviews": 70,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -10770,10 +10832,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19179908330",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     7.97
+    ],
+    [
+     "2026-12-02",
      7.97
     ]
    ]
@@ -11169,13 +11235,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/55832552",
      "sku": "55832552",
-     "checked_at": "2026-11-22T19:20:23Z",
-     "in_stock": true,
+     "checked_at": "2026-12-02T23:10:39Z",
+     "in_stock": false,
      "name": "Lego Make Your Own Movie: 100% Official LEGO Guide to Stop-Motion Animation",
      "price": 23.31,
-     "rating": 4.5,
-     "reviews": 24,
-     "source": "Walmart.com, read in a browser",
+     "rating": 4.6,
+     "reviews": 25,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -11183,8 +11249,8 @@
    "price": 23.31,
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/55832552",
-   "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_status": "unavailable",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -11443,13 +11509,13 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/18982768315",
      "sku": "18982768315",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "name": "Crayola Goo Dissection Playset, Science-Themed Slime Kit for Kids, STEM Toy…",
      "price": 14.99,
      "rating": 4.3,
-     "reviews": 23,
-     "source": "Walmart.com, read in a browser",
+     "reviews": 37,
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
@@ -11458,10 +11524,14 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/18982768315",
    "price_status": "live",
-   "price_checked_at": "2026-11-22T19:20:23Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
+     14.99
+    ],
+    [
+     "2026-12-02",
      14.99
     ]
    ]
@@ -11501,12 +11571,12 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/19555206231",
      "sku": "19555206231",
-     "checked_at": "2026-11-23T12:35:15Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
-     "name": "Barbie Chemistry Activity Lab Science Kit for Kids Age 5 and Up by Blue",
+     "name": "Barbie Chemistry Activity Lab Science Kit for Kids Age 5 and Up by Blue Marble",
      "price": 24.88,
-     "rating": 4.5,
-     "reviews": 73,
+     "rating": 4.6,
+     "reviews": 93,
      "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
@@ -11516,7 +11586,7 @@
    "price_retailer": "walmart",
    "price_url": "https://www.walmart.com/ip/19555206231",
    "price_status": "live",
-   "price_checked_at": "2026-11-23T12:35:15Z",
+   "price_checked_at": "2026-12-02T23:10:39Z",
    "history": [
     [
      "2026-11-22",
@@ -11524,6 +11594,10 @@
     ],
     [
      "2026-11-23",
+     24.88
+    ],
+    [
+     "2026-12-02",
      24.88
     ]
    ]
@@ -14549,15 +14623,17 @@
      "retailer_name": "Walmart",
      "url": "https://www.walmart.com/ip/20589221769",
      "sku": "20589221769",
-     "checked_at": "2026-11-22T19:20:23Z",
+     "checked_at": "2026-12-02T23:10:39Z",
      "in_stock": true,
      "marketplace_only": true,
-     "name": "Cozyla Routie Smart Digital Sunrise Alarm Clock for Kid, AI Voice Agent kid…",
-     "price": 169.99,
+     "name": "Cozyla Routie Kids Alarm Clock with Sleep Trainer, Sunrise Night Light and…",
+     "on_sale": true,
+     "price": 135.99,
      "rating": 4.7,
+     "regular": 169.0,
      "reviews": 19,
      "seller": "a marketplace seller",
-     "source": "Walmart.com, read in a browser",
+     "source": "walmart.com, read in a browser",
      "stale": false,
      "verification_method": "browser"
     }
