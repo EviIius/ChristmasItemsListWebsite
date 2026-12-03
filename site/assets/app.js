@@ -35,7 +35,20 @@
     'room', 'travel', 'games', 'lego', 'books', 'collectibles', 'pokemon', 'kpop', 'characters', 'arts', 'stem', 'giftcards'];
   const MARKS = ['#c4122f', '#1d7a4c', '#2a65b3', '#8b3fa3', '#cf6a0a', '#0e8585', '#b2367c', '#5f6b16'];
   const BUDGET_ANY = 700;
-  const DEFAULT_FIND = { who: '', age: 9, budget: 100, interests: [], hot: false, deals: false, live: false };
+  const DEFAULT_FIND = { who: '', age: 9, min: 0, budget: 100, interests: [], hot: false, deals: false, live: false };
+  // Price ranges used by Find, Browse and Deals. A value is "lo-hi" ("500-" has no top); a plain number from an older
+  // saved filter means "up to that".
+  const PRICE_RANGES = [['', 'Any price'], ['0-10', 'Under $10'], ['10-25', '$10–$25'], ['25-50', '$25–$50'], ['50-100', '$50–$100'],
+    ['100-250', '$100–$250'], ['250-500', '$250–$500'], ['500-', '$500 and up']];
+  const FIND_RANGES = [['0-15', 'Under $15'], ['15-30', '$15–$30'], ['30-60', '$30–$60'], ['60-120', '$60–$120'], ['120-250', '$120–$250'], ['250-700', '$250+']];
+  function parseRange(v) {
+    if (v === '' || v == null) return null;
+    const m = String(v).match(/^(\d*)-(\d*)$/);
+    if (!m) return Number.isFinite(+v) && +v > 0 ? [0, +v] : null;
+    return [m[1] === '' ? 0 : +m[1], m[2] === '' ? Infinity : +m[2]];
+  }
+  // A price is in the range when it's known: gifts with no price stay out once a range is chosen.
+  const inRange = (price, r) => !r || (price != null && Number.isFinite(price) && price >= r[0] && price <= r[1]);
   const STATUS = { idea: 'Idea', bought: 'Bought', wrapped: 'Wrapped' };
   const NEXT_STATUS = { idea: 'bought', bought: 'wrapped', wrapped: 'idea' };
   const MARK_PATH = 'M 18 8 C 60 2 150 2 186 7 C 197 9 199 24 198 50 C 197 80 196 92 182 95 C 130 99 60 99 16 94 C 3 91 1 75 2 50 C 3 22 5 11 22 6 C 40 2 62 3 80 6';
@@ -158,7 +171,10 @@
   function ageFit(it, age) {
     const [lo, hi] = it.ages;
     if (age >= lo && age <= hi) return 2;
-    if (age >= lo - 1 && age <= hi + 1) return 1;
+    // Near misses: a year older than the box says is fine. A year younger only from age 8 up, because toys for 3+ can
+    // have small parts and books and games a year ahead can be too hard for little ones.
+    if (age === hi + 1) return 1;
+    if (age === lo - 1 && age >= 8) return 1;
     return 0;
   }
   function scoreGift(it, p) {
@@ -166,7 +182,11 @@
     if (!fit) return -1;
     const price = priceOf(it);
     const budget = budgetOf(p);
-    if (price > budget) return -1;
+    const min = +p.min || 0;
+    if (Number.isFinite(budget) || min > 0) {
+      if (price == null || !Number.isFinite(price)) return -1; // no price, so it can't be shown as fitting a budget
+      if (price > budget || price < min) return -1;
+    }
     const deal = dealInfo(it);
     if (p.hot && !it.tags.includes('hot')) return -1;
     if (p.deals && !deal) return -1;
@@ -224,6 +244,9 @@
     }
     return out.concat(pool.map((x) => x.it));
   }
+  // "$30–$60", "up to $100", "$250 and up" or "Any amount".
+  const priceText = (f) => (f.min && f.budget < BUDGET_ANY ? `${money(f.min)}–${money(f.budget)}` : f.min ? `${money(f.min)} and up`
+    : f.budget < BUDGET_ANY ? `up to ${money(f.budget)}` : 'Any amount');
   const profileOf = (person) => Object.assign({}, DEFAULT_FIND, { who: person.id, age: person.age || DEFAULT_FIND.age,
     budget: person.budget || BUDGET_ANY, interests: person.interests.slice() });
 
@@ -460,13 +483,17 @@
     $('#age-out').textContent = f.age;
     $('#age-bands').innerHTML = AGE_BANDS.map((b) => `<button type="button" class="band ${f.age >= b.lo && f.age <= b.hi ? 'is-on' : ''}" data-band="${b.id}">${b.label}</button>`).join('');
     $('#budget').value = Math.min(f.budget, BUDGET_ANY);
-    $('#budget-out').textContent = f.budget >= BUDGET_ANY ? 'Any amount' : money(f.budget);
+    $('#budget-out').textContent = priceText(f);
+    $('#min-price').value = f.min ? String(f.min) : '';
+    $('#price-ranges').innerHTML = [['', 'Any']].concat(FIND_RANGES).map(([v, l]) => { const r = parseRange(v);
+      const on = v === '' ? !f.min && f.budget >= BUDGET_ANY : (+f.min || 0) === r[0] && Math.min(f.budget, BUDGET_ANY) === Math.min(r[1], BUDGET_ANY);
+      return `<button type="button" class="band${on ? ' is-on' : ''}" data-price-range="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`; }).join('');
     const order = interestOrder(f.age);
     const shownFirst = f.age >= 16 ? 12 : 8;
     $('#interests').innerHTML = order.map((k, i) => { const v = INT[k];
       return `<button type="button" class="ichip ${i >= shownFirst && !f.interests.includes(k) ? 'extra' : ''}" data-interest="${esc(k)}" aria-pressed="${f.interests.includes(k)}"><span class="e" aria-hidden="true">${esc(v.emoji)}</span>${esc(v.label)}</button>`; }).join('')
       + `<button type="button" class="btn btn-sm more-interests" data-more-interests>${$('.prefs').classList.contains('show-all') ? 'Fewer interests' : `More interests (${order.length - shownFirst - f.interests.filter((k) => order.indexOf(k) >= shownFirst).length})`}</button>`;
-    const bits = [`Age ${f.age}`, f.budget >= BUDGET_ANY ? 'any budget' : `up to ${money(f.budget)}`];
+    const bits = [`Age ${f.age}`, f.budget >= BUDGET_ANY && !f.min ? 'any budget' : priceText(f)];
     if (f.interests.length) bits.push(`into ${interestNames(f.interests, 3)}`);
     $('#prefs-summary').textContent = bits.join(', ');
     $('#toggles').innerHTML = '<legend>Only show</legend>' + [['hot', 'Hot this year'], ['deals', 'Selling below the usual price'], ['live', 'Store price checked recently']]
@@ -478,7 +505,7 @@
     const who = person(f.who);
     $('#find-h').textContent = who ? `Ideas for ${who.name}` : `Gift ideas for ${ageLabel(f.age)}`;
     const bits = [`age ${f.age}`];
-    if (f.budget < BUDGET_ANY) bits.push(`up to ${money(f.budget)}`);
+    if (f.budget < BUDGET_ANY || f.min) bits.push(priceText(f));
     if (f.interests.length) bits.push(`into ${interestNames(f.interests, 3)}`);
     $('#find-sub').textContent = `${num(res.length)} of ${num(ITEMS.length)} ideas fit ${bits.join(', ')}. Popular gifts (lots of good reviews, store best sellers), this year's hot gifts and deals rank higher.`;
     const quick = FIND_QUICK.find((q) => q[0] === state.findQuick) ? state.findQuick : '';
@@ -653,7 +680,7 @@
       <div class="f"><label for="f-type">Type</label><select id="f-type"><option value="">Any type</option>${typeOptions(b.type)}</select></div>
       <div class="f"><label for="f-interest">Into</label><select id="f-interest"><option value="">Anything</option>${opts(Object.entries(INT).map(([k, v]) => [k, v.label]), b.interest)}</select></div>
       <div class="f"><label for="f-age">Age</label><input type="number" id="f-age" min="1" max="30" placeholder="Any" value="${esc(b.age)}"></div>
-      <div class="f"><label for="f-max">Price</label><select id="f-max"><option value="">Any price</option>${opts([[10, 'Up to $10'], [25, 'Up to $25'], [50, 'Up to $50'], [100, 'Up to $100'], [250, 'Up to $250'], [500, 'Up to $500']], b.max)}</select></div>
+      <div class="f"><label for="f-max">Price</label><select id="f-max">${opts(rangeOpts(b.max), b.max)}</select></div>
       <div class="f"><label for="f-store">Store</label><select id="f-store"><option value="">Any store</option>${opts(Object.entries(RET).map(([k, v]) => [k, v.name]), b.store)}</select></div>
       <div class="f"><label for="f-sort">Sort</label><select id="f-sort">${opts([['match', 'Best match'], ['pop', 'Most popular'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['age', 'Age: youngest first'], ['name', 'Name: A to Z']], sortVal)}</select></div>
       <label class="check"><input type="checkbox" id="f-sale" ${b.sale ? 'checked' : ''}> On sale</label>
@@ -676,7 +703,7 @@
       if (b.list && (b.list === 'hot' ? !it.tags.includes('hot') : !it.lists.includes(b.list))) return false;
       if (b.interest && !it.interests.includes(b.interest)) return false;
       if (b.age !== '' && Number.isFinite(+b.age) && !ageFit(it, +b.age)) return false;
-      if (b.max && priceOf(it) > +b.max) return false;
+      if (b.max && !inRange(priceOf(it), parseRange(b.max))) return false;
       if (b.store && !it.stores.includes(b.store) && !it.offers.some((o) => o.retailer === b.store)) return false;
       if (b.hot && !it.tags.includes('hot')) return false;
       if (b.live && priceInfo(it).kind !== 'live') return false;
@@ -686,7 +713,9 @@
     if (b.sort === 'match') {
       // Best match: words in the name first, then how well the gift fits the age and price (like Find), hot lists and deals.
       const age = Q.ageLo != null ? Math.round((Q.ageLo + Q.ageHi) / 2) : b.age !== '' && Number.isFinite(+b.age) ? +b.age : null;
-      const prof = Object.assign({}, DEFAULT_FIND, { age: age ?? 18, budget: Q.max != null ? Q.max : b.max ? +b.max : BUDGET_ANY, interests: [] });
+      const r = parseRange(b.max);
+      const prof = Object.assign({}, DEFAULT_FIND, { age: age ?? 18, min: Q.min != null ? Q.min : r ? r[0] : 0,
+        budget: Q.max != null ? Q.max : r && Number.isFinite(r[1]) ? r[1] : BUDGET_ANY, interests: [] });
       const score = (it) => Q.words.reduce((n, q) => n + (q.alts.some((a) => hasWord(it._n, a)) ? 100 : 40), 0) + Math.max(0, scoreGift(it, age != null ? prof : Object.assign({}, prof, { age: clamp(Math.round((it.ages[0] + it.ages[1]) / 2), 1, 30) })));
       const sc = new Map(rows.map((it) => [it, score(it)]));
       rows.sort((x, y) => sc.get(y) - sc.get(x) || x.name.localeCompare(y.name));
@@ -840,7 +869,7 @@
   function queryFits(it, Q) {
     if (Q.words.length && !Q.words.every((q) => q.alts.some((a) => hasWord(it._s, a) || (q.loose && hasWord(it._x, a))))) return false;
     if (Q.ageLo != null && !(it.ages[0] <= Q.ageHi && it.ages[1] >= Q.ageLo)) return false;
-    if (Q.max != null && priceOf(it) > Q.max) return false;
+    if (Q.max != null && !(priceOf(it) <= Q.max)) return false;
     if (Q.min != null && !(priceOf(it) >= Q.min)) return false;
     if (Q.store && !it.stores.includes(Q.store) && !it.offers.some((o) => o.retailer === Q.store)) return false;
     if (Q.sale && !onSale(it)) return false;
@@ -969,7 +998,8 @@
     reduced: ['Reduced price', 'red'], clearance: ['Clearance', 'red'], 'low-stock': ['Low stock', 'warn'] };
   const ESRB_TEXT = { E: 'rated E for Everyone', E10: 'rated E10+', T: 'rated T for Teen', M: 'rated M (Mature 17+)', 'RP-M': 'rating pending, likely M (17+)', RP: 'ESRB rating pending', AO: 'rated AO (18+)' };
   const PICK_SORTS = [['rank', "Store's ranking"], ['pop', 'Most popular'], ['pct', 'Biggest discount'], ['low', 'Lowest price'], ['reviews', 'Most reviews']];
-  const PICK_MAX = [['', 'Any price'], ['10', '$10 and under'], ['25', '$25 and under'], ['50', '$50 and under'], ['100', '$100 and under'], ['200', '$200 and under']];
+  // A saved filter from an older version may hold a plain number ("50" = up to $50); keep it selectable.
+  const rangeOpts = (cur) => (cur && !PRICE_RANGES.some(([v]) => v === String(cur)) && parseRange(cur) ? PRICE_RANGES.concat([[String(cur), `Up to ${money(parseRange(cur)[1])}`]]) : PRICE_RANGES);
   const optionList = (pairs, cur) => pairs.map(([v, l]) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('');
   function prepPicks(data) {
     PICKS = data && Array.isArray(data.items) && data.items.length ? data : null;
@@ -1071,7 +1101,7 @@
     if (!PICKS) return [];
     const band = AGE_BANDS.find((b) => b.id === f.band);
     const q = String(f.q || '').trim().toLowerCase();
-    const max = f.max ? +f.max : Infinity;
+    const range = parseRange(f.max);
     const rows = PICKS.items.filter((x) => {
       if (band && (x.ages[1] < band.lo || x.ages[0] > band.hi)) return false;
       if (f.type && (f.type.startsWith('cat:') ? x.category !== f.type.slice(4) : x.type !== f.type)) return false;
@@ -1079,7 +1109,7 @@
       if (f.show.startsWith('list:') && !(x.lists || []).includes(f.show.slice(5))) return false;
       if (f.show.startsWith('flag:') && !(x.flags || []).includes(f.show.slice(5))) return false;
       if (f.show.startsWith('event:') && !pickEvents(x).some(([k]) => k === f.show.slice(6))) return false;
-      if (max < Infinity && !(x.price != null && x.price <= max)) return false;
+      if (range && !inRange(x.price, range)) return false;
       if (q && !`${x.name} ${(TYPES[x.type] || {}).label || ''}`.toLowerCase().includes(q)) return false;
       return true;
     });
@@ -1118,11 +1148,14 @@
     if (!PICKS) return;
     const f = state.picks;
     const reads = Object.values(PICKS.lists).map((l) => l.captured_at).filter(Boolean).sort();
-    const when = reads[0] || PICKS.captured_at; const days = (Date.now() - new Date(when).getTime()) / 864e5;
+    const when = reads[0] || PICKS.captured_at;
+    // Deals are what goes out of date: warn by the oldest deal page, not the oldest best-seller list.
+    const dealReads = Object.values(PICKS.lists).filter((l) => l.kind === 'deals').map((l) => l.captured_at).filter(Boolean).sort();
+    const days = (Date.now() - new Date(dealReads[0] || when).getTime()) / 864e5;
     const stores = Object.values(PICKS.stores).map((x) => x.name);
     const readOn = fmtDate(when) === fmtDate(PICKS.captured_at) ? fmtDate(when) : `${fmtDate(when)} to ${fmtDate(PICKS.captured_at)}`;
     $('#picks-h').textContent = `${andList(stores)} best sellers and deals`;
-    $('#picks-sub').innerHTML = `${num(PICKS.items.length)} gifts from ${stores.length > 1 ? `the stores' own lists: ${esc(andList(stores))} best sellers, top gifts and toys, best sellers for each age group, and deal pages. Read from the stores ${esc(readOn)}` : `${esc(stores[0])}'s own lists: its top gifts and top toys, best sellers for each age group and its deal pages. Read from the store ${esc(readOn)}`}${days > 3 ? `, <b class="stale-note">${Math.round(days)} days ago, so some of these deals have likely ended</b>` : ''}. Prices change fast this week, so check the store before you buy.`;
+    $('#picks-sub').innerHTML = `${num(PICKS.items.length)} gifts from ${stores.length > 1 ? `the stores' own lists: ${esc(andList(stores))} best sellers, top gifts and toys, best sellers for each age group, and deal pages. Read from the stores ${esc(readOn)}` : `${esc(stores[0])}'s own lists: its top gifts and top toys, best sellers for each age group and its deal pages. Read from the store ${esc(readOn)}`}${days > 3 ? `, <b class="stale-note">some deal pages were read ${Math.round(days)} days ago, so a few of those deals may have ended</b>` : ''}. Prices change fast this week, so check the store before you buy.`;
     const types = {}; const cats = {};
     PICKS.items.forEach((x) => { types[x.type] = (types[x.type] || 0) + 1; cats[x.category] = (cats[x.category] || 0) + 1; });
     const typeOpts = Object.keys(CATS).filter((c) => cats[c]).map((c) => `<optgroup label="${esc(CATS[c].label)}"><option value="cat:${esc(c)}"${f.type === `cat:${c}` ? ' selected' : ''}>All ${esc(CATS[c].label.toLowerCase())} (${cats[c]})</option>${Object.entries(TYPES).filter(([k, t]) => t.category === c && types[k]).map(([k, t]) => `<option value="${esc(k)}"${f.type === k ? ' selected' : ''}>${esc(t.label)} (${types[k]})</option>`).join('')}</optgroup>`).join('');
@@ -1136,7 +1169,7 @@
         <div class="f f-wide"><label for="pk-q">Search</label><input id="pk-q" type="search" value="${esc(f.q)}" placeholder="LEGO, Barbie, AirPods…" autocomplete="off"></div>
         <div class="f"><label for="pk-type">Type</label><select id="pk-type"><option value="">Every type</option>${typeOpts}</select></div>
         <div class="f"><label for="pk-show">Show</label><select id="pk-show">${optionList(show, f.show)}</select></div>
-        <div class="f"><label for="pk-max">Price</label><select id="pk-max">${optionList(PICK_MAX, f.max)}</select></div>
+        <div class="f"><label for="pk-max">Price</label><select id="pk-max">${optionList(rangeOpts(f.max), f.max)}</select></div>
         <div class="f"><label for="pk-sort">Sort</label><select id="pk-sort">${optionList(PICK_SORTS, f.sort)}</select></div>
       </div>`;
     renderPicks();
@@ -1153,18 +1186,19 @@
   function renderStoreHot(f) {
     const box = $('#store-hot'); if (!box) return;
     const budget = f.budget < BUDGET_ANY ? f.budget : Infinity;
+    const min = +f.min || 0;
     const age = f.age;
     const forAge = (x) => {
       const r = Object.entries(x.rank || {}).filter(([k]) => { const l = pickList(k); return l.kind === 'age' && l.ages && age >= l.ages[0] && age <= l.ages[1]; }).map(([, n]) => n);
       return r.length ? Math.min(...r) : 1000 + x.score;
     };
-    const rows = PICKS ? PICKS.items.filter((x) => x.ages[0] <= age && x.ages[1] >= age && x.price != null && x.price <= budget)
+    const rows = PICKS ? PICKS.items.filter((x) => x.ages[0] <= age && x.ages[1] >= age && x.price != null && x.price <= budget && x.price >= min)
       .sort((a, b) => forAge(a) - forAge(b)).slice(0, 8) : [];
     box.hidden = !rows.length;
     if (!rows.length) { box.innerHTML = ''; return; }
     const band = AGE_BANDS.find((b) => age >= b.lo && age <= b.hi);
     const stores = andList(Object.values(PICKS.stores).map((x) => x.name));
-    box.innerHTML = `<div class="store-hot-head"><h3 class="section-h">${esc(stores)}'s best sellers for ${esc(String(age))}-year-olds <small>from ${esc(stores)}'s own lists${budget < Infinity ? `, up to ${money(budget)}` : ''}</small></h3>
+    box.innerHTML = `<div class="store-hot-head"><h3 class="section-h">${esc(stores)}'s best sellers for ${esc(String(age))}-year-olds <small>from ${esc(stores)}'s own lists${budget < Infinity || min ? `, ${priceText(f)}` : ''}</small></h3>
       <button class="btn btn-sm" type="button" data-picks-goto="${esc(band.id)}">See all for ages ${esc(band.label)}</button></div>
       <div class="pick-grid compact">${rows.map(pickCard).join('')}</div>`;
   }
@@ -1706,7 +1740,7 @@
     document.addEventListener('click', (e) => {
       const m = $('#menu');
       if (!m.hidden && !e.target.closest('#menu') && !e.target.closest('[data-add]')) closeMenu(false);
-      const t = e.target.closest('[data-clear-filter],[data-clear-filters],[data-toggle-filters],[data-find-quick],[data-find-dept],[data-dept-more],[data-more-all],[data-browse-more],[data-to-top],[data-q-drop],[data-store-search],[data-open],[data-add],[data-star],[data-toggle-gift],[data-new-person],[data-new-person-for],[data-example],[data-view-list],[data-edit-person],[data-delete-person],[data-share],[data-print],[data-find-for],[data-custom],[data-status],[data-remove],[data-band],[data-interest],[data-pick-interest],[data-swatch],[data-more],[data-more-interests],[data-reset-find],[data-sort],[data-quick],[data-type],[data-types-toggle],[data-show-list],[data-add-pick],[data-pick-to],[data-new-person-pick],[data-pick-band],[data-picks-more],[data-picks-reset],[data-picks-goto],[data-picks-type],[data-close-drawer],[data-close-modal],[data-copy],[data-copy-text],[data-save-share],[data-got],[data-native-share],[data-copy-shared],[data-note],[data-backup],[data-restore],[data-download-backup],[data-undo],[data-rescrape],#rescrape-btn,#freshness,#theme-btn,#snow-btn,#reset-find,#prefs-toggle,#go-scrape,#save-go,#forget-token,#reload-data');
+      const t = e.target.closest('[data-clear-filter],[data-clear-filters],[data-toggle-filters],[data-find-quick],[data-find-dept],[data-dept-more],[data-price-range],[data-more-all],[data-browse-more],[data-to-top],[data-q-drop],[data-store-search],[data-open],[data-add],[data-star],[data-toggle-gift],[data-new-person],[data-new-person-for],[data-example],[data-view-list],[data-edit-person],[data-delete-person],[data-share],[data-print],[data-find-for],[data-custom],[data-status],[data-remove],[data-band],[data-interest],[data-pick-interest],[data-swatch],[data-more],[data-more-interests],[data-reset-find],[data-sort],[data-quick],[data-type],[data-types-toggle],[data-show-list],[data-add-pick],[data-pick-to],[data-new-person-pick],[data-pick-band],[data-picks-more],[data-picks-reset],[data-picks-goto],[data-picks-type],[data-close-drawer],[data-close-modal],[data-copy],[data-copy-text],[data-save-share],[data-got],[data-native-share],[data-copy-shared],[data-note],[data-backup],[data-restore],[data-download-backup],[data-undo],[data-rescrape],#rescrape-btn,#freshness,#theme-btn,#snow-btn,#reset-find,#prefs-toggle,#go-scrape,#save-go,#forget-token,#reload-data');
       if (!t) return;
       const d = t.dataset;
       if (d.add !== undefined) { e.preventDefault(); e.stopPropagation(); const m2 = $('#menu'); if (!m2.hidden && menuTrigger === t) closeMenu(); else openAddMenu(d.add, t); return; }
@@ -1767,6 +1801,7 @@
         const [gone] = p.items.splice(idx, 1); saveLists();
         toast(`Removed from ${p.name}'s list`, () => { p.items.splice(idx, 0, gone); saveLists(); refresh(); }); refresh(); return;
       }
+      if (d.priceRange !== undefined) { const r = parseRange(d.priceRange); setFind(r ? { min: r[0], budget: Math.min(r[1], BUDGET_ANY) } : { min: 0, budget: BUDGET_ANY }); return; }
       if (d.band !== undefined) { const b = AGE_BANDS.find((x) => x.id === d.band); setFind({ age: b.age }); return; }
       if (d.interest !== undefined) { const s = new Set(state.find.interests); s.has(d.interest) ? s.delete(d.interest) : s.add(d.interest); setFind({ interests: [...s] }); return; }
       if (d.pickInterest !== undefined) { t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true')); return; }
@@ -1829,7 +1864,8 @@
     document.addEventListener('input', (e) => {
       const t = e.target;
       if (t.id === 'age') { setFind({ age: +t.value }); $('#age').focus(); return; }
-      if (t.id === 'budget') { state.find.budget = +t.value; $('#budget-out').textContent = +t.value >= BUDGET_ANY ? 'Any amount' : money(+t.value); state.shown = FIND_STEP; saveFind(); renderFind(); return; }
+      if (t.id === 'budget') { state.find.budget = +t.value; if (state.find.min > state.find.budget) state.find.min = 0; $('#budget-out').textContent = priceText(state.find); state.shown = FIND_STEP; saveFind(); renderFindPrefs(); renderFind(); return; }
+      if (t.id === 'min-price') { state.find.min = +t.value || 0; if (state.find.min >= state.find.budget) state.find.budget = BUDGET_ANY; setFind({}); return; }
       if (t.id === 'f-q') { clearTimeout(searchTimer); searchTimer = setTimeout(() => runSearch(t.value), 200); return; }
       if (t.id === 'q') { clearTimeout(searchTimer); searchTimer = setTimeout(() => runSearch(t.value), 300); return; }
       if (t.id === 'f-age') { state.browse.age = t.value; state.browse.shown = BROWSE_STEP; renderBrowse(); return; }

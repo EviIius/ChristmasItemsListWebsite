@@ -1,0 +1,515 @@
+#run gamestop 2026-12-02T23:13:34Z
+#note GameStop's Best Sellers, deals, top toys and collectibles read again in a browser on Jake's Mac, Dec 2. "^" lines update a product an earlier GameStop file has. ESRB ratings come from each new game's product page.
+#list gs-best-sellers page=1
+^224746|499.99||O|11207109
+^402677|689.99||O|20009351
+^450924|499.99|549.99|P|20037680/Nintendo-Switch-2-and-Mario-Kart-World-Bundle
+^438438|669.99||O|20028862/Sony-PlayStation-5-Slim-Console-Digital-Edition-825GB-SSD
+^416576|1499.99||O|20015604/Sony-PlayStation-5-Pro-Console
+^143259|184.99|209.99|P|10141820_neon-blueneon-red
+^448295|79.99|||20036131-680826cd
+^450768|399.99|||20036364
+^206013|174.99|199.99|PO|11095819/Nintendo-Switch-Console
+^131069|184.99|209.99|P|10138875
+^299009|399.99|||11149258
+^415038|749.99||O|20015278/Microsoft-Xbox-Series-X-All-Digital-Console-1TB-SSD---4K-Gaming---120FPS---Robot-White
+^448297|79.99|||20036131-3f0862c8
+^147255|259.98|299.99|PO|10147719/Sony-PlayStation-4-Slim-1TB-Console-Black
+^424543|499.99|||20019700/Nintendo-Switch-2
+^401639|249.99|||20009075/Sony-PlayStation-Portal-Remote-Player-for-PS5-Console
+^453096|74.99||R|20038548/2026-Topps-Chrome-NFL-Football-Mega-Box
+^131061|164.99|189.99|P|10138879/Microsoft-Xbox-One-S-500GB-Console-White
+^415000|599.99||O|20015255/Microsoft-Xbox-Series-S-All-Digital-Console-1TB-SSD---120FPS---Robot-White
+^158465|244.99|269.99|P|10174659
+^451952|29.99|||20037999/2026-Topps-Holiday-MLB-Baseball-Mega-Box
+^450740|54.99|||20037566/Pokemon-Trading-Card-Game-Delta-Reign-Booster-Bundle
+^454725|89.99||R|20040156/Pokemon-Trading-Card-Game-Mega-Evolution-Flowing-Fists-Elite-Trainer-Box
+^204520|229.99|||11095775/Nintendo-Switch-Lite-Console-Turquoise
+^206007|174.99|199.99|P|11095821_ALT01
+^420414|249.99|||20019591/Sony-PlayStation-Portal-Remote-Player-for-PlayStation-5---Midnight-Black
+^452105|89.99|||20036326/Pokemon-Trading-Card-Game-30th-Celebration-Booster-Bundle
+^453729|39.99||R|20038878/2026-Topps-Chrome-Updates-Baseball-Value-Box
+^134406|164.99|189.99|PO|10134659/Sony-PlayStation-4-Pro-1TB-Console-Black
+^450871|2499.00|||20037642/Microsoft-Xbox-Series-X-Console-1TB-SSD---4K-Gaming---120FPS---X25-Limited-Edition
+^452301|99.99|159.99|PR|20036547/Magic-The-Gathering-Star-Trek-Beam-Me-Up-Bundle-Box
+^131999|104.99|129.99|P|10138857/Sony-PlayStation-4-Slim-500GB-Console-Black
+^451623|69.99|||20036066/The-Legend-of-Zelda-Ocarina-of-Time---Nintendo-Switch-2
+^909275|104.99|129.99|P|10114375/Sony-PlayStation-4-500GB-Console-Black
+^441936|34.99|69.99|P|20032728-680826cd
+^119149|104.99|129.99|P|10129112
+^450739|99.99|||20037568/Pokemon-Trading-Card-Game-Delta-Reign-Elite-Trainer-Box
+^294963|54.99|74.99|P|11146116/Sony-DualSense-Wireless-Controller-for-PlayStation-5
+^206014|174.99|199.99|P|11095819
+277682|134.99|159.99|W|consoles-hardware:nintendo-switch|P|4.4|3558|11137570/Nintendo-Switch-Lite-Console-Blue|Nintendo Switch Lite Handheld Console - Blue
+^450927|129.99||R|20037652-680826cd
+^123658|159.99|||10129109
+^453567|99.99||R|20038770
+^416350|119.99|||20015862
+^454735|299.99||R|20040193/Pokemon-Trading-Card-Game-Mega-Evolution-Flowing-Fists-Booster-Box---36-Pack
+^415531|349.99|||20015561-cd05ae78
+^445745|54.99|||20034822
+^439001|99.99|||20032015/Jazwares-Five-Nights-at-Freddys-Classic-Freddy-Deluxe-Collector-Helmet
+426720|64.99||W|video-games:nintendo-switch-2||4.6|199|20021654/Donkey-Kong-Bananza---Nintendo-Switch-2|Donkey Kong Bananza - Nintendo Switch 2
+428720|69.99||W|video-games:nintendo-switch-2||4.6|31|20021884/Super-Mario-Party-Jamboree---Nintendo-Switch-2-Edition-and-Jamboree-TV|Super Mario Party Jamboree - Nintendo Switch 2 Edition and Jamboree TV
+^453195|64.99|||20036066/The-Legend-of-Zelda-Ocarina-of-Time---Nintendo-Switch-2
+441433|64.99||W|video-games:nintendo-switch-2||4.5|74|20027422/Pokemon-Pokopia---Nintendo-Switch-2|Pokemon Pokopia - Nintendo Switch 2
+446707|54.99||W|video-games:nintendo-switch-2||4.6|434|20035102|Star Fox - Nintendo Switch 2
+445301|64.99||W|video-games:nintendo-switch-2||4.3|186|20027413/Yoshi-and-The-Mysterious-Book---Nintendo-Switch-2|Yoshi and The Mysterious Book - Nintendo Switch 2
+443165|69.99||W|video-games:nintendo-switch-2||4.7|70|20031968|Super Mario Bros. Wonder Nintendo Switch 2 Edition and Meetup in Bellabel Park
+448277|54.99||W|video-games:nintendo-switch-2||4.7|268|20034684|Splatoon Raiders - Nintendo Switch 2
+434729|59.99||W|video-games:nintendo-switch-2||4.4|91|20021646/Kirby-Air-Riders---Nintendo-Switch-2|Kirby Air Riders - Nintendo Switch 2
+434268|64.99||W|video-games:nintendo-switch-2||4.5|86|20021635/Hyrule-Warriors-Age-of-Imprisonment---Nintendo-Switch-2|Hyrule Warriors: Age of Imprisonment - Nintendo Switch 2
+432621|59.99||W|video-games:nintendo-switch-2||3.6|37|20021783-be099b16|Pokemon Legends: Z-A - Nintendo Switch 2
+428721|69.99||W|video-games:nintendo-switch-2||4.4|29|20021886/Kirby-and-the-Forgotten-Land---Nintendo-Switch-2-Edition-and-Star-Crossed-World|Kirby and the Forgotten Land - Nintendo Switch 2 Edition and Star-Crossed World
+435474|59.99||W|video-games:nintendo-switch-2||3.7|9|20013777-be099b16|Metroid Prime 4: Beyond - Nintendo Switch 2
+^445089|59.99|79.99|P|20034462
+146184|44.99||W|video-games:nintendo-switch||4.7|9564|10141928/Mario-Kart-8-Deluxe|Mario Kart 8 Deluxe
+#list gs-best-sellers page=2
+417018|1499.99||W|consoles-hardware:playstation-5||3.5|14|20015772/Sony-PlayStation-5-Pro-Console-with-Disc-Drive-Installed|Sony PlayStation 5 Pro Console 2TB with Disc Drive Installed
+^452199|149.99|||20038131/Pokemon-Trading-Card-Game-Unova-Heavy-Hitters-Premium-Collection-Box
+^453094|44.99|||20038547/2026-Topps-Chrome-NFL-Football-Value-Box
+^450696|59.99|||20037543/2026-Panini-Absolute-Football-Countdown-Calendar
+^141784|59.99|||10141928/Mario-Kart-8-Deluxe
+^106429|119.99|||10121186
+^450929|129.99||R|20037652-3f0862c8
+^446838|69.99|||20035419-680826cd
+^197217|194.99|219.99|P|11050717/Microsoft-Xbox-One-S-All-Digital-Edition-Console
+^453098|19.99|||20038550/2026-Topps-Chrome-NFL-Football-Hanger-Box
+^417631|159.99|||20018505/Pokemon-Trading-Card-Game-Prismatic-Evolutions-Elite-Trainer-Box
+^454724|49.99||R|20040155/Pokemon-Trading-Card-Game-Mega-Evolution-Flowing-Fists-Booster-Bundle
+^453744|499.99|||20038907/Pokmon-TCG-30th-Celebration-Bundle-with-1-Ultra-Premium-Collection-Style-May-Vary--24-Inch-Mew-Plush
+^424546|69.99|||20021654/Donkey-Kong-Bananza---Nintendo-Switch-2
+^328284|54.99|74.99|P|11180322
+^443852|54.99|||20033748
+^424549|89.99|||20021639/Nintendo-Switch-2-Pro-Controller
+^445750|34.99|69.99|P|20034830-680826cd
+450931|129.99||W|video-games:nintendo-switch-2|R|||20037652-be099b16|Stage Tour Game and Kramer Wireless Guitar Controller Bundle - Nintendo Switch 2
+^909062|159.99|||10002635/Sony-PlayStation-2-Console
+^436173|69.99|||20027422/Pokemon-Pokopia---Nintendo-Switch-2
+^415512|599.99|||20015542/Meta-Quest-3-512GB---The-Most-Powerful-Quest---Ultimate-Mixed-Reality-Experiences---All-in-One-Headset
+^450719|9.99|||20037567/Pokemon-Trading-Card-Game-Delta-Reign-Sleeved-Booster-Pack-Styles-May-Vary
+^453587|59.99|||20038771/2025-26-Topps-Stadium-Club-Basketball-Mega-Box
+^447197|49.99|69.99|P|20009361/Marvels-Wolverine
+^446840|69.99|||20035419-3f0862c8
+396868|619.99||W|consoles-hardware:xbox-series-x%7Cs|O|4.4|4238|20006341/Microsoft-Xbox-Series-S-Digital-Console-1TB---Black|Microsoft Xbox Series S Digital Console 1TB - Black
+^175852|149.99|||10107581/PlayStation-2-Slim-Black-with-Controller
+^306473|204.99|229.99|P|11149259
+^451655|529.99|||20037892/Nintendo-Switch-2-and-Nintendo-Switch-Sports-Resort-Bundle-Console
+106631|99.99||W|consoles-hardware:retro-consoles||||10118710/Microsoft-Xbox-360-Console-Black-with-Wireless-Controller|Microsoft Xbox 360 Console with Wireless Controller - Black
+438940|299.99||W|toys-games:trading-cards||||20032538/Pokemon-Trading-Card-Game-Perfect-Order-Booster-Box|Pokemon Trading Card Game: Perfect Order Booster Box
+=445089
+^334744|54.99|74.99|P|11190633
+455022|79.99||W|video-games:nintendo-switch-2|R|||20040390|Kirby and the World Beyond - Nintendo Switch 2 (Game Key Card)
+^451632|59.99||R|20037842/One-Piece-Card-Game-Illustration-Box-Volume-10-IB-10
+^168860|29.99|||10113355-10162373
+^909079|89.99|||10107525/Microsoft-Xbox-360-Console-White-with-Wireless-Controller
+^164255|59.99|||10159620/Super-Smash-Bros.-Ultimate---Nintendo-Switch
+^451631|59.99||R|20037841/One-Piece-Card-Game-Illustration-Box-Volume-9-IB-09
+^448636|89.99|||20036367
+^445743|8.99|||20034824
+446286|499.99||W|toys-games:trading-cards||||20038626|GameStop Power Pack 2026 Platinum Series 02 (Styles May Vary)
+438560|229.99||W|consoles-hardware:retro-consoles||4.0|45|20031681/ModRetro-M64-Console---Smoke-GameStop-Exclusive|ModRetro M64 Console - Smoke GameStop Exclusive
+^448638|119.99|||20036369
+909246|99.99||W|products:microsoft-xbox-360-e-console-4gb---black||3.9|67|10114973/Microsoft-Xbox-360-E-Console|Microsoft Xbox 360 E Console 4GB - Black
+^421027|79.99|||20019705/Pokemon-Trading-Card-Game-Charizard-ex-Special-Collection
+168888|59.99||W|video-games:nintendo-switch||4.7|4371|10162390/Luigis-Mansion-3---Nintendo-Switch|Luigi's Mansion 3 - Nintendo Switch
+=426720
+=428720
+=453195
+=441433
+=446707
+=445301
+=443165
+=448277
+=434729
+=434268
+=432621
+=428721
+=435474
+=445089
+=146184
+#list gs-best-sellers page=3
+^447411|49.99|||20027424-680826cd
+^444113|29.99|||20033919/Jazwares-Five-Nights-at-Freddys-Core-Figure-Pack-Dark-Freddy-and-Dark-Foxy-Figure-Set-GameStop-Exclusive
+^428147|54.99|||20023831/Jakks-Pacific-Sonic-the-Hedgehog-Modern-Metal-Sonic-35th-Anniversary-6-in-Collector-Edition-Action-Figure
+^179366|59.99|||10168434/Animal-Crossing-New-Horizons---Nintendo-Switch
+^445744|99.99|||20034819
+141686|59.99||W|video-games:nintendo-switch||4.8|8130|10141904/The-Legend-of-Zelda-Breath-of-the-Wild---Nintendo-Switch|The Legend of Zelda: Breath of the Wild - Nintendo Switch
+909033|99.99||W|consoles-hardware:retro-consoles||1.0|1|10107559/Microsoft-Xbox-360-S-4GB-Console-Black|Microsoft Xbox 360 S Console 4GB - Black
+447657|59.99|74.99|W|video-games:nintendo-switch-2|P|||20035848-be099b16|KINGDOM HEARTS Collection I-III - Nintendo Switch 2 (Game Key Card)
+^441935|34.99|69.99|P|20032728-be099b16
+^113691|124.99|149.99|P|10123513
+^438494|44.99|||20032937/Jazwares-Five-Nights-at-Freddys-Classic-Freddy-16-In-Scale-Figure
+^168886|59.99|||10162381/New-Super-Mario-Bros-U-Deluxe---Nintendo-Switch
+^452271|59.99|||20038177/2026-27-Topps-Flagship-NBA-Basketball-Mega-Box
+224728|59.99||W|video-games:nintendo-switch||4.6|2049|11108367/Super-Mario-3D-World-Plus-Bowsers-Fury---Nintendo-Switch|Super Mario 3D World Plus Bowser's Fury - Nintendo Switch
+438991|54.99||W|toys-games:trading-cards||||20031960|Pokemon Trading Card Game: Perfect Order Booster Bundle
+^454610|399.99||R|20039976
+^444436|499.99|||20033241_ALT05/Magic-The-Gathering-Marvel-Super-Heroes-Collector-Booster-Box
+^453566|29.99|||20038750/2025-26-Topps-Stadium-Club-Basketball-Value-Box
+^450646|129.99|||20037511/Magic-The-Gathering-Reality-Fracture-Secret-Lair-Bundle
+424544|79.99||W|video-games:nintendo-switch-2||4.2|181|20021637/Mario-Kart-World---Nintendo-Switch-2|Mario Kart World - Nintendo Switch 2
+^141694|59.99|||10141908/Super-Mario-Odyssey---Nintendo-Switch
+424583|79.99||W|video-games:nintendo-switch-2||4.6|31|20021884/Super-Mario-Party-Jamboree---Nintendo-Switch-2-Edition-and-Jamboree-TV|Super Mario Party Jamboree - Nintendo Switch 2 Edition and Jamboree TV
+450108|199.99||W|video-games:retro-gaming||||20037129/GAIME-Time-Crisis-Ultimate-Pack|GAIME Time Crisis Ultimate Pack
+432061|69.99||W|video-games:playstation-5||3.5|2|20023061-2e0ec255|007: First Light - PlayStation 5
+445786|59.99||W|video-games:playstation-5||||20030956-2e0ec255|Star Wars Galactic Racer - PlayStation 5
+134238|184.99|209.99|W|consoles-hardware:xbox-one|P|4.1|4003|10138872/Microsoft-Xbox-One-S-1TB-Console-Battlefield-1-Special-Edition|Microsoft Xbox One S 1TB Console Battlefield 1 Special Edition
+^430342|39.99|||20025611/Jazwares-Five-Nights-at-Freddys-Endo-Series-6-in-Figure-with-Toy-Freddy-Parts-and-VR-Freddy-Parts
+443786|79.99||W|toys-games:building-construction-sets||||20033703|Mattel Brick Shop Hot Wheels Halo UNSC M12 Warthog Building Set
+446207|59.99||W|video-games:nintendo-switch-2||4.6|434|20035102|Star Fox - Nintendo Switch 2
+314794|59.99||W|kirby:products||4.8|3137|11164162/Kirby-and-the-Forgotten-Land---Nintendo-Switch|Kirby and the Forgotten Land - Nintendo Switch
+^423500|129.99|||20021414A
+445633|49.99|69.99|W|video-games:playstation-5|P|||20023156-680826cd|The Blood of Dawnwalker - PlayStation 5
+^453530|29.99|||20036368
+396425|59.99||W|video-games:nintendo-switch||4.5|227|20006717|Super Mario Bros. Wonder - Nintendo Switch
+445149|79.99||W|toys-games:trading-cards||||20034649/Pokemon-Trading-Card-Game-Mega-Greninja-ex-Premium-Collection|Pokemon Trading Card Game: Mega Greninja ex Premium Collection
+^431537|69.99|||20026871
+^443847|8.99|||20033753
+440812|69.99||W|video-games:nintendo-switch-2|R|||20035838|Xenoblade Chronicles 3 - Nintendo Switch 2
+335585|59.99||W|video-games:nintendo-switch||4.5|376|11200512/Splatoon-3---Nintendo-Switch|Splatoon 3 - Nintendo Switch
+447540|79.99||W|video-games:nintendo-switch-2||||20027427-7306d472|Fire Emblem: Fortune's Weave - Nintendo Switch 2
+^249435|59.99|||11120694/Pokemon-Legends-Arceus---Nintendo-Switch
+446280|129.99||W|toys-games:trading-cards||||20039139/GameStop-Power-Pack-2026-Gold-Series-5-Styles-May-Vary|GameStop Power Pack 2026 Gold Series 5 (Styles May Vary)
+909035|129.99||W|consoles-hardware:retro-consoles||1.0|1|10107561/Microsoft-Xbox-360-S-250GB-Console-Black|Microsoft Xbox 360 S Console 250GB - Black
+335588|49.99||W|video-games:nintendo-switch||4.5|1494|11200513/Nintendo-Switch-Sports---Nintendo-Switch|Nintendo Switch Sports - Nintendo Switch
+447446|29.99||W|collectibles:figures||||20035722/McFarlane-Toys-Poppy-Playtime-Huggy-Wuggy-Classic-7-in-Action-Figure|McFarlane Toys Poppy Playtime Huggy Wuggy (Classic) 7-in Action Figure
+^421290|49.99|||20019878/Jazwares-Five-Nights-at-Freddys-Endo-1-Classic-Foxy-and-Withered-Foxy-Endoskeleton-6-in-Glow-in-the-Dark-Action-Figure-Set
+117530|399.99||W|consoles-hardware:retro-consoles||4.5|276|10119891_SCR15|New Nintendo 3DS XL Handheld Console - Red
+406926|32.99||W|gaming-accessories:controllers|O|4.1|903|10101897/Nintendo-Wii-Remote-Controller|Nintendo Wii Remote Controller (Styles May Vary)
+=426720
+=428720
+=453195
+=441433
+=446707
+=445301
+=443165
+=448277
+=434729
+=434268
+=432621
+=428721
+=435474
+=445089
+=146184
+#list gs-deals page=1
+=402677
+^433979|399.99|499.99|PO|20028327
+=328284
+=447197
+^222332|29.99|||11106283/Sony-PlayStation-5-DualSense-Charging-Station
+^319309|29.99|||11170499-11170552
+^153379|9.99|||10149556/Mario-Plus-Rabbids-Kingdom-Battle---Nintendo-Switch
+^433286|29.99|59.99|P|20027825/Turtle-Beach-Atlas-200-Wired-Multiplatform-Gaming-Headset-Black-for-Xbox-PlayStation-and-PC
+^445643|29.99|||20008194-680826cd
+909029|7.99||W|gaming-accessories:controllers||1.9|20|10115337/Microsoft-Xbox-360-Kinect-with-AC-Adapter|Microsoft Xbox 360 Kinect with AC Adapter
+420498|7.99|8.99|W|toys-games:blind-bags|P|5.0|1|20019597/Bandai-Godzilla-HG-D-Plus-3-in-Figure-Blind-Pack-Styles-May-Vary|Bandai Godzilla HG D Plus 3-in Figure Blind Pack (Styles May Vary)
+^433285|29.99|59.99|P|20027824/Turtle-Beach-Atlas-200-Wired-Gaming-Headset-White-for-PlayStation-5-and-PlayStation-4
+^435498|59.99|69.99|P|20023062-2e0ec255
+424288|26.98|34.99|W|collectibles:funko|P|4.0|3|20021733/Funko-Bitty-POP-Disney-Lilo-and-Stitch-Set-24-Pieces-Styles-May-Vary|Funko Bitty POP! Disney Lilo and Stitch Set 24-Pieces (Styles May Vary)
+426288|4.99|5.99|W|toys-games:blind-bags|P|||20022937/Bandai-Godzilla-Collectible-2-in-Figure-Blind-Box-Wave-1-Styles-May-Vary|Bandai Godzilla Collectible 2-in Figure Blind Box Wave 1 (Styles May Vary)
+400288|29.99|39.99|W|video-games:xbox-series-x%7Cs|P|2.0|2|20008508a-050e3a4b|Little Nightmares III - Xbox Series X
+^407065|3.98|5.99|P|20011899/Five-Nights-at-Freddys-Help-Wanted-2-Cybercel-Collectible-Art-Card-Foil-Pack-Series-2
+404639|9.99|29.99|W|video-games:playstation-5|PO|3.6|142|10107521-680826cd|Madden NFL 25 - PlayStation 5
+^425731|99.99|||20022535/Cardsmiths-Currency-Series-5-Mega-Box-GameStop-Exclusive
+^399114|41.99|69.99|P|20008463-680826cd
+^443589|44.99|||20033585
+^435501|59.99|69.99|P|20023062-050e3a4b
+^435496|59.99|69.99|P|20023062-840f40cf
+^344750|41.99|49.99|P|11206901-11206901
+^446459|34.99|||20035292/McFarlane-Toys-DC-Multiverse-Harley-Quinn-Gold-Label-7-in-Action-Figure
+^424711|24.99|||20021978/Nintendo-Switch-2-Joy-Con-2-Wheel-Set-of-2
+^409635|12.99|19.99|P|10102928/Nintendo-Wii-MotionPlus-Adapter-Styles-May-Vary
+^423522|39.99|49.99|P|20021460-680826cd
+334762|9.99|29.99|W|video-games:playstation-4|PO|4.2|731|11190735|Madden NFL 23 - PlayStation 4
+421074|40.98|59.99|W|gaming-accessories:controllers|P|4.8|34|20019728/PowerA-Enhanced-Wireless-Controller-for-Nintendo-Switch-with-Lumectra---Peek-A-Boo|PowerA Enhanced Wireless Controller for Nintendo Switch with Lumectra - Peek-A-B
+^399330|29.99|||20008194-670822cd
+^425781|39.99|||20015339-680826cd
+^344752|41.99|49.99|P|11206901-11206902
+443782|5.99||W|toys-games:trading-cards||||20033700/KPop-Demon-Hunters-Collectible-Trading-Card-Energy-Edition-Styles-May-Vary|KPop Demon Hunters Collectible Trading Cards Energy Edition (Styles May Vary)
+440938|10.03|19.99|W|clothing:t-shirts|P|4.4|24|20032488/The-Super-Mario-Galaxy-Movie-Rosalina-Lumas-Unisex-Graphic-T-Shirt-GameStop-Exclusive|The Super Mario Galaxy Movie Rosalina Lumas Unisex Graphic T-Shirt GameStop Excl
+428158|15.98|19.99|W|toys-games:trading-cards|P|||20023864_ALT01/Yu-Gi-Oh-Trading-Card-Game-Doom-Of-Dimensions-Token-Box|Yu-Gi-Oh! Trading Card Game: Doom Of Dimensions Token Box
+403498|39.99|59.99|W|video-games:xbox-series-x%7Cs|P|4.2|71|20009983-050e3a4b|DRAGON BALL: Sparking! ZERO - Xbox Series X
+435570|19.99|24.99|W|toys-games:stuffed-animals-plush|P|5.0|1|20029384/Jazwares-Mofusand-Standing-6-IN-Bean-Plush-Wave-1-Styles-May-Vary|Jazwares Mofusand Standing 6-in Bean Plush Wave 1 (Styles May Vary)
+402955|29.99|39.99|W|video-games:playstation-5|P|||20005411/Silent-Hill-2---PlayStation-5|Silent Hill 2 - PlayStation 5
+341510|9.97|14.99|W|gaming-accessories:skins|P|4.4|429|11204295/GameStop-Tempered-Glass-Screen-Protector-for-Nintendo-Switch-OLED|GameStop Tempered Glass Screen Protector for Nintendo Switch OLED
+422579|22.99|29.99|W|gaming-accessories:chargers-cables|P|5.0|2|20034771/GameStop-PlayStation-Portal-Charging-Stand|GameStop PlayStation Portal Charging Stand
+424923|0.98|2.00|W|toys-games:trading-cards|P|||20022070/2024-25-NBA-Basketball-Sticker-Collection-Album|2024-25 NBA Basketball Sticker Collection Album
+412044|3.98|9.99|W|toys-games:stuffed-animals-plush|P|5.0|1|20013890/Cookiemonium-Core-6-in-Scented-Cookie-Plush-Styles-May-Vary|Cookiemonium Core 6-in Scented Cookie Plush (Styles May Vary)
+425397|0.98|3.99|W|toys-games:trading-cards|P|||20022382_ALT01/Rush-of-Ikorr-Trading-Card-Game-Act-Part-1-Shattered-Chaos-Booster-Pack|Rush of Ikorr Trading Card Game Act Part 1: Shattered Chaos Booster Pack
+446105|39.99||W|collectibles:statues||||20035068/Banpresto-Hatsune-Miku-Evolve-Classical-Tuning-The-Nutcracker-9.4-in-Statue|Banpresto Hatsune Miku Evolve Classical Tuning (The Nutcracker) 9.4-in Statue
+444117|24.03|34.99|W|clothing:bags-wallets|P|||20033920/Super-Mario-Princess-Peach-Iridescent-Quilted-Camera-Crossbody-Bag-GameStop-Exclusive|Super Mario Princess Peach Iridescent Quilted Camera Crossbody Bag GameStop Excl
+426133|1.98|3.99|W|toys-games:trading-cards|P|||20022822/Yu-Gi-Oh-Trading-Card-Game-Justice-Hunters-Sleeved-Booster-Pack|Yu-Gi-Oh! Trading Card Game: Justice Hunters Sleeved Booster Pack
+409277|0.98|5.99|W|collectibles:figures|P|4.5|10|20012945/Skibidi-Toilet-Mini-Mystery-Figures-Style-May-Vary|Skibidi Toilet Mini Mystery Figures (Style May Vary)
+=426720
+=428720
+=453195
+=441433
+=446707
+=445301
+=443165
+=448277
+=434729
+=434268
+=432621
+=428721
+=435474
+=445089
+=146184
+#list gs-deals page=2
+416465|10.98|19.99|W|consoles-hardware:virtual-reality|P|2.6|7|20020387/GameStop-Virtual-Reality-16-ft-Fiber-Optic-Link-Cable-for-Meta-Quest-2-3-and-3S|GameStop Virtual Reality 16-ft Fiber Optic Link Cable for Meta Quest 2, 3, and 3
+397576|32.98|69.99|W|consoles-hardware:playstation-5|P|||20007143/Thrustmaster-TH8S-Shifter-Add-On-8-Gear-Shifter-for-Racing-Wheel-for-PlayStation-Xbox-and-PC|Thrustmaster TH8S Shifter Add-On 8-Gear Shifter for Racing Wheel for PlayStation
+^445155|14.98|19.99|P|20034487/Dungeon-Crawler-Carl-Princess-Donut-Royal-Court-Unisex-Graphic-T-Shirt-GameStop-Exclusive
+^120745|4.99|6.99|P|10127272/Nintendo-64-Memory-Card-Controller-Pak-Styles-May-Vary
+422040|29.99|39.99|W|video-games:playstation-5|P|5.0|1|20020463-2e0ec255|Elden Ring Nightreign - PlayStation 5
+424970|2.02|5.99|W|toys-games:trading-cards|P|||20022113|Yu-Gi-Oh! Trading Card Game: Duelist's Advance Sleeved Booster Pack (10 Cards pe
+424339|29.99|49.99|W|video-games:xbox-series-x%7Cs|P|4.0|3|20021765_DIGITAL_TILE_SET|EA SPORTS College Football 26 - Xbox Series X
+^406331|109.99|||20011259-da0c6002
+^440835|34.99|||20032440-2e0ec255
+423524|39.99|49.99|W|video-games:xbox-series-x%7Cs|P|5.0|1|20021460-3f0862c8|SILENT HILL f - Xbox Series X
+424733|54.99||W|gaming-accessories:controllers||3.7|15|20021989/Nintendo-Switch-2-Joy-Con-2-L-Light-Blue|Nintendo Switch 2 Joy-Con 2 (L) Light Blue
+422364|19.97|54.99|W|clothing:outerwear-hoodies|P|5.0|4|20020700/Disney-Stitch-Light-Up-Holiday-Sweater-GameStop-Exclusive|Disney Stitch Light Up Holiday Sweater GameStop Exclusive
+448544|61.99||W|collectibles:figures||||20036298|Hasbro Marvel Legends Maximum Series Spider-Man Comics Symbiote 6-in Action Figu
+409626|9.99|14.99|W|gaming-accessories:thumb-grips|P|4.0|1|20020403-680826cd|GameStop Performance Controller Grip Pads for PlayStation 5
+442517|24.03|34.99|W|clothing:bags-wallets|PO|||20032962/Super-Mario-Rosalina-Iridescent-Quilted-Camera-Crossbody-Bag-GameStop-Exclusive|Super Mario Rosalina Iridescent Quilted Camera Crossbody Bag GameStop Exclusive
+431317|28.98|39.99|W|clothing:t-shirts|P|||20026438/Dragon-Ball-Z-Shenron-Striped-Unisex-Soccer-Jersey-GameStop-Exclusive|Dragon Ball Z Shenron Striped Unisex Soccer Jersey GameStop Exclusive
+448430|11.99||W|toys-games:trading-cards||||20036202/KPop-Demon-Hunters-Collectible-Trading-Cards-Special-Mini-Edition-Premium-Collector-Box-001-NA---4-Pack|KPop Demon Hunters Collectible Trading Cards: Special Mini Edition Premium Colle
+414578|12.99||W|consoles-hardware:nintendo-switch||4.5|2|20015060|Super Smash Bros. Pit amiibo
+404045|9.99|29.99|W|video-games:xbox-series-x%7Cs|P|3.7|75|20012850-050e3a4b|EA SPORTS College Football 25 - Xbox Series X
+422726|18.98|24.99|W|clothing:bags-wallets|P|5.0|1|20020968/Loungefly-Disney-Gamer-Stitch-Zip-Around-Wallet-GameStop-Exclusive|Loungefly Disney Gamer Stitch Zip Around Wallet GameStop Exclusive
+431724|24.98|29.99|W|home:wall-art|P|5.0|1|20026549/Pokemon-Charmander-Light-Up-Wall-Art|Pokemon Charmander Light Up Wall Art
+404803|0.97|2.00|W|toys-games:trading-cards|P|||20010729_ALT01/2023-24-Panini-NBA-Basketball-Sticker-and-Card-Collection-Album|2023-24 Panini NBA Basketball Sticker and Card Collection Album
+332090|44.99|69.99|W|gaming-accessories:gaming-headsets|P|3.3|143|11184368_white|Astro Gaming A10 Gen 2 Wired Headset for PlayStation 5, Xbox Series X/S, and PC
+425727|29.99||W|toys-games:trading-cards||||20022533/Cardsmiths-Currency-Series-5-Collector-Box-2-Packs|Cardsmiths Currency Series 5 Collector Box (2-Packs)
+^416339|29.99|39.99|P|20006806-2e0ec255_GAM
+414960|19.99|39.99|W|video-games:playstation-5|P|||20013543-2e0ec255|Sid Meier's Civilization VII - PlayStation 5
+421138|7.98|10.99|W|clothing:accessories|P|4.3|8|20019772/Loungefly-Sonic-the-Hedgehog-Popsicle-Blind-Box-Enamel-Pin-GameStop-Exclusive|Loungefly Sonic the Hedgehog Popsicle Blind Box Enamel Pin GameStop Exclusive
+436070|14.98|19.99|W|clothing:t-shirts|P|4.9|28|20029492/One-Piece-Zoro-Wano-Country-Arc-Double-Sided-Graphic-T-Shirt-GameStop-Exclusive|One Piece Zoro Wano Country Arc Double Sided Graphic T-Shirt GameStop Exclusive
+434728|28.98|34.99|W|clothing:bags-wallets|P|5.0|4|20028885/Sonic-The-Hedgehog-Sling-Bag-GameStop-Exclusive|Sonic The Hedgehog Sling Bag GameStop Exclusive
+445173|12.03|19.99|W|clothing:t-shirts|P|||20034483/Dark-Souls-Praise-the-Sun-Unisex-Graphic-T-Shirt-GameStop-Exclusive|Dark Souls Praise the Sun Unisex Graphic T-Shirt GameStop Exclusive
+417506|6.98|8.99|W|toys-games:blind-bags|P|4.8|4|20016410/Funko-Jurassic-World-Mystery-Minis-Blind-Bag-Styles-May-Vary|Funko Jurassic World Mystery Minis Blind Bag (Styles May Vary)
+403089|5.97|12.99|W|collectibles:products|P|4.8|5|20009728/Funko-Plush-Five-Nights-at-Freddy-Security-Breach-Ruin-Sun-7-in-Plush|Funko Plush: Five Nights at Freddy Security Breach Ruin Sun 7-in Plush
+416965|11.98|14.99|W|home:kitchen|P|5.0|3|20016147/Marvel-Captain-America-Shield-Reactive-Glaze-20oz-Ceramic-Camper-Mug|Marvel Captain America Shield Reactive Glaze 20oz Ceramic Camper Mug
+433298|49.99|69.99|W|video-games:playstation-5|P|3.0|2|20023065-2e0ec255|Code Vein II - PlayStation 5
+419670|10.02|14.99|W|toys-games:stuffed-animals-plush|P|5.0|3|20019088|Squishmallows IT: Welcome To Derry Pennywise 8-in Plush
+405813|2.00|3.99|W|gaming-accessories:thumb-grips|P|5.0|2|20009285-e3063c89|CANDY CON Thumb Stick - Neon Green GameStop Exclusive
+404804|0.97|1.50|W|toys-games:trading-cards|P|||20010730/2023-24-Panini-NBA-Basketball-Sticker-Collection|2023-24 Panini NBA Basketball Sticker Collection
+415452|109.99|129.99|W|collectibles:figures|P|4.5|4|20015522|Hasbro Star Wars The Vintage Collection Episode IV A New Hope Luke Skywalker Red
+395734|59.99||W|video-games:nintendo-switch||4.3|26|20006337|Fae Farm - Nintendo Switch
+417164|15.97|21.99|W|collectibles:figures|P|5.0|1|20016250/Skibidi-Toilet-Deluxe-6-in-Action-Figure-Set|Skibidi Toilet Deluxe 6-in Action Figure Set
+411837|26.98|31.99|W|kirby:products|P|5.0|4|20013758/Kirby-Wand-Digital-Print-44-x-59-in-Polyester-Blanket|Kirby Wand Digital Print 44 x 59-in Polyester Blanket
+414327|6.03|12.99|W|toys-games:stuffed-animals-plush|P|3.7|3|20014968/Squishmallows-Sanrio-Hello-Kitty-and-Friends-Hello-Kitty-Easter-Chick-8-in-Little-Plush|Squishmallows Sanrio Hello Kitty and Friends Hello Kitty Easter Chick 8-in Littl
+423277|12.98|15.99|W|collectibles:funko|P|||20021195/Funko-POP-Animation-One-Piece-Dr.-Vegapunk-5.1-in-Vinyl-Figure|Funko POP! Animation: One Piece Dr. Vegapunk 5.1-in Vinyl Figure
+426423|19.99|24.99|W|clothing:accessories|P|||20023021/Frieren-Beyond-Journeys-End-Frieren-Replica-Earrings-and-Ring-Set-GameStop-Exclusive|Frieren: Beyond Journey's End Frieren Replica Earrings and Ring Set GameStop Exc
+421358|3.97|7.99|W|toys-games:fidget-toys|P|5.0|1|20019949/Just-Toys-Five-Nights-at-Freddys-Security-Breach-Fidget-Spinner-Styles-May-Vary|Just Toys Five Nights at Freddy's: Security Breach Fidget Spinner (Styles May Va
+424385|29.99|39.99|W|video-games:nintendo-switch|P|5.0|2|20021785-7306d472|Story of Seasons: Grand Bazaar - Nintendo Switch
+425558|17.98|24.99|W|gaming-accessories:gaming-headsets|P|4.8|22|20022428/PowerA-Wired-Earbuds-for-Nintendo-Switch-2---Black|PowerA Wired Earbuds for Nintendo Switch 2 - Black
+431319|31.98|39.99|W|clothing:t-shirts|P|4.6|9|20026450/Kirby-Pastel-Cloud-Print-Woven-Unisex-Button-Up-GameStop-Exclusive|Kirby Pastel Cloud Print Woven Unisex Button-Up GameStop Exclusive
+=426720
+=428720
+=453195
+=441433
+=446707
+=445301
+=443165
+=448277
+=434729
+=434268
+=432621
+=428721
+=435474
+=445089
+=146184
+#list gs-toys page=1
+=450768
+=453096
+=450740
+=454725
+=451952
+=452105
+=453729
+=450739
+=452301
+=453567
+=452199
+=450696
+=454735
+=453744
+=445745
+=453094
+=417631
+=454610
+=453098
+=448638
+=453587
+=454724
+=443852
+=450719
+^450757|249.99|299.99|P|20037565/Pokemon-Trading-Card-Game-Delta-Reign-Booster-Box
+=444436
+=448636
+=451632
+=421027
+=451631
+=445743
+=445744
+=438940
+=450646
+^454446|449.99|||20039308
+=452271
+=446286
+^448217|399.99|||20036075/2025-26-Upper-Deck-Premier-NHL-Hockey-Hobby-Box
+=438991
+=443786
+=453566
+^454323|129.99|||20039166
+^435070|99.99|||20029039/Magic-The-Gathering-Teenage-Mutant-Ninja-Turtles-Pizza-Bundle-Box
+452095|39.99||W|toys-games:trading-cards||||20038084/2026-Topps-Update-Series-MLB-Baseball-Super-Box|2026 Topps Update Series MLB Baseball Super Box
+^450760|44.99|||20037569/Pokemon-Trading-Card-Game-Delta-Reign-Build-and-Battle-Box
+=453530
+^431302|44.99||O|20026411/Magic-The-Gathering-Avatar-The-Last-Airbender-Collector-Booster-Omega
+^453743|89.99|||20038908/Pokemon-Trading-Card-Game-30th-Celebration-Booster-Bundle-and-Squishmallows-Pokemon-Eevee-10-in-Medium-Plush-Bundle
+=426720
+=428720
+=453195
+=441433
+=446707
+=445301
+=443165
+=448277
+=434729
+=434268
+=432621
+=428721
+=435474
+=445089
+=146184
+#list gs-toys page=2
+^435634|79.99|||20029679/Magic-The-Gathering-Final-Fantasy-VII-Commander-Deck-Game-Edition
+^443858|99.99|||20033749
+=443847
+^421782|39.99|||20020210/Jakks-Pacific-Sonic-The-Hedgehog-Tails-Doll-16-in-Plush-GameStop-Exclusive
+^424448|39.99|||20021584
+=445149
+^454308|99.99||R|20039150/Pokemon-Trading-Card-Game-30th-Celebration-Binder-Collection-and-Squishmallows-Pokemon-Eevee-10-in-Medium-Plush-Bundle
+441420|59.99||W|toys-games:stuffed-animals-plush||5.0|2|20032612/Jazwares-Pokemon-Sylveon-24-in-Plush|Jazwares Pokemon Sylveon 24-in Plush
+446252|749.99||W|toys-games:trading-cards||||20035030/Magic-The-Gathering-The-Hobbit-Collector-Booster-Box|Magic: The Gathering The Hobbit Collector Booster Box
+^452296|549.99|699.99|P|20036541/Magic-The-Gathering-Star-Trek-Collector-Booster-Box
+^450119|24.99|||20037175/2026-Panini-Donruss-Football-Blaster-Box
+438339|16.99||W|toys-games:stuffed-animals-plush||5.0|2|20031598/Jazwares-KPop-Demon-Hunters-Zoey-8-in-Plush|Jazwares KPop Demon Hunters Zoey 8-in Plush
+^448930|14.99|||20036523/One-Piece-Card-Game-The-Dominance-of-God-Booster-Pack-OP-18
+438351|16.99||W|toys-games:stuffed-animals-plush||5.0|2|20031597/Jazwares-KPop-Demon-Hunters-Mira-8-in-Plush|Jazwares KPop Demon Hunters Mira 8-in Plush
+^450743|29.99|||20037564/Pokemon-Trading-Card-Game-Delta-Reign-Three-Booster-Blister
+^454507|39.99||R|20039379/Pokemon-Trading-Card-Game-Pokemon-Day-2027-Collection
+^450921|11.99|||20037675/TapCap-Slime-Guy-Series-2---40-mm-Keycap-Fidget-Mystery-Box-Styles-May-Vary
+=446280
+446233|69.99||W|toys-games:trading-cards||||20035124/Magic-The-Gathering-The-Hobbit-Collector-Booster-Omega|Magic: The Gathering The Hobbit Collector Booster Omega
+^450120|49.99|||20037178/2026-Panini-Donruss-NFL-Football-Mega-Box---6-Pack
+=425731
+438428|44.99||W|toys-games:building-construction-sets||5.0|1|20031646/BLDR-Five-Nights-At-Freddys-Freddy-Fazbear-Building-Set-with-11-in-Buildable-Articulated-Figure|BLDR Five Nights At Freddy's Freddy Fazbear Building Set with 11-in Buildable Ar
+452297|39.99|74.99|W|toys-games:trading-cards|PR|||20038242/Magic-The-Gathering-Star-Trek-Collector-Booster-Omega|Magic The Gathering Star Trek Collector Booster Omega
+^452270|29.99|||20038176/2026-27-Topps-Flagship-NBA-Basketball-Value-Box
+438495|39.99||W|toys-games:playsets||3.9|8|20032705/Jazwares-Five-Nights-at-Freddys-Endo-Series-Glamrock-6-in-Action-Figure-with-Roxanne-Wolf-and-Shattered-Roxanne-Wolf-Parts|Jazwares Five Nights at Freddy's Endo-Series Glamrock 6-in Action Figure with Ro
+447769|69.99||W|toys-games:trading-cards||||20035903/Pokemon-Trading-Card-Game-Ascended-Heroes-Tin-Styles-May-Vary|Pokemon Trading Card Game: Ascended Heroes Tin (Styles May Vary)
+447582|9.99||W|toys-games:fidget-toys||||20035816/Sanrio-Hello-Kitty-Glow-In-The-Dark-Mystery-Squishy-Dumplings-Styles-May-Vary|Sanrio Hello Kitty Glow-In-The-Dark Mystery Squishy Dumplings (Styles May Vary)
+440816|54.99||W|toys-games:stuffed-animals-plush||||20032433/Jazwares-Chiikawa-24-in-Plush|Jazwares Chiikawa 24-in Plush
+^443824|99.99|||20033177
+444596|54.99||W|toys-games:stuffed-animals-plush||5.0|53|20034207/Jazwares-Five-Nights-at-Freddys---Freddy-20-in-Plush|Jazwares Five Nights at Freddy's - Freddy 20-in Plush
+423484|36.99||W|toys-games:stuffed-animals-plush||||20021399/Jazwares-Avatar-The-Last-Airbender-Sleeping-Appa-18-in-Plush|Jazwares Avatar: The Last Airbender Sleeping Appa 18-in Plush
+452094|24.99||W|toys-games:trading-cards||||20038082/2026-Topps-Update-Series-MLB-Baseball-Value-Box|2026 Topps Update Series MLB Baseball Value Box
+445220|9.99||W|toys-games:blind-bags||||20034549|CultureFly Dandy's World 3-in Blind Figures (Styles May Vary)
+454721|39.99||W|toys-games:trading-cards|R|||20040153/Pokemon-Trading-Card-Game-Mega-Evolution-Flowing-Fists-Build-and-Battle-Box|Pokemon Trading Card Game: Mega Evolution Flowing Fists Build and Battle Box
+^454737|7.99||R|20040158/Pokemon-Trading-Card-Game-Mega-Evolution-Flowing-Fists-Sleeved-Booster-Pack-Styles-May-Vary
+^454722|24.99||R|20040154/Pokemon-Trading-Card-Game-Mega-Evolution-Flowing-Fists-Three-Booster-Blister
+438482|29.99||W|toys-games:playsets||4.4|16|20032943/Jazwares-Five-Nights-at-Freddys-Lolbit-Primary-Control-Module-C-5-in-Figure-Set-Pack|Jazwares Five Nights at Freddy's Lolbit Primary Control Module C 5-in Figure Set
+445749|299.99||W|toys-games:trading-cards||||20034821|Pokemon Trading Card Game: Pitch Black Booster Box
+446281|499.99||W|toys-games:trading-cards||||20038025B|GameStop Power Pack 2026 Platinum Series 1 (Styles May Vary)
+425204|44.99||W|toys-games:board-games||5.0|4|20022268/The-Legend-of-Zelda-Chess-Set|The Legend of Zelda Chess Set
+447583|9.99||W|toys-games:fidget-toys||||20035822/Sanrio-Hello-Kitty-Glitter-Dumpling-Styles-May-Vary|Sanrio Hello Kitty Glitter Dumpling (Styles May Vary)
+446237|99.99||W|toys-games:trading-cards||||20035029/Magic-The-Gathering-The-Hobbit-Gift-Bundle|Magic: The Gathering The Hobbit Gift Bundle
+446235|74.99||W|toys-games:trading-cards||||20035024/Magic-The-Gathering-The-Hobbit-Bundle|Magic: The Gathering The Hobbit Bundle
+^453588|6.99|||20038772
+438501|42.99||W|toys-games:playsets||4.7|17|20032704/Jazwares-Five-Nights-at-Freddys-Core-4.7-in-Action-Figure-3-Pack-Freddy-Bonnie-and-Chica|Jazwares Five Nights at Freddy's Core 4.7-in Action Figure 3-Pack (Freddy, Bonni
+453746|99.99||W|toys-games:trading-cards|R|||20038911/Pokmon-TCG-30th-Celebration-Bundle-with-1-Figure-Collection-Box-Style-May-Vary--10-Inch-Squishmallows-Eevee-Plush|Pokemon Trading Card Game 30th Celebration Figure Collection and Squishmallows P
+444425|99.99||W|toys-games:trading-cards||||20033232/Magic-The-Gathering-Marvel-Super-Heroes-Gift-Bundle-Box|Magic: The Gathering Marvel Super Heroes Gift Bundle Box
+451950|349.99||W|toys-games:trading-cards||||20037997/2026-Topps-Marvel-Neon-Hobby-Box|2026 Topps Marvel Neon Hobby Box
+=426720
+=428720
+=453195
+=441433
+=446707
+=445301
+=443165
+=448277
+=434729
+=434268
+=432621
+=428721
+=435474
+=445089
+=146184
+#list gs-collectibles page=1
+^438516|49.99|||20032989/Jazwares-Pokemon-Battle-Figure-2026-Holiday-Calendar-Multipack-Set-24-Pack
+=416350
+=439001
+=428147
+443276|29.99||W|collectibles:funko||||20033439|Funko POP! Limited Edition Marvel Studios Avengers: Doomsday Red Guardian Vinyl 
+^446182|21.99|||20035092/McFarlane-Toys-Poppy-Playtime-Coffin-Huggy-Wuggy-12-in-Action-Figure
+=444113
+^446309|129.99||R|20035203/HIYA-Toys-Exquisite-Basic-Godzilla-vs.-King-Ghidorah-1991-King-Ghidorah-13-in-Figure
+^432228|62.99||R|20027082/HIYA-Toys-Godzilla-Final-Wars-Monster-X-2004-8.2-in-Action-Figure
+=438494
+443024|24.99||W|collectibles:figures||||20033134/Mattel-KPop-Demon-Hunters-Rumi-6-in-Action-Figure|Mattel KPop Demon Hunters Rumi 6-in Action Figure
+^446812|29.99|||20037722/Playmates-Dungeon-Crawler-Carl-Collectible-Crawlers-Princess-Donut-and-Carl-6-in-Action-Figure
+=430342
+=423500
+^436887|99.99||R|20030496
+443031|24.99||W|collectibles:figures||||20033126/Mattel-KPop-Demon-Hunters-Zoey-6-in-Action-Figure|Mattel KPop Demon Hunters Zoey 6-in Action Figure
+^444880|29.99|||20034314/Funko-POP-Deluxe-My-Hero-Academia-Katsuki-Bakugo-or-Chase-6.2-in-Glow-in-the-Dark-Vinyl-Figure
+=421290
+^447454|49.99|||20035731/McFarlane-Toys-Elite-Edition-DC-Clark-Kent-Superman-1978-7-in-Action-Figure
+^452599|119.99||R|20038317/Bandai-Godzilla-Minus-Zero-2026-S.H.MonsterArts-Godzilla-6.3-in-Action-Figure
+^451847|44.99|||20037910/Hasbro-Marvel-Legends-Series-Spider-Man-Marvel-Holiday-Special-Comics-6-in-Action-Figure
+443025|24.99||W|collectibles:figures||||20033115/Mattel-KPop-Demon-Hunters-Mira-6-in-Action-Figure|Mattel KPop Demon Hunters Mira 6-in Action Figure
+447930|39.99||W|collectibles:figures||||20035986/NECA-Terrifier-3-Ultimate-Santa-Suit-Art-the-Clown-Bloody-Version-7-in-Action-Figure|NECA Terrifier 3 Ultimate Santa Suit Art the Clown (Bloody Version) 7-in Action 
+=447446
+^445329|99.99|||20034646/Tamashii-Nations-S.H.Figuarts-One-Piece-Sir-Crocodile-Marineford-7.1-in-Action-Figure
+431580|69.99||W|collectibles:figures|R|5.0|2|20027401|HIYA Toys Godzilla, Mothra and King Ghidorah: Giant Monsters All-Out Attack Heat
+^436495|99.99|||20030158
+^446810|29.99|||20037721/Playmates-Dungeon-Crawler-Carl-Collectible-Crawlers-Prepotente-6-in-Action-Figure
+=438495
+447474|29.99||W|collectibles:figures||||20035753_ALT01/McFarlane-Toys-Poppy-Playtime-Nightmare-Huggy-7-in-Action-Figure|McFarlane Toys Poppy Playtime Nightmare Huggy 7-in Action Figure
+^450693|119.99|||20037546/Hasbro-Star-Wars-The-Black-Series-Clone-Commander-Jesse-Premium-Electronic-Roleplay-Helmet-Replica-GameStop-Exclusive
+427259|24.99||W|collectibles:funko||5.0|22|20023311|Funko POP! Movies: Godzilla Electric King Ghidorah 6.1-in Vinyl Figure Gamestop 
+444521|64.99||W|collectibles:figures||||20034122/NECA-Ultimate-Terrifier-2-Art-the-Clown-and-The-Little-Pale-Girl-7-in-Scale-Action-Figure-2-Pack|NECA Ultimate Terrifier 2 Art the Clown and The Little Pale Girl 7-Inch Scale Ac
+^431441|69.99|||20026503/The-Legend-of-Zelda-Majoras-Mask-Standard-Edition-10-in-Replica
+430351|39.99||W|toys-games:playsets||4.4|37|20025596/Jazwares-Five-Nights-at-Freddys-Endo-Series-6-in-Action-Figure-with-Swappable-Mangle-and-Shadow-Mangle-Parts|Jazwares Five Nights at Freddy's Endo-Series 6-in Action Figure with Swappable M
+430361|29.99||W|collectibles:figures||||20025601/Jazwares-Five-Nights-at-Freddys-Withered-Bonnie-Core-Figure-Set-Pack|Jazwares Five Nights at Freddy's Withered Bonnie Core Figure Set Pack
+421295|49.99||W|toys-games:playsets||||20019920/Jazwares-Five-Nights-at-Freddys-Endo-1-Classic-Chica-and-Withered-Chica-Endoskeleton-6-in-Glow-in-the-Dark-Action-Figure-Set|Jazwares Five Nights at Freddy's Endo-1 Classic Chica and Withered Chica Endoske
+^430895|34.99||O|20026122
+447455|34.99||W|collectibles:figures||||20035733/McFarlane-Toys-Gaming-Edition-Fallout-NCR-Ranger-Red-Platinum-7-in-Action-Figure|McFarlane Toys Gaming Edition Fallout NCR Ranger (Red Platinum) 7-in Action Figu
+443296|15.99||W|collectibles:funko||||20033342/Funko-POP-Marvel-Avengers-Doomsday-Doctor-Doom-4.3-in-Vinyl-Figure|Funko POP! Marvel: Avengers: Doomsday Doctor Doom 4.3-in Vinyl Figure
+453695|269.99||W|collectibles:replicas|R|||20038858/Tamashii-Nations-The-Legend-of-Zelda-Proplica-Master-41.33-in-Sword-Reissue|Tamashii Nations The Legend of Zelda Proplica Master 41.33-in Sword (Reissue)
+=438482
+446462|34.99||W|collectibles:figures||||20035293|McFarlane DC Theatrical Deluxe Mr. Freeze (Batman and Robin) Gold Label 7-in Act
+448526|29.99||W|collectibles:figures||||20036286|Hasbro Marvel Legends Series Avengers: Doomsday Cyclops 6-in Action Figure
+446109|34.99||W|collectibles:statues||||20035058/SEGA-Jujutsu-Kaisen-The-Culling-Game-FIGURIZMa-Megumi-Fushiguro-7.9-in-Statue|SEGA Jujutsu Kaisen The Culling Game FIGURIZMa Megumi Fushiguro 7.9-in Statue
+454470|49.99||W|collectibles:figures|R|||20039364/McFarlane-Toys-DC-Multiverse-Elite-Edition-Absolute-Batman-7-in-Deluxe-Action-Figure-No.-16|McFarlane Toys DC Multiverse Elite Edition Absolute Batman 7-in Deluxe Action Fi
+403250|29.99||W|collectibles:funko||||20009864/Funko-POP-Animation-Jujutsu-Kaisen-Gojo-Hollow-Purple-4.8-in-Vinyl-Figure|Funko POP! Animation: Jujutsu Kaisen Gojo (Hollow Purple) 4.8-in Vinyl Figure
+438483|29.99||W|toys-games:playsets||4.9|10|20032945/Jazwares-Five-Nights-at-Freddys-Ballora-Primary-Control-Module-B-5-in-Figure-Set-Pack|Jazwares Five Nights at Freddy's Ballora Primary Control Module B 5-in Figure Se
+=426720
+=428720
+=453195
+=441433
+=446707
+=445301
+=443165
+=448277
+=434729
+=434268
+=432621
+=428721
+=435474
+=445089
+=146184
+#esrb 426720:E10 428720:E 441433:E 446707:E10 445301:E 443165:E 448277:E10 434729:E10 434268:T 432621:E10 428721:E10 435474:T 146184:E 450931:T 455022:E10 168888:E 141686:E10 447657:E10 224728:E 424544:E 424583:E 432061:T 445786:E10 446207:E10 445633:M 396425:E 440812:T 335585:E10 447540:T 335588:E10 400288:T 404639:E 334762:E 403498:T 402955:M 422040:M 424339:E 423524:M 404045:E 414960:E10 433298:T 395734:E10 424385:E

@@ -42,7 +42,7 @@ vm.runInContext(source.replace('  init();\n})();', `
     renderStores, openDrawer, statusHtml, renderFreshness, profileOf, person, onLists,
     prepPicks, pickRows, renderPicksPanel, renderPicks, renderStoreHot, togglePick, offerStatus, get picks() { return PICKS; },
     get items() { return ITEMS; }, get byId() { return BYID; },
-    parseQuery, matchWords, browseRows, loadMore, setMoreRow, get findView() { return FIND_RES; }, get browseView() { return BROWSE_RES; },
+    parseQuery, matchWords, browseRows, parseRange, inRange, loadMore, setMoreRow, get findView() { return FIND_RES; }, get browseView() { return BROWSE_RES; },
     setShared(obj) { SHARED = { code: 'test', obj, err: null }; },
   };
 })();`), context);
@@ -89,6 +89,32 @@ const asTypical = (id) => {
     assert(!ids(15).includes('gta-vi') && !ids(15).includes('marvels-wolverine'));
     assert(ids(17).includes('gta-vi'));
     assert(!app.findResults(Object.assign({}, base, { age: 2, budget: 700 })).some((it) => it.ages[0] > 3), 'toddler ideas only for a 2-year-old');
+  });
+  await check('price ranges: a minimum and a maximum both hold, and gifts with no known price stay out', () => {
+    const r = (v) => { const x = app.parseRange(v); return x && [x[0], x[1]].join(','); };
+    assert.equal(r('10-25'), '10,25'); assert.equal(r('500-'), '500,Infinity'); assert.equal(r('50'), '0,50'); assert.equal(app.parseRange(''), null);
+    assert(!app.inRange(null, [0, 10]) && app.inRange(10, [10, 25]) && !app.inRange(26, [10, 25]) && app.inRange(null, null));
+    const mid = app.findResults(Object.assign({}, base, { age: 12, min: 30, budget: 60 }));
+    assert(mid.length > 5, 'gifts between $30 and $60 for a 12-year-old');
+    assert(mid.every((it) => { const v = app.priceInfo(it).value; return v != null && v >= 30 && v <= 60; }), 'every Find result is in the range');
+    const saved = Object.assign({}, app.state.browse);
+    Object.assign(app.state.browse, { q: '', type: '', list: '', interest: '', age: '', store: '', hot: false, sale: false, live: false, max: '25-50' });
+    const rows = app.browseRows();
+    assert(rows.length > 10 && rows.every((it) => { const v = app.priceInfo(it).value; return v != null && v >= 25 && v <= 50; }), 'Browse $25–$50');
+    Object.assign(app.state.browse, { max: '50' }); // a filter saved before ranges existed still means "up to $50"
+    assert(app.browseRows().every((it) => app.priceInfo(it).value <= 50));
+    Object.assign(app.state.browse, { max: '', age: '4' });
+    assert(app.browseRows().every((it) => app.ageFit(it, 4) > 0 && it.ages[0] <= 4), 'Browse age 4: nothing for older kids');
+    Object.assign(app.state.browse, saved);
+    app.prepPicks(picksDataForInto);
+    const deals = app.pickRows({ band: '', type: '', show: '', q: '', sort: 'rank', max: '100-250' });
+    assert(deals.length && deals.every((x) => x.price >= 100 && x.price <= 250), 'Deals $100–$250');
+  });
+  await check('age near-misses: a year older than the box is fine; a year younger only from age 8', () => {
+    const toy = { ages: [3, 7] }; const tween = { ages: [10, 14] };
+    assert.equal(app.ageFit(toy, 5), 2); assert.equal(app.ageFit(toy, 8), 1); assert.equal(app.ageFit(toy, 2), 0);
+    assert.equal(app.ageFit(tween, 9), 1); assert.equal(app.ageFit(tween, 15), 1); assert.equal(app.ageFit(tween, 16), 0); assert.equal(app.ageFit(tween, 8), 0);
+    assert(app.findResults(Object.assign({}, base, { age: 3, budget: 700 })).every((it) => it.ages[0] <= 3), 'a 3-year-old never gets 4+ toys');
   });
   await check('"any amount" budget includes the big gifts; a $25 budget only stocking stuffers', () => {
     assert(app.findResults(Object.assign({}, base, { age: 16, budget: 700 })).some((it) => it.id === 'ps5-disc'));
@@ -528,11 +554,13 @@ const asTypical = (id) => {
   await check('store picks from Black Friday and Cyber Monday pages are labeled and can be shown on their own', () => {
     const bf = app.picks.items.filter((x) => (x.lists || []).some((l) => /black-friday|^gs-bf-/.test(l)));
     const cm = app.picks.items.filter((x) => (x.lists || []).some((l) => /cyber-monday|^wm-cm-/.test(l)));
-    assert(bf.length >= 20 && cm.length >= 20, `${bf.length} Black Friday, ${cm.length} Cyber Monday`);
+    // Black Friday pages are dropped once the sale ends (store_picks.py LIST_ENDS); Walmart's Cyber Monday page runs on
+    assert(cm.length >= 20, `${bf.length} Black Friday, ${cm.length} Cyber Monday`);
     assert(app.pickCard(cm[0]).includes('Cyber Monday deal'));
     Object.assign(app.state.picks, { band: '', type: '', show: 'event:cm', max: '', sort: 'rank', q: '', shown: 24 });
     assert(app.pickRows(app.state.picks).length === cm.length);
-    app.renderPicksPanel(); assert(element('#picks-filters').innerHTML.includes('value="event:bf"'));
+    app.renderPicksPanel(); assert(element('#picks-filters').innerHTML.includes('value="event:cm"'));
+    if (bf.length) assert(element('#picks-filters').innerHTML.includes('value="event:bf"'));
     Object.assign(app.state.picks, { show: '' });
   });
   await check('names are escaped everywhere they are shown', () => {

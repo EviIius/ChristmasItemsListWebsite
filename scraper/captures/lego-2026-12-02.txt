@@ -1,0 +1,179 @@
+#run lego 2026-12-02T23:14:19Z
+#note LEGO.com's Best Sellers, new sets and Sales & deals read again in a browser on Jake's Mac, Dec 2. "^" lines update a set an earlier LEGO file has.
+#list lego-bestsellers page=1
+^40806|59.99|||blt6d4c85ec676b3157/40806_Prod.png
+^10371|22.99||NO|blt253c1cfce17d3a48/10371_Prod.png
+^21368|89.99||O|blt46208f9cf7697208/21368_Prod.png
+^72306|179.99||N|blt59f8e9c961cb7e14/72306_Prod.png
+^40865|39.99|||bltfba21087bfe92f42/blt2b3eb4df7154d352-40865_Prod_en-gb.png
+^75457|799.99||N|blta4cee150c80403bd/blta6d4a31cdd14d65d-75457_Prod_en-gb.png
+^11389|99.99|||blteb6b17f3f4ae151d/bltfe9034ee5bed08f3-11389_Prod.png
+^77256|27.99|||bltcf1faba2d5f4a688/77256_Prod_en-gb.png
+^72423|129.99|||bltcfa74b3048bb0594/blt0e4a2d591f4cfea9-72423_Prod_en-gb.png
+^40875|59.99||N|blt6f93f9d207c92d6a/bltf1df1459ba3b1736-40875_Prod_en-gb.png
+^11505|79.99|||blt6eea34c98ee76abb/bltaa6c5faaf18aa138-11505_Prod_en-gb.png
+^40478|39.99|||blt9a53be3e8553bce6/40478_Prod.png
+^31218|139.99||O|blt3f6cace2ff7687c6/31218_Prod_en-gb.png
+^21371|99.99|||blt15588596f785864c/21371_Prod.png
+^11370|299.99|||blt8170cb2935ea6596/11370_Prod_en-gb.png
+^76355|229.99|||bltfbc74614e1423428/76355_Prod.png
+^11387|119.99||NO|blt22b7db1933ef70df/11387_Prod.png
+^21373|349.99||N|blt859bd34dfebcd95a/21373_Prod.png
+^21369|199.99|||blt9b076638ac43e843/21369_Prod.png
+#list lego-bestsellers page=2
+^75192|849.99|||blt3349f56c6f192e18/75192_Prod.png
+^72050|179.99|||blt8b9de9e7d31005f9/72050_Prod.png
+^11512|59.99||O|blt621a9fb4f7d5deba/bltc8cac287dd2bee85-11512_Prod_en-gb.png
+11385|199.99||W|||4.4||blt22d6174d47787a19/blt68b96db9d6f9e80c-11385_Prod_en-gb.png|LEGO LEGO Icons Star Trek: U.S.S. Enterprise NCC-1701™ Bridge (Ages 18+)
+^11377|649.99|||blt5e6d5f93a1811e3b/bltfbf117028d65c7c2-11377_Prod_en-gb.png
+^10354|269.99|||bltd183027c82558d22/10354_Prod.png
+^72152|199.99|||bltcc712e807c108c42/72152_Prod_en-gb.png
+^75461|99.99|||bltb2efb2318d0ec931/blt5dd4a50337c9d86b-75461_Prod_en-gb.png
+^72051|199.99||O|blt40ba11f38226fc58/72051_Prod.png
+21370|139.99||W|||4.6||blt92a5a00c27a24df3/bltf2ead016794b26c4-21370_Prod_en-gb.png|LEGO Ideas E.T. the Extra-Terrestrial (Ages 18+)
+^76476|449.99|||blt30328b4a768c9bf8/76476_Prod.png
+^75455|169.99|||blt01e72d2fd0c9fa53/blt0fed9d785e5abb17-75455_Prod_en-gb.png
+^21067|227.49|349.99|P|blt22f5cc04d8ebabf1/bltdc033ed672251563-21067_Prod_en-gb.png
+^21066|139.99||O|bltd1ddb9dd5c856269/blt9f9250d1b9de56b8-21066_Prod_en-gb.png
+^10316|499.99|||bltec012c948c003fba/10316_alt16.png
+^77984|199.99|||blt31bfdc5e1390b67b/blta3f06da64c7b7d72-77984_Prod_en-gb.png
+^76344|129.99||O|bltce8022e1d28c430d/76344_Prod_en-gb.png
+^40879|27.99|39.99|P|blt74303d5727e548ae/40879_Prod_en-gb.png
+^40926|39.99||O|blt7c82306f195e1ab9/blt443c77033df96caf-40926_Prod_en-gb.png
+^21349|99.99||O|blte25a9ccc4d363ee2/21349.png
+^42228|229.99|||bltac01ce3b2335370b/blt94fedcc1daf48b2a-42228_Prod_en-gb.png
+^11371|249.99||O|blt0fab61b6fb67d00c/11371_Prod_en-gb.png
+^21372|139.99|||blt7a6fc4143082898d/bltcfca1e7974173b84-21372_Prod_en-gb.png
+10295|169.99||W|||4.5||blt2145af639db324fc/10295_prod.png|LEGO Creator Expert Porsche 911 (Ages 18+)
+#list lego-bestsellers page=3
+^77093|129.99||O|bltd7895bf495988a25/77093_Prod.png
+^43301|149.99|||blt48d40387c8ddf5ca/blt69f537b34c0b5ee2-43301_Prod_en-gb.png
+^43302|399.99||O|blt4084399ce5ccfe6b/43302_Prod.png
+^3850082|11.99|||bltfef7be557161b17f/KV2_MTO_LEGO_Ecommerce_Minifigure_Factory_1HY24_Articles_Standard_700x500.jpg
+72153|649.99||W|||4||blt03c6f9be28fbf6ad/72153_Prod.png|LEGO Pokémon Venusaur, Charizard and Blastoise (Ages 18+)
+42232|449.99||W||O|4.4||bltdd490f7023a9625c/blt115568a63fa37862-42232_Prod.png|LEGO Technic Koenigsegg Sadair's Spear Megacar (Ages 18+)
+42172|449.99||W|||4.6||blt519dac201a3dd4c1/42172.png|LEGO Technic McLaren P1™ (Ages 18+)
+76473|269.99||W||O|4.6||blta80359968b4d8770/blt71e715dde083de25-76473_Prod_en-gb.png|LEGO Harry Potter Hogwarts™ Castle: East Wing (Ages 10+)
+^76352|109.99||O|bltf041c34546857793/76352_Prod.png
+^10294|679.99||O|blt6cdf0b53146b5519/10294_Prod.png
+42240|229.99||W|||4.5||bltd75d9ab1c2aec844/blt3711b74994551d04-42240_Prod_en-gb.png|LEGO Technic Aston Martin Aramco AMR25 F1® Car (Ages 18+)
+71043|469.99||W||O|4.7||blt51ff6bf5627b4161/71043_Prod.png|LEGO Harry Potter Hogwarts™ Castle (Ages 16+)
+^31221|299.99||O|blt63e02a733621922e/blteb3348aef8bd5467-31221_Prod_en-gb.png
+71861|299.99||W|||4.8||blt1b596b778967fbe8/71861_Prod_en-gb.png|LEGO NINJAGO The Old Town 15th Anniversary (Ages 14+)
+10318|199.99||W||O|4.7||bltdc7097183ba14c89/10318.png|LEGO LEGO Icons Concorde (Ages 18+)
+#list lego-new page=1
+^21375|449.99||N|bltfe10804751318bd4/21375_Prod.png
+=75457
+^11390|179.99||N|bltd7e602957cfcae53/11390_Prod.png
+=11387
+=40875
+=72306
+40862|12.99||W||N|4.8||bltf53a6463dbfd2356/blt48ab724c0180ca36-40862_Prod_en-gb.png|LEGO Other Holiday Ornament Selection 2 (Ages 6+)
+^40866|29.99||N|blt70eb54487acc72aa/bltef325e4d60641b11-40866_Prod_en-gb.png
+^11388|549.99||N|blt608df627ce16d372/blt38b2ba1dce4ae572-11388_Prod.png
+^40880|39.99||N|blt8fc1f4281e1074ff/40880_Prod.png
+=10371
+^11379|149.99||NO|blt93b12260f66cd50b/11379_Prod.png
+^854332|5.99||N|bltac0d71b644bade47/blt44fe33e667570967-854332_Prod_en-gb.png
+^76481|59.99||NO|blt3b7ad3c0475cfb59/blt52c6667099776cce-76481_Prod_en-gb.png
+^76788|69.99||N|bltf1f4a0b23741fb92/76788_Prod.png
+^76787|44.99||N|blt454ff9d60950120b/76787_Prod.png
+=21373
+^76482|89.99||NO|blt923118ef712ac04d/blta7d2678000ffb047-76482_Prod.png
+^80123|119.99||NO|blte3f7ba1e32f65557/blt9adeb03a52242e6f-80123_Prod.png
+#list lego-new page=2
+11392|149.99||W||NO|||blt4a37e54f44355843/blta852dcb789f04003-11392_Prod_en-gb.png|LEGO LEGO Icons Dune: Shai-Hulud - Sandworm of Arrakis (Ages 18+)
+43324|79.99||W||NO|||bltc4c065258e0f34c9/blt4a1260e0234aded1-43324_Prod.png|LEGO Disney Lady and the Tramp (Ages 18+)
+^71888|279.99||NO|bltf428a3fd30088124-71888_Prod_en-gb.png
+71887|129.99||W||NO|||blteab24b21a37757e4/bltee4949de1903a298-71887_Prod_en-gb.png|LEGO NINJAGO Oni Demon Mech (Ages 12+)
+^67006|99.99||NO|bltd9ed9c36c7d0f620/blt040f3d56eb77d555-67006_Prod_en-gb.png
+43332|59.99||W||NO|||bltd9b3dad3288da7c6/blt07fb099a7889e79a-43332_Prod_en-gb.png|LEGO Disney Zootopia's Judy & Nick (Ages 9+)
+60528|119.99||W||NO|||blt682d573f8c7b2c40/bltcacae16ba47912f1-60528_Prod_en-gb.png|LEGO City F1® Truck with RB22, VCARB & Haas F1® Race Cars (Ages 8+)
+^71875|19.99||NO|blt52208b0f15f3b4e8/bltad8986e0b9e2c46a-71875_Prod_en-gb.png
+^11519|59.99||NO|blt40c7203f71f6193b/blte88d6e537681ce86-11519_Prod_en-gb.png
+^11515|59.99||NO|blt1526c64d9b4206a6/blt337595ab19479c11-11515_Prod_en-gb.png
+^11516|29.99||NO|bltb5333cf9dda93da9/blt3f4035f5f90c6305-11516_Prod_en-gb.png
+^11522|59.99||NO|blt66feafa0951083d0/blt519178e53bea72b1-11522_Prod_en-gb.png
+^67012|169.99||NO|blte6308ce7b5b80dba/67012_Prod.png
+^75467|299.99||NO|blt72c6294e4df5e58c/blt9a03b85917ffc00a-75467_Prod_en-gb.png
+21603|29.99||W||NO|||blt37db15997ae2a93e/blt3bc708a4c29eba90-21603_Prod_en-gb.png|LEGO Minecraft The Mineshaft Cave Expedition (Ages 8+)
+^75495|79.99||NO|bltd5603bf007e73fde/blt55584f2376fd0e89-75495_Prod_en-gb.png
+67001|9.99||W||NO|||blt50174ea6383f50a1/blt58663fda21630397-67001_Prod_en-gb.png|LEGO Marvel Spider-Man vs. Demogoblin (Ages 6+)
+^77084|99.99||NO|bltcb1f000a08dc8e5a/blt3682783896a1b9ed-77084_Prod_en-gb.png
+60530|12.99||W||NO|||blt6eb529af2595b32a/blt0c2b399539ee8139-60530_Prod_en-gb.png|LEGO City F1® Driver with Mercedes-AMG Race Car (Ages 6+)
+42250|79.99||W||NO|||blt7771b8c9008276c8/blt954124104480c3b0-42250_Prod_en-gb.png|LEGO Technic BMW M 1000 RR Motorcycle (Ages 10+)
+67004|29.99||W||NO|||bltdc03047ad2345c7d/blt06df6e6dd5e0467f-67004_Prod_en-gb.png|LEGO Marvel Epic Battle: Spider-Man vs. Green Goblin (Ages 9+)
+67022|54.99||W||NO|||blt5486ad3281c353fe/blt907405f37aa21b59-67022_Prod_en-gb.png|LEGO Marvel Spider-Man 3 Logo: 2in1 (Ages 12+)
+42245|9.99||W||NO|||blt0955823e7b58a79c/blt89ef71c020147f64-42245_Prod_en-gb.png|LEGO Technic Blue Helicopter (Ages 7+)
+67002|14.99||W||NO|||blt444cdbc04b442ad8/blt370f99eb92b0b3d7-67002_Prod_en-gb.png|LEGO Marvel Scarlet Spider Mech vs. Lasher (Ages 6+)
+#list lego-new page=3
+^40992|24.99||NO|blt52be20383b0a8aa7/blt7d74668d4be03810-40992_Prod_en-gb.png
+^67023|49.99||NO|blt6835d17a83367ef7/bltb6a230594d3ca7c2-67023_Prod.png
+^77088|19.99||NO|blt7f9462730ca95d44/bltc92e87a96d652f50-77088_Prod_en-gb.png
+^42717|39.99||NO|blte3c8e78c56a51604/blt482adc84fc4a3e27-42717_Prod_en-gb.png
+42249|49.99||W||NO|||blt5d826d413271fdff/blt75fb3596aa082310-42249_Prod_en-gb.png|LEGO Technic Monster Jam™ Grave Digger™ Wheelie (Ages 9+)
+34104|19.99||W||NO|||bltfaee63c489259c57/blt3878e7e06f109ec6-34104_Prod_en-gb.png|LEGO Other Swiftii - Adventure Puppy (Ages 5+)
+34101|19.99||W||NO|||bltc2407b0c19ab19e0/blt62806992892d0d54-34101_Prod_en-gb.png|LEGO Other Melodii - Music Unicorn (Ages 5+)
+^67009|29.99||NO|blt52ca804037accb7a/bltaaa754068e2aecb5-67009_Prod_en-gb.png
+60527|59.99||W||NO|||blt01930f91a77b0612/bltbf1263107ac26aca-60527_prod_en-gb.png|LEGO City F1® Pit Wall & Williams & Aston Martin F1® Race Cars (Ages 7+)
+34106|19.99||W||NO|||blt44ac41f497fdb6bf/blt8b25f8ae5ae94ee7-34106_Prod_en-gb.png|LEGO Other Spriinkles - Birthday Party Elephant (Ages 5+)
+71055|4.99||W||NO|||blt95370c4c4038b4d0/blt2d759c3caa2f948f-71055_Prod_en-gb.png|LEGO Technic F1® Collectible Race Cars Series 2 (Ages 6+)
+^11534|4.99||NO|blta66c75eecfd92ef7/bltba7f52006c9473f4-11534_Prod_en-gb.png
+34103|19.99||W||NO|||blt101a0c75fae9e048/blt47f8b0271a500010-34103_Prod_en-gb.png|LEGO Other Charlii – Trendy Cat (Ages 5+)
+34102|19.99||W||NO|||blt10968f6d6c7ee8f9/bltef2294521865320e-34102_Prod_en-gb.png|LEGO Other Sunnii – Flower Bunny (Ages 5+)
+34105|19.99||W||NO|||blt413fb35a41929b7e/bltb72bb39f0b6ec6e8-34105_Prod_en-gb.png|LEGO Other Yummii - Picnic Panda (Ages 5+)
+60526|19.99||W||NO|||blt3f3dfd3b7ec4a0de/blt6b2606262cbd4dc8-60526_Prod_en-gb.png|LEGO City F1® Alpine & Cadillac Race Cars (Ages 4+)
+^11535|4.99||NO|blt4e8d9523b61d4060/blt8421626e1115cf80-11535_Prod_en-gb.png
+^76487|99.99||NO|blt77c2cd356b83a71d/blt6e5340cbfb03d74d-76487_Prod_en-gb.png
+^5010379|69.99||N|blt1f43cda9f66ea6fa/NS2_UK_NOR_INT_STANDARD_2d.png
+^75482|99.99||NO|
+^75478|79.99||NO|blt8f1bd63e9fbf53e1/lt8c0c79883d631ab6-75478_Prod_en-gb.png
+^75470|39.99||NO|blt21d3697656d97773/blt1fd0090ce46ce34b-75470_Prod_en-gb.png
+^11532|4.99||NO|bltab3286017e6e8590/blt8c8a6a4d5cad372a-11532_Prod_en-gb.png
+^72052|9.99||NO|blt10eed03191835556/72052_Prod.png
+#list lego-deals page=1
+^43033|14.99|24.99|P|bltc011b73e798f9683/blt6b429e8ab51c040c-43033_Prod_en-gb.png
+=21067
+^40824|24.49|34.99|P|blt4276016e230b623e/40824_Prod_en-gb.png
+^40924|17.49|24.99|P|blt4a18d8d2577b78f9/40924_Prod.png
+^10345|76.99|109.99|P|blt1e71e6f33218f354/10345_Prod.png
+=40879
+77243|18.89|26.99|W||P|4.8||blt8dac22afe99a2c70/77243_Prod_en-gb.png|LEGO Speed Champions Oracle Red Bull Racing RB20 F1® Race Car (Ages 18+)
+^40743|27.99|39.99|P|blt6cc18cd0dcc98749/40743_Prod.png
+^71053|3.49|4.99|P|blt11defb77b4e145c4/blt4849c1b44cb1dbf6-71053_Prod_en-gb.png
+^43260|13.99|19.99|P|blte3899e6f083ec338/43260_Prod.png
+^40816|13.99|19.99|P|blt5b5a06f12bb7094a/40816_Prod_en-gb.png
+^10353|47.99|79.99|P|blte94c63168e761c74/10353_Prod_en-gb.png
+^10459|41.99|69.99|P|bltca35daee82228bdd/10459_Prod.png
+^76470|55.99|79.99|P|blt1225e4f894a3fce3/76470_Prod_en-gb.png
+^77259|22.39|27.99|P|blt95522a33acfc96b9/blt480f8e3525715603-77259_Prod_en-gb.png
+^40791|34.99|49.99|P|blt2b5650f5fa1f9752/40791_Prod_en-gb.png
+^77076|45.49|64.99|P|blt168b6e6636a725d4/77076_Prod_en-gb.png
+^40884|14.99|24.99|P|bltf24c61f6090b6b16/40884_Prod_en-gb.png
+^10450|31.49|44.99|PO|bltd1080925ad0a700b/10450_Prod.png
+#list lego-deals page=2
+854296|4.19|5.99|W||P|5||blt82f29a0c2fdad0ac/854296_Prod.png|LEGO Marvel Rocket Raccoon Key Chain (Ages 6+)
+854291|4.19|5.99|W||P|||blt6e1733c403b541f1/854291.png|LEGO Marvel Groot Key Chain (Ages 6+)
+854234|4.19|5.99|W||P|||blt29ad873b0f8d9857/854234.png|LEGO Minifigures Chili Girl Key Chain (Ages 6+)
+854186|4.19|5.99|W||P|4||blt31c946c0eeb12475/854186.png|LEGO Star Wars Ahsoka Tano™ Key Chain (Ages 6+)
+854309|6.99|9.99|W||P|||blt64fba240a589d12c/854309_Prod.png|LEGO NINJAGO Dragonian Warrior Axe (Ages 6+)
+854307|6.99|9.99|W||P|||bltb9bc61d93e9d590b/854307_Prod.png|LEGO LEGO DREAMZzz Mateo's Z-Blob Sword (Ages 6+)
+5008031|5.99|9.99|W||P|||blt289ff95ccf36f05a/5008031.jpg|LEGO Minifigures Hot Dog Guy Bag Tag (Ages 6+)
+^5007138|4.99|9.99|P|bltf93a0adbaa9d7957/5007138.jpg
+854287|2.99|5.99|W||P|||bltbbeb6cfd18121853/854287.png|LEGO Disney Mirabel Key Chain (Ages 6+)
+854311|13.99|19.99|W||PO|4.5||blt20a7b4c7e3d77f72/854311_Prod.png|LEGO NINJAGO Lloyd's Sword with Sheath (Ages 6+)
+5008104|4.99|9.99|W||P|||blt52b54c747753a9ed/5008104.jpg|LEGO Star Wars Grogu™ Yum Yum Bag Tag (Ages 6+)
+854308|6.99|9.99|W||PO|||bltdb001e2786561624/854308_Prod.png|LEGO LEGO DREAMZzz Izzie's Sword (Ages 6+)
+^5005821|4.99|9.99|P|bltfaa44af696d861e0/5005821_alt1.jpg
+^5007906|6.79|16.99|P|bltd91efca2ae632632/5007906.jpg
+5008990|11.89|16.99|W||P|||blta2f5f778607e0408/5008990_Prod.jpg|LEGO Other Video Game Guy Key Light (Ages 6+)
+5009141|48.99|69.99|W||P|3.8||blt0b4d1a25b7038d9d/5009141_Prod.png|LEGO Star Wars The Force of Creativity – Standard Edition (Ages 18+)
+5009997|6.96|9.95|W||P|1.9||blt22c797e11139ec45/5009997_Prod.jpg|LEGO Other Mystery Minifigure Mini Puzzle (Springtime Edition) (Ages 7+)
+#list lego-deals page=3
+5008981|5.99|9.99|W||P|||blt8179d67296affc12/5008981.jpg|LEGO Minifigures Rocket Boy Bag Tag (Ages 6+)
+5007461|21.69|30.99|W||P|5||bltb1834d6a56c62258/5007461.jpg|LEGO Star Wars Yoda™ Holiday Plush (Ages 4+)
+5005770|10.49|14.99|W||P|||bltdf2809746d3ff136/5005770.jpg|LEGO Other Minifigure Lunch Set (Ages 6+)
+5007459|29.39|41.99|W||P|5||bltaf34c5cb61a0707e/5007459.jpg|LEGO Star Wars R2-D2™ Plush (Ages 4+)
+5010259|28.00|40.00|W||P|||blt7555e6dc93304509/IM3208-645_464793635_D_P_4X5.PNG|LEGO Nike Nike x LEGO® Collection Big Kids' Hat (Ages 6+)
+5009039|11.89|16.99|W||P|2.4||blt1443632cfc5bf2e2/5009039.jpg|LEGO Other Fun Every Day 2025 Daily Calendar (Ages 4+)
+^5008982|20.99|29.99|P|bltc04b69db33463c9a/5008982.jpg

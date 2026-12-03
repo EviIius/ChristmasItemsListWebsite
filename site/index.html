@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..900,0..100,0..1&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=20261128-1">
+<link rel="stylesheet" href="assets/app.css?v=20261202-1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='24' width='48' height='34' rx='5' fill='%23C4122F'/%3E%3Crect x='4' y='16' width='56' height='12' rx='4' fill='%23E0A92E'/%3E%3Crect x='28' y='16' width='8' height='42' fill='%23124734'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -79,9 +79,12 @@
           <div class="age-bands" id="age-bands" role="group" aria-label="Age groups"></div>
         </div>
         <div class="field">
-          <div class="field-row"><label for="budget">Spend up to</label><output id="budget-out" for="budget"></output></div>
-          <input type="range" id="budget" min="5" max="700" step="5">
-          <div class="range-ends"><span>$5</span><span>$700</span></div>
+          <div class="field-row"><label for="budget">Price</label><output id="budget-out" for="budget"></output></div>
+          <div class="age-bands price-ranges" id="price-ranges" role="group" aria-label="Price ranges"></div>
+          <label class="sr-only" for="budget">Spend up to</label>
+          <input type="range" id="budget" min="5" max="700" step="5" aria-label="Spend up to">
+          <div class="range-ends"><span>$5</span><span>$700 or more</span></div>
+          <div class="min-row"><label for="min-price">Spend at least</label><select id="min-price"><option value="">$0</option><option value="10">$10</option><option value="15">$15</option><option value="25">$25</option><option value="30">$30</option><option value="50">$50</option><option value="60">$60</option><option value="75">$75</option><option value="100">$100</option><option value="120">$120</option><option value="150">$150</option><option value="200">$200</option><option value="250">$250</option><option value="300">$300</option><option value="500">$500</option></select></div>
         </div>
         <fieldset>
           <legend>Into</legend>
@@ -207,6 +210,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/config.js"></script>
-<script src="assets/app.js?v=20261128-1"></script>
+<script src="assets/app.js?v=20261202-1"></script>
 </body>
 </html>

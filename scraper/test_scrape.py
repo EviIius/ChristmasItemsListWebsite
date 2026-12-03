@@ -383,7 +383,15 @@ with tempfile.TemporaryDirectory() as td:
           "store picks: marketplace-only and sold-out readings are marked as such")
     check(o["pooh"]["ok"] is False and o["pooh"]["reason"] == "sanity", "store picks: a price far from the usual one is rejected like any other reading")
     old, _, st2 = sp.build(mini, [cap], now + dt.timedelta(days=sp.MAX_AGE_DAYS + 1))
-    check(old["items"] == [] and st2["old_captures"] == 1, f"store picks: captures older than {sp.MAX_AGE_DAYS} days are skipped")
+    gone, _, st3 = sp.build(mini, [cap], now + dt.timedelta(days=sp.KEEP_LISTS_DAYS + 1))
+    check(gone["items"] == [] and st3["old_captures"] == 1, f"store picks: captures older than {sp.KEEP_LISTS_DAYS} days are skipped")
+    check(st2.get("kept_lists_only") == 1 and old["items"] and "wm-deals-toys" not in old["lists"]
+          and all(sp.LISTS[k][3] != "deals" for x in old["items"] for k in x["lists"]),
+          f"store picks: past {sp.MAX_AGE_DAYS} days a store nobody has read again keeps its gift lists but not its deal pages")
+    newer = dict(cap, captured_at=(now + dt.timedelta(days=sp.MAX_AGE_DAYS + 1)).strftime("%Y-%m-%dT%H:%M:%SZ"), lists={}, products={})
+    _, _, st4 = sp.build(mini, [cap, newer], now + dt.timedelta(days=sp.MAX_AGE_DAYS + 1))
+    check(st4["old_captures"] == 1 and not st4.get("kept_lists_only"),
+          f"store picks: once a store is read again, its captures older than {sp.MAX_AGE_DAYS} days are skipped")
     ob = Path(td) / "walmart-observations.json"
     ob.write_text(json.dumps({"observations": obs["walmart"]}))
     cat2 = {"retailers": {"walmart": {"name": "Walmart"}}, "items": mini["items"]}

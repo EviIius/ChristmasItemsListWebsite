@@ -44,6 +44,9 @@ CATALOG = ROOT / "site" / "data" / "catalog.json"
 OUT = ROOT / "site" / "data" / "store-picks.json"
 MATCHES = ROOT / "scraper" / "photo_matches.json"  # hand-checked photos for catalog gifts no tracked link covers
 MAX_AGE_DAYS = 10  # captures older than this are left out of store-picks.json (deals end)
+# A store nobody has read in MAX_AGE_DAYS keeps its best-seller and gift lists (not its deal pages) for a while longer,
+# so a store we can't reach this week doesn't vanish from the site. Only used when the store has no fresher capture.
+KEEP_LISTS_DAYS = 21
 
 STORES = {
     "walmart": {
@@ -101,7 +104,8 @@ def photo_id(store: str, sku: str, token: str | None) -> str | None:
         if not re.fullmatch(r"[0-9a-f]{32}", h):
             return None
         return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
-    if store == "gamestop":  # "11204090", "20023062-2e0ec255", "11184368_black"
+    if store == "gamestop":  # "11204090", "20023062-2e0ec255", "11184368_black"; since Dec 2026 also "20019700/Nintendo-Switch-2"
+        token = token.split("/", 1)[0]  # the part after "/" is only a readable file name; the photo is the part before it
         return token if re.fullmatch(r"\d[\w-]*", token) else None
     if store == "lego":
         return token if re.fullmatch(r"blt[0-9a-f]{16}/[\w.%()-]+\.(?:png|jpe?g|webp)", token, re.I) else None
@@ -248,6 +252,8 @@ LISTS = {
     "gs-tracked": ("Gifts this site tracks at GameStop", None, None, "tracked", None),
     "lego-tracked": ("Gifts this site tracks at LEGO.com", None, None, "tracked", None),
 }
+# Sale pages that end on a set day: from that day (UTC) their prices are left out, whenever they were read.
+LIST_ENDS = {k: "2026-12-02" for k in ("gs-bf-games-20", "gs-bf-games-30", "gs-bf-games-40", "lego-black-friday", "lego-cyber-monday")}
 
 FLAGS = {"B": "best-seller", "H": "deal", "R": "rollback", "P": "reduced", "C": "clearance", "L": "low-stock",
          "E": "event", "O": "sold-out"}
@@ -686,6 +692,8 @@ LIST_TYPES = {"bn-plush": "plush", "bn-puzzles": "puzzles", "bn-games": "board-g
 
 GAME_TYPES = {"switch-games", "ps-xbox-games", "any-console-games"}
 ESRB_MIN = {"E": 1, "E10": 10, "T": 13, "M": 17, "RP-M": 17, "AO": 18}
+# Ratings checked by hand for games whose store page didn't carry one ("store:product id": ESRB code).
+ESRB_CHECKED = {"gamestop:314794": "E10"}  # Kirby and the Forgotten Land
 # Series that are rated Mature, for new games whose rating is still pending.
 MATURE_SERIES = re.compile(r"grand theft auto|\bgta\b|call of duty|ghost of y|mortal kombat|resident evil|the last of us|god of war", re.I)
 
@@ -848,12 +856,22 @@ def build(catalog: dict, captures: list[dict], now: dt.datetime | None = None,
     # Several capture files can hold pages of the same list (a later visit reads more pages, or reads a page again).
     # Combine them page by page, the newest reading of each page and of each product winning.
     fresh = []
+    age = lambda c: (now - dt.datetime.fromisoformat(c["captured_at"].replace("Z", "+00:00"))).days
+    read_lately = {c["store"] for c in captures if age(c) <= MAX_AGE_DAYS}
     for cap in captures:
-        when = dt.datetime.fromisoformat(cap["captured_at"].replace("Z", "+00:00"))
-        if (now - when).days > MAX_AGE_DAYS:
-            stats["old_captures"] += 1
-        else:
+        days = age(cap)
+        if days <= MAX_AGE_DAYS:
             fresh.append(cap)
+        elif days <= KEEP_LISTS_DAYS and cap["store"] not in read_lately:
+            # keep the store's standing lists; deal pages end, so they go
+            lists = {k: v for k, v in cap["lists"].items() if LISTS.get(k, (0, 0, 0, ""))[3] != "deals"}
+            keep = {pid for v in lists.values() for _, pid in v["rows"] if pid}
+            for v in lists.values():
+                keep.update(pid for ids in (v.get("by_page") or {}).values() for pid in ids if pid)
+            fresh.append(dict(cap, lists=lists, products={p: v for p, v in cap["products"].items() if p in keep}))
+            stats["kept_lists_only"] = stats.get("kept_lists_only", 0) + 1
+        else:
+            stats["old_captures"] += 1
     pages: dict = {}     # (store, list) -> {page: (captured_at, [product ids])}
     products: dict = {}  # (store, product id) -> (captured_at, row)
     # An update line ("^id|price|was|flags|photo") keeps the name, aisle, seller and reviews of the newest full reading of
@@ -867,6 +885,9 @@ def build(catalog: dict, captures: list[dict], now: dt.datetime | None = None,
         for key, lst in cap["lists"].items():
             if key not in LISTS:
                 raise ValueError(f"unknown list {key!r}; add it to LISTS in store_picks.py")
+            if key in LIST_ENDS and now.strftime("%Y-%m-%d") >= LIST_ENDS[key]:
+                stats["ended_lists"] = stats.get("ended_lists", 0) + 1
+                continue
             for page, pids in (lst.get("by_page") or {1: [pid for _, pid in lst["rows"]]}).items():
                 pages.setdefault((cap["store"], key), {})[page] = (cap["captured_at"], pids)
         for pid, p in cap["products"].items():
@@ -943,7 +964,9 @@ def build(catalog: dict, captures: list[dict], now: dt.datetime | None = None,
             if p.get("esrb") == "AO":
                 stats["dropped"] += 1
                 continue
-            lo_hi, rating = esrb_ages(lo_hi, p.get("esrb"), raw)
+            # a game the store page showed no rating for: a hand-checked rating, else treat it as pending (Teen and up)
+            code = p.get("esrb") or ESRB_CHECKED.get(f"{store}:{pid}") or "RP"
+            lo_hi, rating = esrb_ages(lo_hi, code, raw)
         gift = gift_items[0]["id"] if gift_items else None
         was = p["was"] if p["was"] and p["price"] and p["was"] > p["price"] else None
         flags = [FLAGS[c] for c in p["flags"] if c in FLAGS]
